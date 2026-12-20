@@ -1,5 +1,43 @@
 # Score Annotator
 
-An installable, offline-capable app for marking up music scores (PDF). Open it in Chrome, Edge or Safari and choose Install (or Add to Home Screen on iPad). Projects, PDFs and marks are stored in the browser on each device.
+A browser app for marking up music scores. Projects hold PDFs (scores, reductions, essays) and notation figures. Mark-up includes highlights, boxes, shapes, pen, section marks that build a table of contents, Roman numerals and chord symbols (with key labels and pivot chords), text, and notes that link to essays or other projects. Layers and color labels can be shown or hidden.
 
-Credits: piano samples from the FluidR3 GM soundfont (CC BY 3.0) via gleitz/midi-js-soundfonts. Notation rendering by VexFlow (MIT). PDF rendering by pdf.js (Apache 2.0).
+It installs as an app (PWA) and works offline. Projects, PDFs and marks are stored in the browser on each device, not on a server.
+
+## Run locally
+
+Any static file server works:
+
+```
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+## Deploy
+
+The site is plain static files with no build step.
+
+- **Netlify:** connect this repository (it works with private repos). There's no build command, and the publish directory is the repository root (set in `netlify.toml`).
+- **GitHub Pages:** Settings > Pages > Deploy from a branch > `main` / root. On a free GitHub plan this needs a public repository.
+
+After a new deploy, an installed copy picks up the change the next time it opens online. The cache version lives at the top of `sw.js`.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | The app |
+| `notation.js` | Notation editor |
+| `vexflow.js` | VexFlow 4.2.5, notation rendering |
+| `pdf.min.js`, `pdf.worker.min.js` | pdf.js 3.11.174, PDF rendering |
+| `piano.js` | Piano samples for playback |
+| `sw.js` | Offline cache (service worker) |
+| `manifest.webmanifest`, `icon-*.png` | Install metadata |
+
+## Third-party credits
+
+- pdf.js, Mozilla, Apache License 2.0
+- VexFlow, MIT License
+- Piano samples: FluidR3 GM soundfont (Frank Wen), CC BY 3.0, via gleitz/midi-js-soundfonts
+- Fonts load from Google Fonts: IBM Plex Sans, Source Serif 4, Noto Music (SIL Open Font License)

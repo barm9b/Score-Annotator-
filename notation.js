@@ -129,7 +129,15 @@ function toMIDI(fig){
 
 /* ---------- editor ---------- */
 let E=null;
-const HELP=[['N / Esc','Write mode / select mode'],['Click (write mode)','Place a note at that pitch'],['A to G','Enter a note (nearest octave)'],['Shift + A to G','Add a note to the chord'],['3 4 5 6 7','16th, eighth, quarter, half, whole'],['.','Dotted'],['0  -  =','Sharp, flat, natural'],['Space','Rest'],['T','Tie to the next note'],['↑ ↓','Move a step'],['Ctrl/Cmd + ↑ ↓','Move an octave'],['← →','Select previous / next'],['Tab','Switch staff'],['Shift + L','Text below the note (numerals, labels)'],['Backspace','Delete (leaves a rest)'],['Ctrl/Cmd + Backspace','Delete and close the gap'],['Alt + ↑ ↓','Select a note inside a chord'],['P','Play from the selection'],['Ctrl/Cmd + Z','Undo']];
+let NCLIP=(()=>{try{return JSON.parse(localStorage.getItem('sa_nclip')||'null')}catch(e){return null}})();
+function selRange(){const a=E.anchor??E.sel.i;return[Math.max(0,Math.min(a,E.sel.i)),Math.max(a,E.sel.i)]}
+function copyNotes(cut){const [lo,hi]=selRange();const ns=E.fig.staves[E.sel.s].notes;if(E.sel.i<0||!ns[lo])return;
+  NCLIP=JSON.parse(JSON.stringify(ns.slice(lo,hi+1)));try{localStorage.setItem('sa_nclip',JSON.stringify(NCLIP))}catch(e){}
+  if(cut){change(F=>{for(let j=lo;j<=hi;j++){const e=F.staves[E.sel.s].notes[j];e.k=[];e.r=true;delete e.tie;delete e.txt}});E.anchor=null;render()}
+  else E.opts.flash&&E.opts.flash(hi>lo?`Copied ${hi-lo+1} notes`:'Copied')}
+function pasteNotes(){if(!NCLIP||!NCLIP.length)return;const {s,i}=E.sel;const blk=JSON.parse(JSON.stringify(NCLIP));const q=blk.reduce((a,e)=>a+qlen(e),0);
+  change(F=>{F.staves[s].notes.splice(i+1,0,...blk);fitRests(F,s,i+blk.length,q)});E.anchor=i+1;E.sel={s,i:i+blk.length,k:null};render()}
+const HELP=[['N / Esc','Write mode / select mode'],['Click (write mode)','Place a note at that pitch'],['A to G','Enter a note (nearest octave)'],['Shift + A to G','Add a note to the chord'],['3 4 5 6 7','16th, eighth, quarter, half, whole'],['.','Dotted'],['0  -  =','Sharp, flat, natural'],['Space','Rest'],['T','Tie to the next note'],['↑ ↓','Move a step'],['Ctrl/Cmd + ↑ ↓','Move an octave'],['← →','Select previous / next'],['Tab','Switch staff'],['Shift + L','Text below the note (numerals, labels)'],['Shift + ← →','Select several notes'],['Ctrl/Cmd + C  X  V','Copy, cut, paste'],['Backspace','Delete (leaves a rest)'],['Ctrl/Cmd + Backspace','Delete and close the gap'],['Alt + ↑ ↓','Select a note inside a chord'],['P','Play from the selection'],['Ctrl/Cmd + Z','Undo']];
 
 function open(host,fig,opts){
   close();
@@ -195,7 +203,7 @@ function del(){const {s,i}=E.sel;if(i<0)return;const e=cur();
   if(e&&e.r){if(last){change(F=>F.staves[s].notes.splice(i,1));E.sel={s,i:i-1,k:null};render()}return}
   change(F=>{const ee=F.staves[s].notes[i];ee.k=[];ee.r=true;delete ee.tie;delete ee.txt});
   E.sel={s,i:E.mode==='write'?i-1:i,k:null};render()}
-function closeGap(){const {s,i}=E.sel;if(i<0||!cur())return;change(F=>F.staves[s].notes.splice(i,1));E.sel={s,i:i-1,k:null};render()}
+function closeGap(){const {s,i}=E.sel;if(i<0||!cur())return;const [lo,hi]=E.anchor!=null?selRange():[i,i];change(F=>F.staves[s].notes.splice(lo,hi-lo+1));E.anchor=null;E.sel={s,i:lo-1,k:null};render()}
 function toggleTie(){const e=cur();if(!e||e.r)return;change(F=>{const ee=F.staves[E.sel.s].notes[E.sel.i];ee.tie=!ee.tie})}
 async function addText(){const e=cur();if(!e)return;const v=await E.opts.dialog({title:'Text below note',fields:[{id:'t',label:'Text',value:e.txt||''}]});
   if(v)change(F=>{F.staves[E.sel.s].notes[E.sel.i].txt=v.t.trim()});E.host&&E.host.querySelector('.nscore').focus()}
@@ -258,6 +266,13 @@ function keydown(e){
   if(mod&&k.toLowerCase()==='z'){e.preventDefault();e.stopPropagation();undo(!e.shiftKey);return}
   if(mod&&(k==='ArrowUp'||k==='ArrowDown')){e.preventDefault();e.stopPropagation();moveStep(k==='ArrowUp'?1:-1,true);return}
   if(mod&&(k==='Backspace'||k==='Delete')){e.preventDefault();e.stopPropagation();closeGap();return}
+  if(mod&&(k.toLowerCase()==='c'||k.toLowerCase()==='x')){e.preventDefault();e.stopPropagation();copyNotes(k.toLowerCase()==='x');return}
+  if(mod&&k.toLowerCase()==='v'){e.preventDefault();e.stopPropagation();E.anchor=null;pasteNotes();return}
+  if(e.shiftKey&&(k==='ArrowLeft'||k==='ArrowRight')){e.preventDefault();e.stopPropagation();const n=E.fig.staves[E.sel.s].notes.length;if(E.anchor==null)E.anchor=Math.max(0,E.sel.i);
+    E.sel.i=Math.max(0,Math.min(n-1,E.sel.i+(k==='ArrowRight'?1:-1)));E.sel.k=null;render();return}
+  if((k==='Backspace'||k==='Delete')&&E.anchor!=null&&E.anchor!==E.sel.i){e.preventDefault();e.stopPropagation();const [lo,hi]=selRange();
+    change(F=>{for(let j=lo;j<=hi;j++){const x=F.staves[E.sel.s].notes[j];x.k=[];x.r=true;delete x.tie;delete x.txt}});E.anchor=null;render();return}
+  if(!mod&&!['Shift','Control','Meta','Alt','CapsLock'].includes(k))E.anchor=null;
   if(e.altKey&&(k==='ArrowUp'||k==='ArrowDown')){e.preventDefault();e.stopPropagation();const c=cur();if(c&&!c.r&&c.k.length>1){const n=c.k.length;if(E.mode!=='select')E.mode='select';E.sel.k=E.sel.k==null?(k==='ArrowUp'?n-1:0):Math.max(0,Math.min(n-1,E.sel.k+(k==='ArrowUp'?1:-1)));render();playKeys(selKeys(c))}return}
   if(mod||e.altKey)return;
   let h=true;
@@ -286,6 +301,8 @@ function pitchAt(g,y){const topDia=E.fig.staves[g.s].clef==='bass'?26:38;const s
 function svgXY(e){const svg=E.host.querySelector('.nscore svg');if(!svg)return null;const r=svg.getBoundingClientRect();return{svg,x:e.clientX-r.left,y:e.clientY-r.top}}
 function scoreClick(e){
   const q=svgXY(e);if(!q)return;const {x,y}=q;E.host.querySelector('.nscore').focus();
+  if(e.shiftKey&&E.mode==='select'){const hb=E.boxes.find(b=>x>=b.x-3&&x<=b.x+b.w+3&&y>=b.y-3&&y<=b.y+b.h+3);if(hb&&hb.s===E.sel.s){if(E.anchor==null)E.anchor=Math.max(0,E.sel.i);E.sel.i=hb.i;E.sel.k=null;render();return}}
+  E.anchor=null;
   let hit=null;for(const b of E.boxes)if(x>=b.x-3&&x<=b.x+b.w+3&&y>=b.y-3&&y<=b.y+b.h+3){hit=b;break}
   if(E.mode==='write'){
     const g=geoAt(x,y);if(!g)return;const p=pitchAt(g,y);const s=g.s;
@@ -309,8 +326,8 @@ function hover(e){
   const p=pitchAt(g,y);const topDia=E.fig.staves[g.s].clef==='bass'?26:38;const yy=g.top+(topDia-dia(p))*g.sp/2;
   if(!gh){gh=document.createElementNS('http://www.w3.org/2000/svg','g');gh.setAttribute('class','nghost');svg.appendChild(gh)}
   let led='';const lines=[];if(yy<g.top-1)for(let ly=g.top-g.sp;ly>=yy-1;ly-=g.sp)lines.push(ly);if(yy>g.top+4*g.sp+1)for(let ly=g.top+5*g.sp;ly<=yy+1;ly+=g.sp)lines.push(ly);
-  led=lines.map(ly=>`<line x1="${x-9}" x2="${x+9}" y1="${ly}" y2="${ly}" stroke="#2346d8" stroke-opacity=".5"/>`).join('');
-  gh.innerHTML=`${led}<ellipse cx="${x}" cy="${yy}" rx="6" ry="4.4" transform="rotate(-20 ${x} ${yy})" fill="#2346d8" fill-opacity=".55"/>`;
+  led=lines.map(ly=>`<line x1="${x-9}" x2="${x+9}" y1="${ly}" y2="${ly}" stroke="#3e5a78" stroke-opacity=".5"/>`).join('');
+  gh.innerHTML=`${led}<ellipse cx="${x}" cy="${yy}" rx="6" ry="4.4" transform="rotate(-20 ${x} ${yy})" fill="#3e5a78" fill-opacity=".55"/>`;
 }
 
 function selMeasure(){const {s,i}=E.sel;if(i<0)return 0;const ms=measures(E.fig,E.fig.staves[s]);const k=ms.findIndex(m=>m.some(x=>x.i===i));return k<0?Math.max(0,ms.length-1):k}
@@ -359,10 +376,10 @@ function render(){
           const keys=e.r?[s.clef==='bass'?'d/3':'b/4']:sortKeys(e.k);
           const n=new V.StaveNote({keys,duration:e.d+(e.r?'r':''),clef:s.clef,dots:e.dot?1:0,auto_stem:true});
           if(e.dot)V.Dot.buildAndAttach([n],{all:true});
-          const sel=E.sel.s===si&&E.sel.i===i,pl=E.playIdx&&E.playIdx.s===si&&E.playIdx.i===i;
-          if(pl)n.setStyle({fillStyle:'#e53935',strokeStyle:'#e53935'});
-          else if(sel){const st2={fillStyle:'#2346d8',strokeStyle:'#2346d8'};
-            if(E.sel.k!=null&&keys.length>1){n.setStyle({fillStyle:'#5d7be6',strokeStyle:'#5d7be6'});try{n.setKeyStyle(E.sel.k,{fillStyle:'#e65100',strokeStyle:'#e65100'})}catch(err){}}
+          const [rlo,rhi]=E.anchor!=null?selRange():[E.sel.i,E.sel.i];const sel=E.sel.s===si&&i>=rlo&&i<=rhi,pl=E.playIdx&&E.playIdx.s===si&&E.playIdx.i===i;
+          if(pl)n.setStyle({fillStyle:'#a5473d',strokeStyle:'#a5473d'});
+          else if(sel){const st2={fillStyle:'#3e5a78',strokeStyle:'#3e5a78'};
+            if(E.sel.k!=null&&keys.length>1){n.setStyle({fillStyle:'#8aa0b8',strokeStyle:'#8aa0b8'});try{n.setKeyStyle(E.sel.k,{fillStyle:'#a5473d',strokeStyle:'#a5473d'})}catch(err){}}
             else n.setStyle(st2)}
           if(e.txt&&si===f.staves.length-1){const a=new V.Annotation(e.txt).setVerticalJustification(V.Annotation.VerticalJustify.BOTTOM);a.setFont('Source Serif 4, Georgia, serif',12,'600');n.addModifier(a,0)}
           noteObjs[si][i]={n,row:ri};n.__i=i;return n});
@@ -394,7 +411,7 @@ function render(){
     try{if(a.row===b.row)new V.StaveTie({first_note:a.n,last_note:b.n,first_indices:fi,last_indices:li}).setContext(ctx).draw();
       else{new V.StaveTie({first_note:a.n,last_note:null,first_indices:fi,last_indices:fi}).setContext(ctx).draw();new V.StaveTie({first_note:null,last_note:b.n,first_indices:li,last_indices:li}).setContext(ctx).draw()}}catch(err){}}));
   // caret when selection is "before first note"
-  if(E.sel.i<0){const r=E.rows.find(r=>r.s===E.sel.s&&r.row===0);if(r){const svg=div.querySelector('svg');const l=document.createElementNS('http://www.w3.org/2000/svg','rect');l.setAttribute('x',head+6);l.setAttribute('y',r.y0+18);l.setAttribute('width',3);l.setAttribute('height',44);l.setAttribute('fill','#2346d8');svg.appendChild(l)}}
+  if(E.sel.i<0){const r=E.rows.find(r=>r.s===E.sel.s&&r.row===0);if(r){const svg=div.querySelector('svg');const l=document.createElementNS('http://www.w3.org/2000/svg','rect');l.setAttribute('x',head+6);l.setAttribute('y',r.y0+18);l.setAttribute('width',3);l.setAttribute('height',44);l.setAttribute('fill','#3e5a78');svg.appendChild(l)}}
 }
 
 window.Notation={open,close,newFigure,toMusicXML,toMIDI,isOpen:()=>!!E,keys:KEYS,times:TIMES};
