@@ -204,7 +204,10 @@ input.cpick{width:28px;height:28px;padding:0;border:0;border-radius:50%;backgrou
 input.cpick::-webkit-color-swatch-wrapper{padding:0}
 input.cpick::-webkit-color-swatch{border:2px solid var(--panel);border-radius:50%;box-shadow:0 0 0 1px var(--line)}
 input.cpick::-moz-color-swatch{border:2px solid var(--panel);border-radius:50%}
-.row select.lsel{width:auto;max-width:140px;padding:4px 6px;font-size:13px}
+.row select.lsel{width:auto;min-width:84px;max-width:110px;padding:4px 6px;font-size:13px}
+.row:has(.lsel){flex-wrap:wrap}
+.row:has(.lsel) select.lsel{flex:1 1 100%;max-width:none}
+.row:has(.lsel) .ghost{padding:3px 5px;min-height:28px}
 .rule{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:14px}
 .rule span{flex:1}
 .rule select{width:auto;max-width:150px;padding:4px 6px;font-size:13px}
@@ -232,6 +235,9 @@ input.cpick::-moz-color-swatch{border:2px solid var(--panel);border-radius:50%}
 .nscore:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
 .nempty{color:#5d636e;margin:8px 4px 0}
 .tabw .tab .fic{font-family:"Noto Music",serif;margin-right:4px}
+#tip{position:fixed;z-index:60;max-width:300px;background:var(--ink);color:var(--bg);border-radius:8px;padding:7px 10px;font-size:12.5px;line-height:1.4;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#tip kbd{font:600 11px "IBM Plex Sans",sans-serif;border:1px solid color-mix(in srgb,var(--bg) 40%,transparent);border-radius:4px;padding:0 5px;margin-left:8px}
+#tip .td{opacity:.8;margin-top:2px}
 /* modal */
 #modal{position:fixed;inset:0;background:rgba(10,12,16,.5);display:grid;place-items:center;z-index:50;padding:16px}
 .dlg{background:var(--panel);border-radius:14px;padding:20px;width:min(460px,100%);max-height:90vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.35)}
@@ -331,24 +337,27 @@ const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 
-const PALETTE=[
+const BRIGHT=[
+ {c:'#1a1a1a',n:'Ink'},{c:'#e53935',n:'Red'},{c:'#fb8c00',n:'Orange'},{c:'#fdd835',n:'Yellow'},
+ {c:'#43a047',n:'Green'},{c:'#00acc1',n:'Teal'},{c:'#1e88e5',n:'Blue'},{c:'#8e24aa',n:'Purple'},{c:'#d81b60',n:'Pink'}];
+const MUTED=[
  {c:'#1f2124',n:'Ink'},{c:'#a5473d',n:'Brick'},{c:'#c27c45',n:'Clay'},{c:'#cfa64a',n:'Ochre'},
  {c:'#7d9670',n:'Sage'},{c:'#4f8580',n:'Teal'},{c:'#55708f',n:'Slate'},{c:'#7e6488',n:'Plum'},{c:'#b9768a',n:'Rose'}];
-const OLDP=['#1a1a1a','#e53935','#fb8c00','#fdd835','#43a047','#00acc1','#1e88e5','#8e24aa','#d81b60'];
+const PALETTE=BRIGHT;
 function fitToolColors(p){for(const k in TOOL_DEF){if(p.labels.some(l=>l.c===S.tc[k]))continue;const ix=PALETTE.findIndex(x=>x.c===TOOL_DEF[k].c);
-  const old=ix>=0&&p.labels.find(l=>l.c===OLDP[ix]);S.tc[k]=old?old.c:(p.labels.find(l=>l.c===TOOL_DEF[k].c)||p.labels[0]||{c:TOOL_DEF[k].c}).c}}
+  const old=ix>=0&&p.labels.find(l=>l.c===MUTED[ix].c);S.tc[k]=old?old.c:(p.labels.find(l=>l.c===TOOL_DEF[k].c)||p.labels[0]||{c:TOOL_DEF[k].c}).c}}
 const TOOLS=[
- {id:'sel',k:'v',n:'Select',i:'<path d="M5 3l13 8-6 1.5L9 19z"/>'},
- {id:'hl',k:'h',n:'Highlighter',i:'<path d="M14 4l6 6-9 9H5v-6z"/><path d="M3 21h8"/>'},
- {id:'box',k:'b',n:'Box',i:'<rect x="4" y="6" width="16" height="12" rx="1"/>'},
- {id:'shp',k:'o',n:'Shapes',i:'<rect x="3" y="9" width="10" height="10" rx="1"/><circle cx="16" cy="8" r="5"/>'},
- {id:'pen',k:'p',n:'Pen',i:'<path d="M4 20c4-1 6-5 9-9s5-6 7-7"/>'},
- {id:'sec',k:'s',n:'Section',i:'<path d="M7 3v18"/><path d="M7 4h11l-3 3 3 3H7"/>'},
- {id:'rn',k:'r',n:'Numeral or chord',i:'<path d="M5 6h4M7 6v12M5 18h4M12 6l3 12 3-12"/>'},
- {id:'txt',k:'t',n:'Text',i:'<path d="M5 6V5h14v1M12 5v14M9 19h6"/>'},
- {id:'note',k:'n',n:'Note',i:'<path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/>'},
- {id:'erase',k:'e',n:'Eraser',i:'<path d="M8 20h12"/><path d="M4 15l9-9 6 6-7 7H8z"/>'}];
-const TOOL_DEF={hl:{c:'#cfa64a',w:14,min:4,max:40},pen:{c:'#1f2124',w:1.4,min:.4,max:5},box:{c:'#cfa64a'},shp:{c:'#1f2124',w:1.6,min:.5,max:6},sec:{c:'#a5473d'},rn:{c:'#1f2124'},txt:{c:'#1f2124'},note:{c:'#55708f'}};
+ {id:'sel',k:'v',n:'Select: click a mark to edit or move it; drag the page to scroll',i:'<path d="M5 3l13 8-6 1.5L9 19z"/>'},
+ {id:'hl',k:'h',n:'Highlighter: drag over the music (hold Shift for a straight line)',i:'<path d="M14 4l6 6-9 9H5v-6z"/><path d="M3 21h8"/>'},
+ {id:'box',k:'b',n:'Box: drag to shade a rectangle',i:'<rect x="4" y="6" width="16" height="12" rx="1"/>'},
+ {id:'shp',k:'o',n:'Shapes: rectangle, circle, arrow or line (hold Shift to keep it square or snap to 45°)',i:'<rect x="3" y="9" width="10" height="10" rx="1"/><circle cx="16" cy="8" r="5"/>'},
+ {id:'pen',k:'p',n:'Pen: draw freehand (hold Shift for a straight line)',i:'<path d="M4 20c4-1 6-5 9-9s5-6 7-7"/>'},
+ {id:'sec',k:'s',n:'Section mark: drag down beside a passage to add it to Contents',i:'<path d="M7 3v18"/><path d="M7 4h11l-3 3 3 3H7"/>'},
+ {id:'rn',k:'r',n:'Numerals and chords: click to type, Space for the next chord, Enter to finish. Drag right for an extension line. Key change: F: I. Pivot: iv=F: ii',i:'<path d="M5 6h4M7 6v12M5 18h4M12 6l3 12 3-12"/>'},
+ {id:'txt',k:'t',n:'Text: click and type on the score',i:'<path d="M5 6V5h14v1M12 5v14M9 19h6"/>'},
+ {id:'note',k:'n',n:'Note: click to pin a comment, with optional links to essays or other scores',i:'<path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/>'},
+ {id:'erase',k:'e',n:'Eraser: click or drag over marks',i:'<path d="M8 20h12"/><path d="M4 15l9-9 6 6-7 7H8z"/>'}];
+const TOOL_DEF={hl:{c:'#fdd835',w:14,min:4,max:40},pen:{c:'#1a1a1a',w:1.4,min:.4,max:5},box:{c:'#fdd835'},shp:{c:'#1a1a1a',w:1.6,min:.5,max:6},sec:{c:'#e53935'},rn:{c:'#1a1a1a'},txt:{c:'#1a1a1a'},note:{c:'#1e88e5'}};
 
 try{var _clip=JSON.parse(localStorage.getItem('sa_clip')||'null')}catch(e){var _clip=null}
 const S={store:null,projects:[],proj:null,score:null,pages:{},tool:'hl',tc:{},tw:{},layer:null,sel:null,undo:[],redo:[],tagFilter:null,clip:_clip,side:'files',docs:{},scale:1,curPage:1};
@@ -894,7 +903,7 @@ function renderInsp(){
   const el=$('#insp');const m=S.sel&&S.score&&findMark(S.sel.i,S.sel.id);
   inspOn=!!m;el.hidden=!m;if(!m){el.innerHTML='';return}
   const p=S.proj;
-  const sw=p.labels.map(l=>`<button class="sw${l.c===m.color?' on':''}" data-ic="${esc(l.c)}" style="background:${esc(l.c)}" title="${esc(l.name||l.n||l.c)}"></button>`).join('');
+  const sw=p.labels.map(l=>`<button class="sw${l.c===m.color?' on':''}" data-ic="${esc(l.c)}" style="background:${esc(l.c)}" data-tip="${esc(swTip(l))}" aria-label="${esc(l.name||l.n||l.c)}"></button>`).join('');
   const lay=`<select data-ilay>${p.layers.map(l=>`<option value="${esc(l.id)}"${l.id===m.layer?' selected':''}>${esc(l.name)}</option>`).join('')}</select>`;
   let extra='';
   if(m.type==='rn'||m.type==='txt')extra=`<select data-isize>${SIZE_OPTS.map(o=>`<option value="${o.v}"${String(m.size||11)===o.v?' selected':''}>${o.t}</option>`).join('')}</select>`;
@@ -1177,18 +1186,24 @@ async function jumpTo(sid,page,y,mid){
 
 /* ---------- toolbar ---------- */
 function renderTools(){
-  $('#toolbtns').innerHTML=TOOLS.map(t=>`<button class="tb${S.tool===t.id?' on':''}" data-t="${t.id}" title="${esc(t.n)} (${t.k.toUpperCase()})" aria-label="${esc(t.n)}"><svg viewBox="0 0 24 24">${t.i}</svg></button>`).join('');
+  $('#toolbtns').innerHTML=TOOLS.map(t=>`<button class="tb${S.tool===t.id?' on':''}" data-t="${t.id}" data-tip="${esc(t.n)}" data-key="${t.k.toUpperCase()}" aria-label="${esc(t.n)} (${t.k.toUpperCase()})"><svg viewBox="0 0 24 24">${t.i}</svg></button>`).join('');
   const al=S.proj.layers.find(l=>l.id===S.layer);$('#laybtn').textContent=(al?al.name:'Layer')+' ▾';
   if(!$('#laypop').hidden)renderLayPop();
   const cur=S.tc[S.tool];const has=S.tool in TOOL_DEF;
   $('#swatches').hidden=!has;
-  $('#swatches').innerHTML=S.proj.labels.map(l=>`<button class="sw${l.c===cur?' on':''}" data-c="${esc(l.c)}" style="background:${esc(l.c)}" title="${esc(l.name||l.n||l.c)}" aria-label="${esc(l.name||l.n||l.c)}"></button>`).join('')+`<button class="tb" id="addcolor" title="Add or edit colors" style="width:30px;height:30px">+</button><span id="swlabel">${esc(labelOf(cur))}</span>`;
+  $('#swatches').innerHTML=S.proj.labels.map(l=>`<button class="sw${l.c===cur?' on':''}" data-c="${esc(l.c)}" style="background:${esc(l.c)}" data-tip="${esc(swTip(l))}" aria-label="${esc(l.name||l.n||l.c)}"></button>`).join('')+`<button class="tb" id="addcolor" title="Add or edit colors" style="width:30px;height:30px">+</button><span id="swlabel">${esc(labelOf(cur))}</span>`;
   const tw=TOOL_DEF[S.tool];const wEl=$('#width');wEl.parentElement.hidden=!(tw&&tw.max);
   if(tw&&tw.max)wEl.value=Math.round((S.tw[S.tool]-tw.min)/(tw.max-tw.min)*100);
   $('#shapegrp').hidden=S.tool!=='shp';document.querySelectorAll('#shapegrp [data-shape]').forEach(b=>b.classList.toggle('on',b.dataset.shape===(S.shape||'rect')));
   applyToolClass();
 }
 $('#shapegrp').onclick=e=>{const b=e.target.closest('[data-shape]');if(b){S.shape=b.dataset.shape;renderTools()}};
+const tipEl=document.createElement('div');tipEl.id='tip';tipEl.hidden=true;document.body.appendChild(tipEl);let tipT=null;
+document.addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('[data-tip]');clearTimeout(tipT);if(!b||e.pointerType==='touch'){tipEl.hidden=true;return}
+  tipT=setTimeout(()=>{const [h,...rest]=b.dataset.tip.split(': ');tipEl.innerHTML=`<div><b>${esc(h)}</b>${b.dataset.key?`<kbd>${esc(b.dataset.key)}</kbd>`:''}</div>${rest.length?`<div class="td">${esc((x=>x[0].toUpperCase()+x.slice(1))(rest.join(': ')))}</div>`:''}`;
+    tipEl.hidden=false;const r=b.getBoundingClientRect(),w=tipEl.offsetWidth;tipEl.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tipEl.style.top=(r.bottom+8)+'px'},250)});
+document.addEventListener('pointerdown',()=>{clearTimeout(tipT);tipEl.hidden=true});
+const swTip=l=>l.name?l.name+': '+(l.n||l.c):(l.n||l.c);
 const labelOf=c=>{const l=S.proj.labels.find(x=>x.c===c);return l&&l.name||''};
 function applyToolClass(){const t=S.tool;viewer.classList.toggle('drawtool',!['sel','erase'].includes(t));viewer.classList.toggle('seltool',t==='sel');viewer.classList.toggle('erasetool',t==='erase');viewer.classList.toggle('scrolltool',t==='sel')}
 function setTool(t){if(IL){commitInline();closeInline()}S.tool=t;hideGhost();if(t!=='sel'&&S.sel){S.sel=null;redrawAll()}renderTools()}
@@ -1287,9 +1302,10 @@ function renderSide(){
     h='';
     const cnt={};for(const [k,arr] of Object.entries(S.pages))if(k.startsWith(p.id+'__'))for(const m of arr)cnt[m.color]=(cnt[m.color]||0)+1;
     const lopts=sel=>`<option value="">Any layer</option>`+p.layers.map(l=>`<option value="${esc(l.id)}"${sel===l.id?' selected':''}>→ ${esc(l.name)}</option>`).join('');
-    h+=p.labels.map((l,k)=>`<div class="row"><input type="color" class="cpick" data-lc="${k}" value="${esc(l.c)}" title="Change color"><input type="text" data-lab="${k}" value="${esc(l.name)}" placeholder="${esc(l.n||'Unnamed')}" aria-label="Label for ${esc(l.n||'color')}"><span class="cnt" title="Marks in this color">${cnt[l.c]||''}</span></div><div class="row small" style="padding:0 0 8px 36px;gap:4px"><select class="lsel" data-llay="${k}" title="Layer for this color">${lopts(l.layer)}</select><button class="ghost small" data-shade="${k}">+ Shade</button>${p.labels.length>1?`<button class="ghost small" data-cdel="${k}">Remove</button>`:''}</div>`).join('');
+    h+=p.labels.map((l,k)=>`<div class="row"><input type="color" class="cpick" data-lc="${k}" value="${esc(l.c)}" title="Change color"><input type="text" data-lab="${k}" value="${esc(l.name)}" placeholder="${esc(l.n||'Unnamed')}" aria-label="Label for ${esc(l.n||'color')}"><span class="cnt" title="Marks in this color">${cnt[l.c]||''}</span></div><div class="row small" style="padding:0 0 8px 36px;gap:4px"><select class="lsel" data-llay="${k}" title="Layer for this color">${lopts(l.layer)}</select><button class="ghost small" data-move="${k}" title="Move every mark in this color (and its name) to another color">Move…</button><button class="ghost small" data-shade="${k}" title="Add a lighter shade">Lighter</button><button class="ghost small" data-shade="${k}" data-dark="1" title="Add a darker shade">Darker</button>${p.labels.length>1?`<button class="ghost small" data-cdel="${k}" title="Remove color" aria-label="Remove color">×</button>`:''}</div>`).join('');
     h+='<button id="newcolor">+ Add color</button>';
-    if(p.labels.some(l=>OLDP.includes(l.c)))h+='<div style="margin-top:14px"><button class="ghost small" id="mutepal">Switch to the muted palette</button></div>';
+    const hasB=p.labels.some(l=>BRIGHT.some(x=>x.c===l.c)),hasM=p.labels.some(l=>MUTED.some(x=>x.c===l.c));
+    if(hasB||hasM)h+=`<div class="row small" style="margin-top:14px;flex-wrap:wrap">${hasM?'<button class="ghost small" data-pal="bright">Switch to the bright palette</button>':''}${hasB?'<button class="ghost small" data-pal="muted">Switch to the muted palette</button>':''}</div>`;
   }else if(S.side==='notes'){
     const ns=allMarks('note');
     if(!ns.length)h='<p class="empty-side">No notes yet.</p>';
@@ -1323,10 +1339,17 @@ $('#sidebody').addEventListener('click',async e=>{
   const pn=t.closest('[data-pin]');if(pn)return togglePin(pn.dataset.pin);
   const fs=t.closest('[data-fset]');if(fs){const [k,id]=fs.dataset.fset.split('|');if(k==='s')return editScore(id);return editFigure(id)}
   const fr=t.closest('[data-frm]');if(fr){const [k,id]=fr.dataset.frm.split('|');if(k==='s'){const x=p.scores.find(q=>q.id===id);if(x)removeScore(x)}else{const f=p.figures.find(q=>q.id===id);if(f)removeFigure(f)}return}
-  if(t.dataset.shade!=null){const k=+t.dataset.shade,l=p.labels[k];p.labels.splice(k+1,0,{id:'c_'+uid(),c:uniqueColor(lighten(l.c,.45)),n:'Lighter '+(l.name||l.n||'shade'),name:l.name?l.name+'A':'',layer:l.layer});saveProject();renderSide();renderTools();return}
+  if(t.dataset.move!=null){const l=p.labels[+t.dataset.move];const others=p.labels.filter(x=>x!==l);if(!others.length)return;
+    const v=await dialog({title:`Move ${l.name||l.n||'this color'} to…`,fields:[{id:'to',label:'New color',type:'select',value:others[0].c,options:others.map(x=>({v:x.c,t:(x.n||x.c)+(x.name?' ('+x.name+')':'')}))},
+      {id:'name',label:'Also move the name',type:'select',value:l.name?'yes':'no',options:[{v:'yes',t:'Yes'},{v:'no',t:'No'}]}],ok:'Move'});
+    if(!v)return;const tl=p.labels.find(x=>x.c===v.to);if(!tl)return;recolor(l.c,tl.c);
+    if(v.name==='yes'&&l.name){tl.name=l.name;l.name='';if(l.layer&&!tl.layer){tl.layer=l.layer}}
+    saveProject();renderSide();renderTools();redrawAll();flashMsg('Moved');return}
+  if(t.dataset.shade!=null){const k=+t.dataset.shade,l=p.labels[k],dk=!!t.dataset.dark;p.labels.splice(k+1,0,{id:'c_'+uid(),c:uniqueColor(dk?darken(l.c,.35):lighten(l.c,.45)),n:(dk?'Darker ':'Lighter ')+(l.name||l.n||'shade'),name:l.name?l.name+(dk?' (dark)':' (light)'):'',layer:l.layer});saveProject();renderSide();renderTools();return}
   if(t.dataset.cdel!=null){const k=+t.dataset.cdel,l=p.labels[k];if(!await confirmDlg('Remove this color?','Marks already drawn in it stay on the score, without a label.','Remove'))return;p.labels.splice(k,1);saveProject();renderSide();renderTools();return}
-  if(t.id==='mutepal'){for(const l of p.labels){const ix=OLDP.indexOf(l.c);if(ix<0||p.labels.some(x=>x.c===PALETTE[ix].c))continue;const nc=PALETTE[ix].c;recolor(l.c,nc);if(l.n===['Ink','Red','Orange','Yellow','Green','Teal','Blue','Purple','Pink'][ix])l.n=PALETTE[ix].n;l.c=nc}
-    for(const k in TOOL_DEF)if(OLDP.includes(S.tc[k]))S.tc[k]=PALETTE[OLDP.indexOf(S.tc[k])].c;saveProject();renderSide();renderTools();redrawAll();return}
+  if(t.dataset.pal){const [F,T]=t.dataset.pal==='muted'?[BRIGHT,MUTED]:[MUTED,BRIGHT];
+    for(const l of p.labels){const ix=F.findIndex(x=>x.c===l.c);if(ix<0||p.labels.some(x=>x.c===T[ix].c))continue;recolor(l.c,T[ix].c);if(!l.n||l.n===F[ix].n)l.n=T[ix].n;l.c=T[ix].c}
+    for(const k in TOOL_DEF){const ix=F.findIndex(x=>x.c===S.tc[k]);if(ix>=0)S.tc[k]=T[ix].c}saveProject();renderSide();renderTools();redrawAll();return}
   if(t.id==='newcolor'){p.labels.push({id:'c_'+uid(),c:uniqueColor('#607d8b'),n:'New color',name:'',layer:''});saveProject();renderSide();renderTools();setTimeout(()=>{const ins=document.querySelectorAll('#sidebody .cpick');const last=ins[ins.length-1];if(last)last.click()},50);return}
   if(t.id==='addlayer'){const v=await dialog({title:'New layer',fields:[{id:'name',label:'Name',ph:''}],ok:'Add'});
     if(v&&v.name.trim()){const l={id:'l_'+uid(),name:v.name.trim(),visible:true};p.layers.push(l);setLayer(l.id)}return}
@@ -1349,6 +1372,7 @@ $('#sidebody').addEventListener('change',e=>{
   if(t.id==='dimchk'){S.dimOthers=t.checked;redrawAll();return}
 });
 $('#sidebody').addEventListener('input',e=>{const t=e.target;if(t.dataset.lab!=null){S.proj.labels[+t.dataset.lab].name=t.value.slice(0,40);saveProject();renderTools()}});
+function darken(hex,f){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n&255].map(v=>Math.round(v*(1-f)));return'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
 function lighten(hex,f){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n&255].map(v=>Math.round(v+(255-v)*f));return'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
 function uniqueColor(c){const used=new Set(S.proj.labels.map(l=>l.c));let n=parseInt(c.slice(1),16);while(used.has('#'+n.toString(16).padStart(6,'0')))n=(n+1)%0x1000000;return'#'+n.toString(16).padStart(6,'0')}
 function recolor(oldC,newC){
