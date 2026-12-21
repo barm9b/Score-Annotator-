@@ -31,6 +31,7 @@ After a new deploy, an installed copy picks up the change the next time it opens
 | `notation.js` | Notation editor |
 | `vexflow.js` | VexFlow 4.2.5, notation rendering |
 | `pdf.min.js`, `pdf.worker.min.js` | pdf.js 3.11.174, PDF rendering |
+| `pdf-lib.min.js` | pdf-lib 1.17.1, PDF export with markups |
 | `piano.js` | Piano samples for playback |
 | `sw.js` | Offline cache (service worker) |
 | `manifest.webmanifest`, `icon-*.png` | Install metadata |
@@ -39,5 +40,6 @@ After a new deploy, an installed copy picks up the change the next time it opens
 
 - pdf.js, Mozilla, Apache License 2.0
 - VexFlow, MIT License
+- pdf-lib, Andrew Dillon, MIT License
 - Piano samples: FluidR3 GM soundfont (Frank Wen), CC BY 3.0, via gleitz/midi-js-soundfonts
 - Fonts load from Google Fonts: IBM Plex Sans, Source Serif 4, Noto Music (SIL Open Font License)

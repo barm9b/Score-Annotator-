@@ -229,7 +229,11 @@ input.cpick::-moz-color-swatch{border:2px solid var(--panel);border-radius:50%}
 .nhelp div{display:flex;gap:10px;align-items:baseline}
 .nhelp kbd{font:600 12px "IBM Plex Sans",sans-serif;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;white-space:nowrap;min-width:9em;text-align:center}
 .nhelp p{grid-column:1/-1;margin:6px 0 0}
-.npaper{background:#fff;color:#15171a;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.06);padding:20px 16px;max-width:1100px}
+.npop{position:absolute;z-index:6;display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.14);padding:4px 6px;color:var(--ink)}
+.npop span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.npop input{width:130px;font-size:15px;padding:3px 6px;border:1px solid var(--line);border-radius:5px}
+.nstat{align-self:center;font-size:12px;color:var(--mute);letter-spacing:.02em}
+.npaper{position:relative;background:#fff;color:#15171a;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.06);padding:20px 16px;max-width:1100px}
 .ntitle{font:600 22px "Source Serif 4",serif;margin:0 0 6px;text-align:center}
 .nscore{outline:none;cursor:pointer}
 .nscore:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
@@ -238,6 +242,15 @@ input.cpick::-moz-color-swatch{border:2px solid var(--panel);border-radius:50%}
 #tip{position:fixed;z-index:60;max-width:300px;background:var(--ink);color:var(--bg);border-radius:8px;padding:7px 10px;font-size:12.5px;line-height:1.4;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 #tip kbd{font:600 11px "IBM Plex Sans",sans-serif;border:1px solid color-mix(in srgb,var(--bg) 40%,transparent);border-radius:4px;padding:0 5px;margin-left:8px}
 #tip .td{opacity:.8;margin-top:2px}
+.lblk{border-radius:8px;padding:2px 0}
+.lblk.dragover,.ghd.dragover{box-shadow:inset 0 2px 0 var(--acc)}
+.lblk.dragging,.ghd.dragging{opacity:.4}
+.grip{cursor:grab;color:var(--mute);font-size:14px;width:12px;flex:none;user-select:none}
+.ghd{display:flex;align-items:center;gap:6px;margin:16px 0 4px;padding:4px 0;border-bottom:1px solid var(--line)}
+.ghd .gname{flex:1;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;border:0;background:transparent;padding:2px 0}
+.ghd input.gname:focus{background:var(--panel2);padding:2px 6px}
+.gempty{margin:6px 0 6px 18px}
+.swsep{width:1px;height:18px;background:var(--line);margin:0 5px}
 /* modal */
 #modal{position:fixed;inset:0;background:rgba(10,12,16,.5);display:grid;place-items:center;z-index:50;padding:16px}
 .dlg{background:var(--panel);border-radius:14px;padding:20px;width:min(460px,100%);max-height:90vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.35)}
@@ -263,7 +276,7 @@ input.cpick::-moz-color-swatch{border:2px solid var(--panel);border-radius:50%}
 <section id="home" hidden>
   <div class="hero"><div class="in">
     <h1>Score Annotator</h1>
-    <button class="pri" id="newproj">New project</button>
+    <button class="pri" id="newproj">New project</button> <button id="openprojfile" data-tip="Open a project saved from this app on any device">Open project file</button>
   </div></div>
   <div class="homebody">
     <div class="chips" id="tagchips"></div>
@@ -320,6 +333,7 @@ input.cpick::-moz-color-swatch{border:2px solid var(--panel);border-radius:50%}
 
 <div id="modal" hidden></div>
 <input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+<input type="file" id="projfile" hidden>
 
 <script src="pdf.min.js"></script>
 <script src="vexflow.js"></script>
@@ -360,7 +374,7 @@ const TOOLS=[
 const TOOL_DEF={hl:{c:'#fdd835',w:14,min:4,max:40},pen:{c:'#1a1a1a',w:1.4,min:.4,max:5},box:{c:'#fdd835'},shp:{c:'#1a1a1a',w:1.6,min:.5,max:6},sec:{c:'#e53935'},rn:{c:'#1a1a1a'},txt:{c:'#1a1a1a'},note:{c:'#1e88e5'}};
 
 try{var _clip=JSON.parse(localStorage.getItem('sa_clip')||'null')}catch(e){var _clip=null}
-const S={store:null,projects:[],proj:null,score:null,pages:{},tool:'hl',tc:{},tw:{},layer:null,sel:null,undo:[],redo:[],tagFilter:null,clip:_clip,side:'files',docs:{},scale:1,curPage:1};
+const S={store:null,projects:[],proj:null,score:null,pages:{},tool:'hl',tc:{},tw:{},layer:null,sel:null,undo:[],redo:[],tagFilter:null,more:[],clip:_clip,side:'files',docs:{},scale:1,curPage:1};
 for(const k in TOOL_DEF){S.tc[k]=TOOL_DEF[k].c;S.tw[k]=TOOL_DEF[k].w}
 
 /* ---------- storage ---------- */
@@ -435,13 +449,25 @@ function showStatus(){const el=$('#status');if(!el||!S.store)return;
 addEventListener('beforeunload',e=>{if(pendingWrites()){e.preventDefault();e.returnValue=''}});
 
 let projTimer=null;
+const BC=('BroadcastChannel' in window)?new BroadcastChannel('score-annotator'):null;
+function openWindow(kind,id){const p=S.proj;if(!p)return;saveProject(true);for(const k in pageTimers){}
+  const u=location.pathname+'?p='+encodeURIComponent(p.id)+(kind==='f'?'&f=':'&s=')+encodeURIComponent(id);
+  const w=window.open(u,'_blank');if(!w)flashMsg('The browser blocked the new window')}
+if(BC)BC.onmessage=ev=>{const d=ev.data||{};
+  if(d.t==='proj'){const q=S.projects.find(x=>x.id===d.p.id);if(!q){S.projects.push(d.p);return}
+    if(S.proj===q){const keepScore=S.score&&S.score.id,keepFig=S.fig;let differs=false;for(const k of Object.keys(q))delete q[k];Object.assign(q,d.p);
+      if(keepScore)S.score=q.scores.find(x=>x.id===keepScore)||S.score;
+      if(keepFig){q.figures=q.figures||[];const ix=q.figures.findIndex(x=>x.id===keepFig.id);if(ix>=0){differs=JSON.stringify(q.figures[ix])!==JSON.stringify(keepFig);q.figures[ix]=keepFig}else{q.figures.push(keepFig);differs=true}}
+      renderTop();renderTools();renderSide();if(differs)saveProject()}
+    else{for(const k of Object.keys(q))delete q[k];Object.assign(q,d.p)}}
+  else if(d.t==='page'&&S.proj&&d.k.startsWith(S.proj.id+'__')){S.pages[d.k]=d.marks;const [,sid,pg]=d.k.split('__');if(S.score&&S.score.id===sid)drawPage(+pg);renderSideSoon()}};
 function saveProject(now){const p=S.proj;if(!p)return;p.updated=Date.now();clearTimeout(projTimer);
-  const go=()=>{const snap=clone(p);queueWrite('p:'+p.id,()=>S.store.saveProject(snap))};
+  const go=()=>{const snap=clone(p);queueWrite('p:'+p.id,()=>S.store.saveProject(snap));if(BC)try{BC.postMessage({t:'proj',p:snap})}catch(e){}};
   if(now)go();else projTimer=setTimeout(go,500)}
 const pageTimers={};
 function savePage(scoreId,i){const key=pk(scoreId,i),pid=S.proj.id,pages=S.pages;clearTimeout(pageTimers[key]);
   pageTimers[key]=setTimeout(()=>{delete pageTimers[key];const marks=clone(pages[key]||[]);
-    queueWrite('g:'+key,()=>marks.length?S.store.savePage({id:key,projectId:pid,scoreId,page:i,marks}):S.store.deletePage(key))},600);showStatus()}
+    queueWrite('g:'+key,()=>marks.length?S.store.savePage({id:key,projectId:pid,scoreId,page:i,marks}):S.store.deletePage(key));if(BC)try{BC.postMessage({t:'page',k:key,marks})}catch(e){}},600);showStatus()}
 const pk=(scoreId,i)=>S.proj.id+'__'+scoreId+'__'+i;
 
 /* ---------- dialog ---------- */
@@ -492,6 +518,8 @@ function renderHome(){
 $('#tagchips').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.tagFilter=b.dataset.t||null;renderHome()};
 $('#projgrid').onclick=e=>{if(e.target.closest('#newcard'))return createProject();const c=e.target.closest('[data-id]');if(c)openProject(c.dataset.id)};
 $('#newproj').onclick=()=>createProject();
+$('#openprojfile').onclick=()=>{const f=$('#projfile');f.value='';f.click()};
+$('#projfile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)openProjectFile(f)};
 async function createProject(){
   const v=await dialog({title:'New project',fields:[{id:'name',label:'Title',ph:'Symphony No. 3'},{id:'composer',label:'Composer or author',ph:'Camille Saint-Saëns'},{id:'kind',label:'Kind',type:'select',value:'score',options:KINDS},{id:'tags',label:'Tags',ph:'symphony, sonata form'}],ok:'Create'});
   if(!v||!v.name.trim())return;
@@ -504,13 +532,13 @@ const parseTags=s=>[...new Set(String(s||'').split(',').map(t=>t.trim().replace(
 async function openProject(id,target){
   const p=S.projects.find(x=>x.id===id);if(!p)return renderHome();
   if(S.score)S.score.lastPage=S.curPage;
-  closeFigure();S.proj=p;S.score=null;S.pages={};S.undo=[];S.redo=[];S.sel=null;
+  closeFigure();S.proj=p;S.score=null;S.pages={};S.undo=[];S.redo=[];S.sel=null,S.more=[];
   p.labels=p.labels||PALETTE.map(x=>({c:x.c,name:''}));
   for(const l of p.labels){if(!l.id)l.id='c_'+uid();if(l.n==null)l.n=(PALETTE.find(x=>x.c===l.c)||{}).n||'';if(l.layer==null)l.layer=''}
   p.toolLayers=p.toolLayers||{};p.figures=p.figures||[];p.layers=p.layers||[];p.essays=p.essays||[];p.scores=p.scores||[];
   if(!p.layers.length)p.layers.push({id:'l_'+uid(),name:'Markup',visible:true});
   S.layer=p.layers.find(l=>l.id===p.activeLayer)?.id||p.layers[0].id;
-  lsSet('sa_last',id);
+  if(!S.child)lsSet('sa_last',id);
   $('#home').hidden=true;$('#proj').hidden=false;
   fitToolColors(S.proj);
   renderTop();renderTools();renderSide();
@@ -519,11 +547,102 @@ async function openProject(id,target){
   try{for(const g of await S.store.loadPages(id))S.pages[g.id]=g.marks||[]}catch(e){saveErr='could not load marks'}
   loading(null);showStatus();renderSide();
   renderBack();
+  if(target&&target.f&&p.figures.some(x=>x.id===target.f)){openFigure(target.f);return}
   if(target&&p.scores.some(x=>x.id===target.s)){await jumpTo(target.s,target.page||1,target.y||0,target.mid);return}
   const fg=p.figures.find(x=>x.id===p.lastScore);if(fg){openFigure(fg.id);return}
   const s=p.scores.find(x=>x.id===p.lastScore)||p.scores[0];
   if(s)openScore(s.id);else if(p.figures[0])openFigure(p.figures[0].id);else showEmpty(true);
 }
+/* ---------- export: PDF with markups, project files ---------- */
+function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector(`script[data-src="${src}"]`)&&window.PDFLib){res();return}const sc=document.createElement('script');sc.src=src;sc.dataset.src=src;sc.onload=()=>res();sc.onerror=()=>rej(new Error('could not load '+src));document.head.appendChild(sc)})}
+const fileBase=n=>String(n||'score').replace(/\.pdf$/i,'').replace(/[\\/:*?"<>|]+/g,' ').trim()||'score';
+const toDataURL=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=()=>r(null);fr.readAsDataURL(b)});
+let fontCssP=null;
+function embeddedFonts(){if(fontCssP)return fontCssP;fontCssP=(async()=>{try{const l=document.querySelector('link[href*="fonts.googleapis"]');if(!l)return'';
+  const css=await (await fetch(l.href)).text();const keep=/^(latin|latin-ext|music|symbols|math)$/;let out='';
+  for(const blk of css.split(/(?=\/\*)/)){const lab=(blk.match(/^\/\*\s*([\w-]+)\s*\*\//)||[])[1];if(lab&&!keep.test(lab))continue;out+=blk}
+  for(const u of [...new Set([...out.matchAll(/url\((https:[^)]+)\)/g)].map(m=>m[1]))]){try{const d=await toDataURL(await (await fetch(u)).blob());if(d)out=out.split(u).join(d)}catch(e){}}
+  return out}catch(e){return''}})();return fontCssP}
+function exportCss(){const out=[];const re=/\.(mk|hl|pen|hit|rn|note|boxr|shp|sec|txt|acc|piv|ext|rk|chd|rl|l3|ah)\b/;
+  for(const sh of document.styleSheets){let rules;try{rules=sh.cssRules}catch(e){continue}
+    for(const r of rules){if(!r.selectorText||!re.test(r.selectorText))continue;if(/#|:hover|\.sel|\.dim|body|html|\.pgw|button|\.tb|\.t-/.test(r.selectorText))continue;out.push(r.cssText.replace(/mix-blend-mode:[^;]+;?/g,'').replace(/cursor:[^;]+;?/g,''))}}
+  return out.join('\n')+'\n.hit,.handle{display:none!important}'}
+function overlaySVG(marks,w,h,k,fonts,css){const NS='http://www.w3.org/2000/svg';const box=document.createElement('div');box.style.cssText='position:fixed;left:-30000px;top:0;width:10px;height:10px;overflow:hidden';document.body.appendChild(box);
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('width',w);svg.setAttribute('height',h);box.appendChild(svg);
+  svg.innerHTML=marks.map(markSVG).join('');svg.querySelectorAll('.rn').forEach(fitRn);svg.querySelectorAll('.hit,.handle,title').forEach(e=>e.remove());
+  svg.setAttribute('width',Math.round(w*k));svg.setAttribute('height',Math.round(h*k));
+  const st=document.createElementNS(NS,'style');st.textContent=fonts+'\n'+css;svg.insertBefore(st,svg.firstChild);
+  const str=new XMLSerializer().serializeToString(svg);box.remove();return str}
+async function svgToPng(str,W,H){const url=URL.createObjectURL(new Blob([str],{type:'image/svg+xml'}));
+  try{const img=new Image();await new Promise((r,j)=>{img.onload=r;img.onerror=()=>j(new Error('could not draw the marks'));img.src=url});
+    if(img.decode)try{await img.decode()}catch(e){}
+    const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(img,0,0,W,H);
+    const b=await new Promise(r=>c.toBlob(r,'image/png'));return new Uint8Array(await b.arrayBuffer())}finally{URL.revokeObjectURL(url)}}
+async function fileBytes(ref){const src=await S.store.openFile(ref);if(!src)return null;if(src.data)return src.data;const r=await fetch(src.url);if(!r.ok)return null;return new Uint8Array(await r.arrayBuffer())}
+async function exportMarkedPdf(sid){const p=S.proj,s=p&&p.scores.find(x=>x.id===sid);if(!s)return;
+  const keep={sel:S.sel,more:S.more,dim:S.dimOthers};S.sel=null;S.more=[];S.dimOthers=false;loading('Preparing the PDF…');
+  try{await loadScript('pdf-lib.min.js');const bytes=await fileBytes(s.ref);if(!bytes)throw new Error('this PDF is not stored on this device');
+    const {PDFDocument,degrees,BlendMode}=window.PDFLib;const doc=await PDFDocument.load(bytes,{ignoreEncryption:true});
+    const fonts=await embeddedFonts(),css=exportCss(),pages=doc.getPages();let n=0;
+    for(let i=1;i<=pages.length;i++){const marks=(S.pages[pk(sid,i)]||[]).filter(m=>visibleLayer(m.layer));if(!marks.length)continue;
+      loading(`Adding marks to page ${i} of ${pages.length}…`);n++;
+      const pg=pages[i-1],cb=pg.getCropBox(),rot=((pg.getRotation().angle%360)+360)%360,side=rot===90||rot===270;
+      const w=side?cb.height:cb.width,h=side?cb.width:cb.height,k=Math.min(3,Math.sqrt(12e6/(w*h)));
+      for(const mult of [true,false]){const ms=marks.filter(m=>(m.type==='hl'||m.type==='box')===mult);if(!ms.length)continue;
+        const img=await doc.embedPng(await svgToPng(overlaySVG(ms,w,h,k,fonts,css),Math.round(w*k),Math.round(h*k)));
+        const o={width:w,height:h,blendMode:mult?BlendMode.Multiply:BlendMode.Normal};
+        if(rot===0)Object.assign(o,{x:cb.x,y:cb.y});
+        else if(rot===90)Object.assign(o,{x:cb.x+cb.width,y:cb.y,rotate:degrees(90)});
+        else if(rot===180)Object.assign(o,{x:cb.x+cb.width,y:cb.y+cb.height,rotate:degrees(180)});
+        else Object.assign(o,{x:cb.x,y:cb.y+cb.height,rotate:degrees(270)});
+        pg.drawImage(img,o)}}
+    loading('Saving…');const out=await doc.save();loading(null);
+    if(!await downloadFile(fileBase(s.name)+' (marked).pdf',out,'application/pdf'))flashMsg('The download did not start');
+    else if(!n)flashMsg('No marks to add, so the PDF is unchanged')
+  }catch(e){loading(null);flashMsg('Could not export: '+(e&&e.message||e))}finally{S.sel=keep.sel;S.more=keep.more;S.dimOthers=keep.dim}}
+/* project file: a plain zip (stored) with project.json + pdf/<scoreId>.pdf */
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=~0;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return(~c)>>>0}
+function zipMake(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  for(const f of files){const nm=enc.encode(f.name),d=f.data,crc=crc32(d);
+    const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(12,0x21,true);lh.setUint32(14,crc,true);lh.setUint32(18,d.length,true);lh.setUint32(22,d.length,true);lh.setUint16(26,nm.length,true);
+    parts.push(new Uint8Array(lh.buffer),nm,d);
+    const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(14,0x21,true);ch.setUint32(16,crc,true);ch.setUint32(20,d.length,true);ch.setUint32(24,d.length,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+    cen.push(new Uint8Array(ch.buffer),nm);off+=30+nm.length+d.length}
+  const cs=cen.reduce((a,b)=>a+b.length,0),end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cs,true);end.setUint32(16,off,true);
+  return new Blob([...parts,...cen,new Uint8Array(end.buffer)],{type:'application/zip'})}
+function zipRead(buf){const u=new Uint8Array(buf),dv=new DataView(u.buffer,u.byteOffset,u.byteLength);let e=u.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('this is not a project file');
+  const n=dv.getUint16(e+10,true),dec=new TextDecoder(),out={};let q=dv.getUint32(e+16,true);
+  for(let k=0;k<n;k++){if(dv.getUint32(q,true)!==0x02014b50)throw new Error('the project file is damaged');
+    const meth=dv.getUint16(q+10,true),cs=dv.getUint32(q+20,true),nl=dv.getUint16(q+28,true),xl=dv.getUint16(q+30,true),cl=dv.getUint16(q+32,true),lo=dv.getUint32(q+42,true);
+    const name=dec.decode(u.subarray(q+46,q+46+nl)),st=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);out[name]={meth,data:u.subarray(st,st+cs)};q+=46+nl+xl+cl}
+  return out}
+async function unzipEntry(x){if(x.meth===0)return x.data;if(x.meth===8&&window.DecompressionStream){const s=new Blob([x.data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return new Uint8Array(await new Response(s).arrayBuffer())}throw new Error('the project file uses an unsupported format')}
+async function saveProjectFile(){const p=S.proj;if(!p)return;loading('Packing the project…');
+  try{const pages=Object.keys(S.pages).filter(k=>k.startsWith(p.id+'__')&&(S.pages[k]||[]).length).map(k=>{const [,scoreId,page]=k.split('__');return{scoreId,page:+page,marks:S.pages[k]}});
+    const files=[],missing=[];
+    for(const s of p.scores){loading('Packing '+s.name+'…');let b=null;try{b=await fileBytes(s.ref)}catch(e){}if(b)files.push({name:'pdf/'+s.id+'.pdf',data:b});else missing.push(s.name)}
+    const meta={format:'score-annotator-project',version:1,saved:new Date().toISOString(),project:clone(p),pages};
+    files.unshift({name:'project.json',data:new TextEncoder().encode(JSON.stringify(meta))});
+    const blob=zipMake(files);const data=new Uint8Array(await blob.arrayBuffer());loading(null);
+    if(!await downloadFile(fileBase(p.name)+'.scoreproject.zip',data,'application/zip'))flashMsg('The download did not start');
+    else if(missing.length)flashMsg('Saved. Not on this device, so not included: '+missing.join(', '))
+  }catch(e){loading(null);flashMsg('Could not save: '+(e&&e.message||e))}}
+async function openProjectFile(file){loading('Opening the project file…');
+  try{const z=zipRead(await file.arrayBuffer());if(!z['project.json'])throw new Error('this is not a Score Annotator project file');
+    const meta=JSON.parse(new TextDecoder().decode(await unzipEntry(z['project.json'])));if(meta.format!=='score-annotator-project'||!meta.project)throw new Error('this is not a Score Annotator project file');
+    const p=meta.project;const old=S.projects.find(x=>x.id===p.id);loading(null);
+    if(old){const v=await dialog({title:'“'+(old.name||'This project')+'” is already here',fields:[{id:'m',label:'What should happen?',type:'select',value:'replace',options:[{v:'replace',t:'Replace it with the file'},{v:'copy',t:'Keep both'}]}],ok:'Open'});if(!v)return;
+      if(v.m==='copy'){p.id='p_'+uid();p.name=(p.name||'Project')+' (copy)'}
+      else{loading('Replacing…');try{for(const g of await S.store.loadPages(old.id))await S.store.deletePage(g.id)}catch(e){}
+        for(const s of old.scores||[])if(s.ref&&!(p.scores||[]).some(x=>x.ref&&x.ref.id===s.ref.id))try{await S.store.deleteFile(s.ref)}catch(e){}
+        S.projects=S.projects.filter(x=>x.id!==old.id)}}
+    for(const s of p.scores||[]){const x=z['pdf/'+s.id+'.pdf'];if(!x)continue;loading('Adding '+s.name+'…');
+      const data=await unzipEntry(x);s.ref=await S.store.putFile(new File([data],fileBase(s.name)+'.pdf',{type:'application/pdf'}))}
+    loading('Adding marks…');p.updated=Date.now();
+    for(const g of meta.pages||[])await S.store.savePage({id:p.id+'__'+g.scoreId+'__'+g.page,projectId:p.id,scoreId:g.scoreId,page:g.page,marks:g.marks});
+    await S.store.saveProject(clone(p));S.projects.push(p);loading(null);openProject(p.id)
+  }catch(e){loading(null);flashMsg('Could not open: '+(e&&e.message||e))}}
 /* ---------- notation figures ---------- */
 async function downloadFile(filename,data,type){
   if(window.claude&&typeof window.claude.use==='function'){
@@ -535,7 +654,7 @@ function openFigure(id){
   const f=S.proj.figures.find(x=>x.id===id);if(!f||!window.Notation)return;
   if(IL){commitInline();closeInline()}
   if(S.score){S.score.lastPage=S.curPage;S.score=null}
-  openSeq++;S.sel=null;renderInsp();
+  openSeq++;S.sel=null,S.more=[];renderInsp();
   S.fig=f;S.proj.lastScore=f.id;saveProject();
   $('#pages').hidden=true;$('#emptyv').hidden=true;$('#tools').hidden=true;$('#nview').hidden=false;$('#pages').innerHTML='';
   $('#pgcount').textContent='';$('#pgin').value='';
@@ -598,7 +717,8 @@ async function deleteProject(){
   queueWrite('p:'+p.id,()=>S.store.deleteProjectDoc(p.id));
   S.projects=S.projects.filter(x=>x!==p);S.proj=null;lsSet('sa_last','');renderHome();
 }
-$('#tabs').onclick=e=>{const fg=e.target.closest('[data-fig]');if(fg){if(!S.fig||S.fig.id!==fg.dataset.fig)openFigure(fg.dataset.fig);return}
+$('#tabs').addEventListener('auxclick',e=>{if(e.button!==1)return;const fg=e.target.closest('[data-fig]'),sc=e.target.closest('[data-id]');if(fg){e.preventDefault();openWindow('f',fg.dataset.fig)}else if(sc){e.preventDefault();openWindow('s',sc.dataset.id)}});
+$('#tabs').onclick=e=>{if(e.shiftKey||e.metaKey||e.ctrlKey){const fg=e.target.closest('[data-fig]'),sc=e.target.closest('[data-id]');if(fg)return openWindow('f',fg.dataset.fig);if(sc)return openWindow('s',sc.dataset.id)}const fg=e.target.closest('[data-fig]');if(fg){if(!S.fig||S.fig.id!==fg.dataset.fig)openFigure(fg.dataset.fig);return}
   const u=e.target.closest('[data-unpin]');if(u){togglePin(u.dataset.unpin);return}
   const b=e.target.closest('[data-id]');if(b&&(!S.score||S.score.id!==b.dataset.id))openScore(b.dataset.id)};
 function togglePin(key){const [k,id]=key.split('|');const p=S.proj;
@@ -659,7 +779,7 @@ async function openScore(id){
   const s=S.proj.scores.find(x=>x.id===id);if(!s)return;
   closeFigure();
   if(S.score){S.score.lastPage=S.curPage}
-  S.score=s;S.sel=null;S.proj.lastScore=s.id;saveProject();
+  S.score=s;S.sel=null,S.more=[];S.proj.lastScore=s.id;saveProject();
   renderTop();showEmpty(false);
   const seq=++openSeq;
   $('#pages').innerHTML='';
@@ -866,7 +986,7 @@ function romanSVG(text,x,y,fs,c,roman){
 }
 const dimc=m=>S.dimOthers&&m.layer!==S.layer?' dim':'';
 function markSVG(m){
-  const c=esc(m.color),cls=(S.sel&&S.sel.id===m.id?' sel':'');const id=esc(m.id);
+  const c=esc(m.color),cls=(isSel(m.id)?' sel':'');const id=esc(m.id);
   switch(m.type){
     case'hl':return`<g class="mk hl${cls}${dimc(m)}" data-id="${id}"><path d="${pathD(m.pts)}" stroke="${c}" stroke-width="${m.w}"/></g>`;
     case'pen':return`<g class="mk pen${cls}${dimc(m)}" data-id="${id}"><path class="hit" d="${pathD(m.pts)}" stroke-width="${Math.max(9,m.w)}"/><path d="${pathD(m.pts)}" stroke="${c}" stroke-width="${m.w}"/></g>`;
@@ -902,8 +1022,10 @@ function shapeSVG(m,c,hit){const w=m.w||1.6,x=Math.min(m.x1,m.x2),y=Math.min(m.y
 function renderInsp(){
   const el=$('#insp');const m=S.sel&&S.score&&findMark(S.sel.i,S.sel.id);
   inspOn=!!m;el.hidden=!m;if(!m){el.innerHTML='';return}
-  const p=S.proj;
-  const sw=p.labels.map(l=>`<button class="sw${l.c===m.color?' on':''}" data-ic="${esc(l.c)}" style="background:${esc(l.c)}" data-tip="${esc(swTip(l))}" aria-label="${esc(l.name||l.n||l.c)}"></button>`).join('');
+  const p=S.proj;const N=selAll().length;
+  if(N>1){const cs=new Set(selAll().map(x=>(findMark(x.i,x.id)||{}).color));const ls=new Set(selAll().map(x=>(findMark(x.i,x.id)||{}).layer));
+    el.innerHTML=`<b>${N} marks</b>${p.labels.map(l=>`<button class="sw${cs.size===1&&cs.has(l.c)?' on':''}" data-ic="${esc(l.c)}" style="background:${esc(l.c)}" data-tip="${esc(swTip(l))}" aria-label="${esc(l.name||l.n||l.c)}"></button>`).join('')}<label class="small mute" style="margin-left:4px">Layer</label><select data-ilay>${ls.size>1?'<option value="">Mixed</option>':''}${p.layers.map(l=>`<option value="${esc(l.id)}"${ls.size===1&&ls.has(l.id)?' selected':''}>${esc(l.name)}</option>`).join('')}</select><button class="del" data-idel>Delete</button><button class="ghost" data-iclose title="Done (Esc)">✕</button>`;return}
+  const sw=labelsOrdered(p).map(({l,sep})=>sep!=null?'<span class="swsep"></span>':`<button class="sw${l.c===m.color?' on':''}" data-ic="${esc(l.c)}" style="background:${esc(l.c)}" data-tip="${esc(swTip(l))}" aria-label="${esc(l.name||l.n||l.c)}"></button>`).join('');
   const lay=`<select data-ilay>${p.layers.map(l=>`<option value="${esc(l.id)}"${l.id===m.layer?' selected':''}>${esc(l.name)}</option>`).join('')}</select>`;
   let extra='';
   if(m.type==='rn'||m.type==='txt')extra=`<select data-isize>${SIZE_OPTS.map(o=>`<option value="${o.v}"${String(m.size||11)===o.v?' selected':''}>${o.t}</option>`).join('')}</select>`;
@@ -915,14 +1037,14 @@ function renderInsp(){
   const canEdit=['rn','txt','sec','note'].includes(m.type);
   el.innerHTML=`<b>${TYPE_NAME[m.type]||'Mark'}</b>${sw}<label class="small mute" style="margin-left:4px">Layer</label>${lay}${extra}${canEdit?'<button data-iedit>Edit…</button>':''}<button class="del" data-idel>Delete</button><button class="ghost" data-iclose title="Done (Esc)">✕</button>`;
 }
-function inspSet(fn){const {i,id}=S.sel;mutate(i,a=>a.map(x=>x.id===id?fn({...x}):x))}
+function inspSet(fn){const g=byPage(selAll());for(const pg in g)mutate(+pg,a=>a.map(x=>g[pg].has(x.id)?fn({...x}):x))}
 $('#insp').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!S.sel)return;const {i,id}=S.sel;const m=findMark(i,id);if(!m)return;
   if(t.dataset.ic){inspSet(x=>(x.color=t.dataset.ic,x));return}
-  if(t.hasAttribute('data-idel')){S.sel=null;mutate(i,a=>a.filter(x=>x.id!==id));return}
-  if(t.hasAttribute('data-iclose')){S.sel=null;drawPage(i);return}
+  if(t.hasAttribute('data-idel')){const g=byPage(selAll());S.sel=null,S.more=[];for(const pg in g)mutate(+pg,a=>a.filter(x=>!g[pg].has(x.id)));return}
+  if(t.hasAttribute('data-iclose')){S.sel=null,S.more=[];redrawAll();return}
   if(t.hasAttribute('data-iedit')){if(m.type==='rn')editNumeral(i,m);else if(m.type==='txt')editText(i,m);else if(m.type==='sec')editSection(i,m);else openNote(i,id)}});
 $('#insp').addEventListener('change',e=>{const t=e.target;if(!S.sel)return;
-  if(t.hasAttribute('data-ilay'))inspSet(x=>(x.layer=t.value,x));
+  if(t.hasAttribute('data-ilay')&&t.value)inspSet(x=>(x.layer=t.value,x));
   else if(t.hasAttribute('data-isize'))inspSet(x=>(x.size=+t.value,x));
   else if(t.hasAttribute('data-ilev'))inspSet(x=>(x.level=+t.value,x));
   else if(t.hasAttribute('data-iw'))inspSet(x=>(x.w=+t.value,x));
@@ -960,7 +1082,7 @@ function syncLinks(){
 async function histStep(from,to,key){
   const h=from.pop();if(!h)return;to.push(h);
   if(!S.score||S.score.id!==h.sid){await openScore(h.sid)}
-  setMarks(h.sid,h.i,clone(h[key]));S.sel=null;renderSideSoon();
+  setMarks(h.sid,h.i,clone(h[key]));S.sel=null,S.more=[];renderSideSoon();
   if(Math.abs(S.curPage-h.i)>1)scrollToPage(h.i);
 }
 $('#undo').onclick=()=>histStep(S.undo,S.redo,'before');
@@ -975,18 +1097,23 @@ function simplify(pts,eps){
   return[pts[0],pts[pts.length-1]];
 }
 function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=svg.getScreenCTM();if(!m)return[0,0];const q=p.matrixTransform(m.inverse());return[r1(q.x),r1(q.y)]}
+const selAll=()=>[S.sel,...(S.more||[])].filter(Boolean);
+const isSel=id=>selAll().some(x=>x.id===id);
+function byPage(list){const g={};for(const x of list)(g[x.i]=g[x.i]||new Set()).add(x.id);return g}
 function findMark(i,id){return marksOf(i).find(m=>m.id===id)}
 function markAnchor(m){if(m.pts){let x=1e9,y=1e9;for(const p of m.pts){x=Math.min(x,p[0]);y=Math.min(y,p[1])}return[x,y]}if(m.type==='sec')return[m.x,m.y1];if(m.type==='shp')return[Math.min(m.x1,m.x2),Math.min(m.y1,m.y2)];return[m.x,m.y]}
-function copyMark(cut,quiet){const {i,id}=S.sel;const m=findMark(i,id);if(!m)return;S.clip={m:clone(m),sid:S.score.id,i};lsSet('sa_clip',JSON.stringify(S.clip));
-  if(cut){S.sel=null;mutate(i,a=>a.filter(x=>x.id!==id))}else if(!quiet)flashMsg('Copied')}
-function pasteMark(dup){const c=S.clip;if(!c||!S.score)return;const m=clone(c.m);m.id='m_'+uid();
-  if(!S.proj.layers.some(l=>l.id===m.layer))m.layer=S.layer;
+function copyMark(cut,quiet){const list=selAll();const ms=list.map(x=>({i:x.i,m:findMark(x.i,x.id)})).filter(x=>x.m);if(!ms.length)return;
+  S.clip={items:ms.map(x=>({i:x.i,m:clone(x.m)})),sid:S.score.id,i:list[0].i};lsSet('sa_clip',JSON.stringify(S.clip));
+  if(cut){const g=byPage(list);S.sel=null,S.more=[];for(const pg in g)mutate(+pg,a=>a.filter(x=>!g[pg].has(x.id)))}else if(!quiet)flashMsg(ms.length>1?`Copied ${ms.length} marks`:'Copied')}
+function pasteMark(dup){const c=S.clip;if(!c||!S.score)return;const items=(c.items||[{i:c.i,m:c.m}]).map(x=>({i:x.i,m:clone(x.m)}));
+  let ax0=1e9,ay0=1e9;for(const x of items){const a=markAnchor(x.m);ax0=Math.min(ax0,a[0]);ay0=Math.min(ay0,a[1])}
   let i=S.curPage,dx=12,dy=12;
-  if(!dup&&hoverPt){i=hoverPt.i;const [ax0,ay0]=markAnchor(m);dx=hoverPt.p[0]-ax0;dy=hoverPt.p[1]-ay0}
+  if(!dup&&hoverPt){i=hoverPt.i;dx=hoverPt.p[0]-ax0;dy=hoverPt.p[1]-ay0}
   else if(!dup&&!(c.sid===S.score.id&&c.i===i)){dx=0;dy=0}
   else if(dup&&S.sel)i=S.sel.i;
-  moveMark(m,r1(dx),r1(dy));c.m=clone(m);
-  mutate(i,a=>{a.push(m);return a});if(S.tool!=='sel')setTool('sel');S.sel={i,id:m.id};drawAllSel()}
+  const add=items.map(x=>{const m=x.m;m.id='m_'+uid();if(!S.proj.layers.some(l=>l.id===m.layer))m.layer=S.layer;moveMark(m,r1(dx),r1(dy));return m});
+  c.items=add.map(m=>({i,m:clone(m)}));c.i=i;c.sid=S.score.id;
+  mutate(i,a=>a.concat(add));if(S.tool!=='sel')setTool('sel');S.sel={i,id:add[0].id};S.more=add.slice(1).map(m=>({i,id:m.id}));drawAllSel()}
 function moveMark(m,dx,dy){
   if(m.pts)m.pts=m.pts.map(p=>[r1(p[0]+dx),r1(p[1]+dy)]);
   if(m.type==='shp'){m.x1=r1(m.x1+dx);m.x2=r1(m.x2+dx);m.y1=r1(m.y1+dy);m.y2=r1(m.y2+dy)}
@@ -1003,9 +1130,13 @@ $('#pages').addEventListener('pointerdown',e=>{
   if(mk&&mk.classList.contains('note')&&t!=='sel'&&t!=='erase'){e.preventDefault();return openNote(i,mid)}
   if(t==='sel'&&e.target.dataset.h==='ext'&&mid){e.preventDefault();drag={k:'ext',i,svg,id:mid,orig:clone(findMark(i,mid))};svg.setPointerCapture(e.pointerId);return}
   if(t==='sel'){
-    if(!mid){if(S.sel){S.sel=null;drawPage(i)}return}
-    e.preventDefault();S.sel={i,id:mid};drawAllSel();
-    drag={k:'move',i,svg,start:p,id:mid,orig:clone(findMark(i,mid)),moved:false};svg.setPointerCapture(e.pointerId);return}
+    if(!mid){if(S.sel&&!e.shiftKey){S.sel=null,S.more=[];redrawAll()}return}
+    e.preventDefault();
+    if(e.shiftKey){if(isSel(mid)){const rest=selAll().filter(x=>x.id!==mid);S.sel=rest[0]||null;S.more=rest.slice(1)}else{if(S.sel)S.more=[...selAll()];S.sel={i,id:mid}}drawAllSel();return}
+    if(!isSel(mid)){S.sel={i,id:mid};S.more=[]}else{const rest=selAll().filter(x=>x.id!==mid);S.sel={i,id:mid};S.more=rest}
+    drawAllSel();
+    const grp=selAll().filter(x=>x.i===i).map(x=>({id:x.id,orig:clone(findMark(i,x.id))})).filter(x=>x.orig);
+    drag={k:'move',i,svg,start:p,id:mid,orig:clone(findMark(i,mid)),grp,moved:false};svg.setPointerCapture(e.pointerId);return}
   if(t==='erase'){e.preventDefault();drag={k:'erase',i,svg,before:clone(marksOf(i)),hit:new Set()};svg.setPointerCapture(e.pointerId);eraseAt(e);return}
   e.preventDefault();
   if(t==='hl'||t==='pen'){
@@ -1049,6 +1180,7 @@ $('#pages').addEventListener('pointermove',e=>{
     drag.cur=q;updTemp()}
   else if(drag.k==='ext'){const m=clone(drag.orig);m.ext=Math.max(0,r1(p[0]-m.x));const g=drag.svg.querySelector(`[data-id="${CSS.escape(drag.id)}"]`);if(g){g.outerHTML=markSVG(m);const g2=drag.svg.querySelector(`[data-id="${CSS.escape(drag.id)}"]`);if(g2)fitRn(g2)}}
   else if(drag.k==='move'){const dx=p[0]-drag.start[0],dy=p[1]-drag.start[1];if(Math.abs(dx)+Math.abs(dy)>1.5)drag.moved=true;
+    for(const gi of drag.grp){if(gi.id===drag.id)continue;const m2=clone(gi.orig);moveMark(m2,dx,dy);const ge=drag.svg.querySelector(`[data-id="${CSS.escape(gi.id)}"]`);if(ge){ge.outerHTML=markSVG(m2);const g3=drag.svg.querySelector(`[data-id="${CSS.escape(gi.id)}"]`);if(g3&&g3.classList.contains('rn'))fitRn(g3)}}
     const m=clone(drag.orig);moveMark(m,dx,dy);const g=drag.svg.querySelector(`[data-id="${CSS.escape(drag.id)}"]`);if(g){g.outerHTML=markSVG(m);const g2=drag.svg.querySelector(`[data-id="${CSS.escape(drag.id)}"]`);if(g2&&g2.classList.contains('rn'))fitRn(g2)}}
   else if(drag.k==='erase')eraseAt(e);
 });
@@ -1081,7 +1213,7 @@ async function endDrag(e){
   else if(d.k==='move'){
     if(!d.moved){drawPage(d.i);return}
     const p=svgPt(d.svg,e),dx=p[0]-d.start[0],dy=p[1]-d.start[1];
-    mutate(d.i,arr=>arr.map(m=>{if(m.id===d.id)moveMark(m,dx,dy);return m}))}
+    const ids=new Set((d.grp||[]).map(x=>x.id).concat(d.id));mutate(d.i,arr=>arr.map(m=>{if(ids.has(m.id))moveMark(m,dx,dy);return m}))}
   else if(d.k==='erase'){if(!d.hit.size)return;const ids=d.hit;mutate(d.i,arr=>arr.filter(m=>!ids.has(m.id)))}
 }
 $('#pages').addEventListener('pointerup',endDrag);
@@ -1191,7 +1323,7 @@ function renderTools(){
   if(!$('#laypop').hidden)renderLayPop();
   const cur=S.tc[S.tool];const has=S.tool in TOOL_DEF;
   $('#swatches').hidden=!has;
-  $('#swatches').innerHTML=S.proj.labels.map(l=>`<button class="sw${l.c===cur?' on':''}" data-c="${esc(l.c)}" style="background:${esc(l.c)}" data-tip="${esc(swTip(l))}" aria-label="${esc(l.name||l.n||l.c)}"></button>`).join('')+`<button class="tb" id="addcolor" title="Add or edit colors" style="width:30px;height:30px">+</button><span id="swlabel">${esc(labelOf(cur))}</span>`;
+  $('#swatches').innerHTML=labelsOrdered(S.proj).map(({l,sep})=>sep!=null?`<span class="swsep" title="${esc(sep)}"></span>`:`<button class="sw${l.c===cur?' on':''}" data-c="${esc(l.c)}" style="background:${esc(l.c)}" data-tip="${esc(swTip(l))}" aria-label="${esc(l.name||l.n||l.c)}"></button>`).join('')+`<button class="tb" id="addcolor" title="Add or edit colors" style="width:30px;height:30px">+</button><span id="swlabel">${esc(labelOf(cur))}</span>`;
   const tw=TOOL_DEF[S.tool];const wEl=$('#width');wEl.parentElement.hidden=!(tw&&tw.max);
   if(tw&&tw.max)wEl.value=Math.round((S.tw[S.tool]-tw.min)/(tw.max-tw.min)*100);
   $('#shapegrp').hidden=S.tool!=='shp';document.querySelectorAll('#shapegrp [data-shape]').forEach(b=>b.classList.toggle('on',b.dataset.shape===(S.shape||'rect')));
@@ -1203,10 +1335,12 @@ document.addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.c
   tipT=setTimeout(()=>{const [h,...rest]=b.dataset.tip.split(': ');tipEl.innerHTML=`<div><b>${esc(h)}</b>${b.dataset.key?`<kbd>${esc(b.dataset.key)}</kbd>`:''}</div>${rest.length?`<div class="td">${esc((x=>x[0].toUpperCase()+x.slice(1))(rest.join(': ')))}</div>`:''}`;
     tipEl.hidden=false;const r=b.getBoundingClientRect(),w=tipEl.offsetWidth;tipEl.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tipEl.style.top=(r.bottom+8)+'px'},250)});
 document.addEventListener('pointerdown',()=>{clearTimeout(tipT);tipEl.hidden=true});
+function labelsOrdered(p){const G=p.groups||[];const out=[];const ung=p.labels.filter(l=>!l.group||!G.some(g=>g.id===l.group));out.push(...ung.map(l=>({l})));
+  for(const g of G){const ls=p.labels.filter(l=>l.group===g.id);if(!ls.length)continue;if(out.length)out.push({sep:g.name});out.push(...ls.map(l=>({l,g:g.name})))}return out}
 const swTip=l=>l.name?l.name+': '+(l.n||l.c):(l.n||l.c);
 const labelOf=c=>{const l=S.proj.labels.find(x=>x.c===c);return l&&l.name||''};
 function applyToolClass(){const t=S.tool;viewer.classList.toggle('drawtool',!['sel','erase'].includes(t));viewer.classList.toggle('seltool',t==='sel');viewer.classList.toggle('erasetool',t==='erase');viewer.classList.toggle('scrolltool',t==='sel')}
-function setTool(t){if(IL){commitInline();closeInline()}S.tool=t;hideGhost();if(t!=='sel'&&S.sel){S.sel=null;redrawAll()}renderTools()}
+function setTool(t){if(IL){commitInline();closeInline()}S.tool=t;hideGhost();if(t!=='sel'&&S.sel){S.sel=null,S.more=[];redrawAll()}renderTools()}
 function layerFor(tool,color){
   const p=S.proj,ok=id=>id&&p.layers.some(l=>l.id===id);
   const lc=p.labels.find(l=>l.c===color);
@@ -1249,17 +1383,33 @@ addEventListener('keydown',e=>{
   if(mod&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?$('#redo').click():$('#undo').click();return}
   if(mod&&e.key.toLowerCase()==='y'){e.preventDefault();$('#redo').click();return}
   if(mod&&S.sel&&(e.key.toLowerCase()==='c'||e.key.toLowerCase()==='x')){if(String(getSelection()).length)return;e.preventDefault();copyMark(e.key.toLowerCase()==='x');return}
+  if(mod&&e.key.toLowerCase()==='a'&&S.score&&S.tool==='sel'){e.preventDefault();const i=S.curPage;const ms=marksOf(i).filter(m=>visibleLayer(m.layer));if(!ms.length)return;S.sel={i,id:ms[0].id};S.more=ms.slice(1).map(m=>({i,id:m.id}));drawAllSel();return}
   if(mod&&e.key.toLowerCase()==='v'&&S.clip&&S.score){e.preventDefault();pasteMark(false);return}
   if(mod&&e.key.toLowerCase()==='d'&&S.sel){e.preventDefault();copyMark(false,true);pasteMark(true);return}
   if(mod)return;
-  if((e.key==='Delete'||e.key==='Backspace')&&S.sel){e.preventDefault();const {i,id}=S.sel;S.sel=null;mutate(i,a=>a.filter(m=>m.id!==id));return}
+  if((e.key==='Delete'||e.key==='Backspace')&&S.sel){e.preventDefault();const g=byPage(selAll());S.sel=null,S.more=[];for(const pg in g)mutate(+pg,a=>a.filter(m=>!g[pg].has(m.id)));return}
   if(S.sel&&e.key.startsWith('Arrow')){e.preventDefault();const st=e.shiftKey?5:1;const dx=e.key==='ArrowLeft'?-st:e.key==='ArrowRight'?st:0,dy=e.key==='ArrowUp'?-st:e.key==='ArrowDown'?st:0;
-    const {i,id}=S.sel;mutate(i,a=>a.map(m=>{if(m.id===id)moveMark(m,dx,dy);return m}));return}
-  if(e.key==='Escape'&&S.sel){S.sel=null;redrawAll();return}
+    const g=byPage(selAll());for(const pg in g)mutate(+pg,a=>a.map(m=>{if(g[pg].has(m.id))moveMark(m,dx,dy);return m}));return}
+  if(e.key==='Escape'&&S.sel){S.sel=null,S.more=[];redrawAll();return}
   const t=TOOLS.find(x=>x.k===e.key.toLowerCase());if(t){setTool(t.id);return}
   if(/^[1-9]$/.test(e.key)){const l=S.proj.layers[+e.key-1];if(l)setLayer(l.id);return}
   if(e.key==='PageDown'||e.key==='PageUp'){e.preventDefault();scrollToPage(Math.max(1,S.curPage+(e.key==='PageDown'?1:-1)),0,false)}
 });
+
+/* ---------- color drag and drop ---------- */
+let cdrag=null;
+$('#sidebody').addEventListener('dragstart',e=>{if(!e.target.closest||!e.target.closest('.grip'))return;const lb=e.target.closest('.lblk'),gh=e.target.closest('.ghd[data-gdrag]');if(e.target.closest('input,select,button')&&!e.target.closest('.grip')){}
+  if(lb){cdrag={k:'l',i:+lb.dataset.lk};lb.classList.add('dragging')}else if(gh){cdrag={k:'g',id:gh.dataset.gid};gh.classList.add('dragging')}else return;
+  e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain','c')}catch(x){}});
+$('#sidebody').addEventListener('dragover',e=>{if(!cdrag)return;const tg=e.target.closest('.lblk,.ghd');if(!tg)return;e.preventDefault();document.querySelectorAll('#sidebody .dragover').forEach(x=>x.classList.remove('dragover'));tg.classList.add('dragover')});
+$('#sidebody').addEventListener('dragend',()=>{cdrag=null;document.querySelectorAll('#sidebody .dragover,#sidebody .dragging').forEach(x=>x.classList.remove('dragover','dragging'))});
+$('#sidebody').addEventListener('drop',e=>{const d=cdrag;if(!d||!S.proj)return;e.preventDefault();cdrag=null;const p=S.proj;const tg=e.target.closest('.lblk,.ghd');if(!tg){renderSide();return}
+  if(d.k==='l'){const l=p.labels[d.i];if(!l)return;
+    if(tg.classList.contains('lblk')){const tl=p.labels[+tg.dataset.lk];if(tl&&tl!==l){p.labels.splice(p.labels.indexOf(l),1);l.group=tl.group||'';p.labels.splice(p.labels.indexOf(tl),0,l)}}
+    else{const gid=tg.dataset.gid||'';p.labels.splice(p.labels.indexOf(l),1);l.group=gid;let at=-1;p.labels.forEach((x,ix)=>{if((x.group||'')===gid)at=ix});p.labels.splice(at<0?(gid===''?0:p.labels.length):at+1,0,l)}}
+  else if(d.k==='g'&&tg.classList.contains('ghd')&&tg.dataset.gid&&tg.dataset.gid!==d.id){const G=p.groups;const g=G.find(x=>x.id===d.id);G.splice(G.indexOf(g),1);G.splice(G.findIndex(x=>x.id===tg.dataset.gid),0,g)}
+  else if(d.k==='g'&&tg.classList.contains('lblk')){}
+  saveProject();renderSide();renderTools()});
 
 /* ---------- sidebar ---------- */
 const SIDE=[['files','Files'],['toc','Contents'],['layers','Layers'],['colors','Colors'],['notes','Notes'],['essays','Links']];
@@ -1277,11 +1427,12 @@ function renderSide(){
   $('#seg').innerHTML=SIDE.map(([k,n])=>`<button class="${S.side===k?'on':''}" data-s="${k}">${n}</button>`).join('');
   const p=S.proj;let h='';
   if(S.side==='files'){
-    const row=(k,x,on,pin,label)=>`<div class="frow${on?' on':''}"><button class="fo" data-open="${k}|${esc(x.id)}">${label}</button><button class="fb pin${pin?' on':''}" data-pin="${k}|${esc(x.id)}" title="${pin?'Remove from tabs':'Show as a tab'}">Tab</button><button class="fb" data-fset="${k}|${esc(x.id)}" title="Settings" aria-label="Settings">⋯</button><button class="fb" data-frm="${k}|${esc(x.id)}" title="Remove" aria-label="Remove">×</button></div>`;
+    const row=(k,x,on,pin,label)=>`<div class="frow${on?' on':''}"><button class="fo" data-open="${k}|${esc(x.id)}">${label}</button><button class="fb pin${pin?' on':''}" data-pin="${k}|${esc(x.id)}" title="${pin?'Remove from tabs':'Show as a tab'}">Tab</button>${k==='s'?`<button class="fb" data-exp="${esc(x.id)}" data-tip="Download this PDF with your markups" aria-label="Download with markups">⤓</button>`:''}<button class="fb" data-win="${k}|${esc(x.id)}" data-tip="Open in a new window" aria-label="Open in a new window">↗</button><button class="fb" data-fset="${k}|${esc(x.id)}" title="Settings" aria-label="Settings">⋯</button><button class="fb" data-frm="${k}|${esc(x.id)}" title="Remove" aria-label="Remove">×</button></div>`;
     h='<h4>PDFs</h4>'+(p.scores.map(x=>row('s',x,S.score&&S.score.id===x.id,x.tab!==false,esc(x.name))).join('')||'<p class="empty-side">None yet.</p>');
     h+='<button id="faddpdf" style="margin-top:6px">+ PDF</button>';
     h+='<h4 style="margin-top:20px">Notation</h4>'+((p.figures||[]).map(f=>row('f',f,S.fig&&S.fig.id===f.id,f.tab===true,'<span class="fic">♪</span>'+esc(f.name))).join('')||'<p class="empty-side">None yet.</p>');
     h+='<button id="faddfig" style="margin-top:6px">+ Notation</button>';
+    h+='<h4 style="margin-top:20px">Project file</h4><button id="fsaveproj" data-tip="One file with every PDF, mark and figure. Keep it in iCloud and open it on another device.">Save project file</button>';
   }else if(S.side==='toc'){
     const secs=allMarks(['sec','rn']);
     if(!secs.length)h='<p class="empty-side">No sections yet.</p>';
@@ -1302,8 +1453,15 @@ function renderSide(){
     h='';
     const cnt={};for(const [k,arr] of Object.entries(S.pages))if(k.startsWith(p.id+'__'))for(const m of arr)cnt[m.color]=(cnt[m.color]||0)+1;
     const lopts=sel=>`<option value="">Any layer</option>`+p.layers.map(l=>`<option value="${esc(l.id)}"${sel===l.id?' selected':''}>→ ${esc(l.name)}</option>`).join('');
-    h+=p.labels.map((l,k)=>`<div class="row"><input type="color" class="cpick" data-lc="${k}" value="${esc(l.c)}" title="Change color"><input type="text" data-lab="${k}" value="${esc(l.name)}" placeholder="${esc(l.n||'Unnamed')}" aria-label="Label for ${esc(l.n||'color')}"><span class="cnt" title="Marks in this color">${cnt[l.c]||''}</span></div><div class="row small" style="padding:0 0 8px 36px;gap:4px"><select class="lsel" data-llay="${k}" title="Layer for this color">${lopts(l.layer)}</select><button class="ghost small" data-move="${k}" title="Move every mark in this color (and its name) to another color">Move…</button><button class="ghost small" data-shade="${k}" title="Add a lighter shade">Lighter</button><button class="ghost small" data-shade="${k}" data-dark="1" title="Add a darker shade">Darker</button>${p.labels.length>1?`<button class="ghost small" data-cdel="${k}" title="Remove color" aria-label="Remove color">×</button>`:''}</div>`).join('');
-    h+='<button id="newcolor">+ Add color</button>';
+    const blk=(l,k)=>`<div class="lblk" data-lk="${k}"><div class="row"><span class="grip" draggable="true" title="Drag to reorder or move into a group">⠿</span><input type="color" class="cpick" data-lc="${k}" value="${esc(l.c)}" title="Change color"><input type="text" data-lab="${k}" value="${esc(l.name)}" placeholder="${esc(l.n||'Unnamed')}" aria-label="Label for ${esc(l.n||'color')}"><span class="cnt" title="Marks in this color">${cnt[l.c]||''}</span></div><div class="row small" style="padding:0 0 8px 36px;gap:4px"><select class="lsel" data-llay="${k}" title="Layer for this color">${lopts(l.layer)}</select>${(p.groups||[]).length?`<select class="lsel" data-lgrp="${k}" title="Group">${gopts(l.group)}</select>`:''}<button class="ghost small" data-move="${k}" title="Move every mark in this color (and its name) to another color">Move…</button><button class="ghost small" data-shade="${k}" title="Add a lighter shade">Lighter</button><button class="ghost small" data-shade="${k}" data-dark="1" title="Add a darker shade">Darker</button>${p.labels.length>1?`<button class="ghost small" data-cdel="${k}" title="Remove color" aria-label="Remove color">×</button>`:''}</div></div>`;
+    const gopts=sel=>`<option value="">No group</option>`+(p.groups||[]).map(g=>`<option value="${esc(g.id)}"${sel===g.id?' selected':''}>${esc(g.name)}</option>`).join('');
+    const G=p.groups||[];const ung=p.labels.map((l,k)=>[l,k]).filter(([l])=>!l.group||!G.some(g=>g.id===l.group));
+    if(G.length)h+=`<div class="ghd" data-gid=""><span class="gname mute">Ungrouped</span></div>`;
+    h+=ung.map(([l,k])=>blk(l,k)).join('');
+    for(const g of G){const ls=p.labels.map((l,k)=>[l,k]).filter(([l])=>l.group===g.id);
+      h+=`<div class="ghd" data-gid="${esc(g.id)}" data-gdrag="1"><span class="grip" draggable="true" title="Drag to reorder groups">⠿</span><input type="text" class="gname" data-gname="${esc(g.id)}" value="${esc(g.name)}" aria-label="Group name"><button class="ghost small" data-gdel="${esc(g.id)}" title="Remove group (its colors stay)" aria-label="Remove group">×</button></div>`;
+      h+=ls.map(([l,k])=>blk(l,k)).join('')||'<p class="empty-side small gempty">Drag colors here</p>'}
+    h+='<div class="row" style="margin-top:8px"><button id="newcolor">+ Add color</button><button class="ghost" id="newgroup">+ Add group</button></div>';
     const hasB=p.labels.some(l=>BRIGHT.some(x=>x.c===l.c)),hasM=p.labels.some(l=>MUTED.some(x=>x.c===l.c));
     if(hasB||hasM)h+=`<div class="row small" style="margin-top:14px;flex-wrap:wrap">${hasM?'<button class="ghost small" data-pal="bright">Switch to the bright palette</button>':''}${hasB?'<button class="ghost small" data-pal="muted">Switch to the muted palette</button>':''}</div>`;
   }else if(S.side==='notes'){
@@ -1335,10 +1493,15 @@ $('#sidebody').addEventListener('click',async e=>{
   if(t.id==='addessay')return editEssay(null);
   if(t.id==='faddpdf')return pickFiles(addFiles);
   if(t.id==='faddfig')return newFigure();
+  if(t.id==='fsaveproj')return saveProjectFile();
+  const ex=t.closest('[data-exp]');if(ex)return exportMarkedPdf(ex.dataset.exp);
   const fo=t.closest('[data-open]');if(fo){const [k,id]=fo.dataset.open.split('|');if(innerWidth<=820)setSide(false);if(k==='s'){if(!S.score||S.score.id!==id)openScore(id)}else if(!S.fig||S.fig.id!==id)openFigure(id);return}
   const pn=t.closest('[data-pin]');if(pn)return togglePin(pn.dataset.pin);
+  const wn=t.closest('[data-win]');if(wn){const [k,id]=wn.dataset.win.split('|');return openWindow(k,id)}
   const fs=t.closest('[data-fset]');if(fs){const [k,id]=fs.dataset.fset.split('|');if(k==='s')return editScore(id);return editFigure(id)}
   const fr=t.closest('[data-frm]');if(fr){const [k,id]=fr.dataset.frm.split('|');if(k==='s'){const x=p.scores.find(q=>q.id===id);if(x)removeScore(x)}else{const f=p.figures.find(q=>q.id===id);if(f)removeFigure(f)}return}
+  if(t.id==='newgroup'){p.groups=p.groups||[];p.groups.push({id:'g_'+uid(),name:'Group '+(p.groups.length+1)});saveProject();renderSide();setTimeout(()=>{const ins=document.querySelectorAll('#sidebody input.gname');const last=ins[ins.length-1];if(last){last.focus();last.select()}},30);return}
+  if(t.dataset.gdel){const id=t.dataset.gdel;p.groups=(p.groups||[]).filter(g=>g.id!==id);for(const l of p.labels)if(l.group===id)l.group='';saveProject();renderSide();renderTools();return}
   if(t.dataset.move!=null){const l=p.labels[+t.dataset.move];const others=p.labels.filter(x=>x!==l);if(!others.length)return;
     const v=await dialog({title:`Move ${l.name||l.n||'this color'} to…`,fields:[{id:'to',label:'New color',type:'select',value:others[0].c,options:others.map(x=>({v:x.c,t:(x.n||x.c)+(x.name?' ('+x.name+')':'')}))},
       {id:'name',label:'Also move the name',type:'select',value:l.name?'yes':'no',options:[{v:'yes',t:'Yes'},{v:'no',t:'No'}]}],ok:'Move'});
@@ -1371,7 +1534,8 @@ $('#sidebody').addEventListener('change',e=>{
   if(t.dataset.act){setLayer(t.dataset.act);return}
   if(t.id==='dimchk'){S.dimOthers=t.checked;redrawAll();return}
 });
-$('#sidebody').addEventListener('input',e=>{const t=e.target;if(t.dataset.lab!=null){S.proj.labels[+t.dataset.lab].name=t.value.slice(0,40);saveProject();renderTools()}});
+$('#sidebody').addEventListener('change',e=>{const t=e.target;if(t.dataset.lgrp!=null&&S.proj){const l=S.proj.labels[+t.dataset.lgrp];l.group=t.value;const k=S.proj.labels.indexOf(l);S.proj.labels.splice(k,1);let at=-1;S.proj.labels.forEach((x,ix)=>{if(x.group===l.group)at=ix});S.proj.labels.splice(at+1,0,l);saveProject();renderSide();renderTools()}});
+$('#sidebody').addEventListener('input',e=>{const t=e.target;if(t.dataset.gname&&S.proj){const g=(S.proj.groups||[]).find(x=>x.id===t.dataset.gname);if(g){g.name=t.value.slice(0,40);saveProject();renderTools()}return}if(t.dataset.lab!=null){S.proj.labels[+t.dataset.lab].name=t.value.slice(0,40);saveProject();renderTools()}});
 function darken(hex,f){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n&255].map(v=>Math.round(v*(1-f)));return'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
 function lighten(hex,f){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n&255].map(v=>Math.round(v+(255-v)*f));return'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
 function uniqueColor(c){const used=new Set(S.proj.labels.map(l=>l.c));let n=parseInt(c.slice(1),16);while(used.has('#'+n.toString(16).padStart(6,'0')))n=(n+1)%0x1000000;return'#'+n.toString(16).padStart(6,'0')}
@@ -1395,6 +1559,8 @@ $('#sidebody').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.class
   S.store=await initStore();
   try{S.projects=(await S.store.listProjects())||[]}catch(e){S.projects=[];saveErr='could not load projects'}
   $('#boot').hidden=true;
+  const qp=new URLSearchParams(location.search);const wp=qp.get('p');
+  if(wp&&S.projects.some(p=>p.id===wp)){S.child=true;openProject(wp,qp.get('f')?{f:qp.get('f')}:qp.get('s')?{s:qp.get('s'),page:+qp.get('pg')||1}:null);return}
   const last=lsGet('sa_last');
   if(last&&S.projects.some(p=>p.id===last))openProject(last);else renderHome();
 })();
