@@ -29,6 +29,7 @@ After a new deploy, an installed copy picks up the change the next time it opens
 | --- | --- |
 | `index.html` | The app |
 | `notation.js` | Notation editor |
+| `finder.js` | Measure finder |
 | `vexflow.js` | VexFlow 4.2.5, notation rendering |
 | `pdf.min.js`, `pdf.worker.min.js` | pdf.js 3.11.174, PDF rendering |
 | `pdf-lib.min.js` | pdf-lib 1.17.1, PDF export with markups |
