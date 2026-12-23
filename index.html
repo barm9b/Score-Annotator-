@@ -159,6 +159,12 @@ input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--ink)
 .note text{font-family:"IBM Plex Sans",sans-serif;font-weight:600}
 .drawtool .mk{pointer-events:none}
 .drawtool .mk.note{pointer-events:auto;cursor:pointer}
+.drawtool.t-rn .mk.rn,.drawtool.t-txt .mk.txt{pointer-events:auto;cursor:text}
+textarea.rnin{resize:none;overflow:hidden;width:16em;line-height:1.25;transform:translateY(-.85em)}
+.rnin.txtin{font:500 14px "IBM Plex Sans",sans-serif}
+.rnin.secin{font:700 13px "IBM Plex Sans",sans-serif;width:12em}
+.handle.rs{cursor:nwse-resize}
+.sugg{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}.sugg button{font-size:12.5px;padding:2px 8px;min-height:0;border-radius:12px}
 .seltool .mk{cursor:move}
 .erasetool .mk{cursor:crosshair}
 .sel{filter:drop-shadow(0 0 1.5px #5a7896) drop-shadow(0 0 1.5px #5a7896)}
@@ -178,9 +184,10 @@ input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--ink)
 .dim{opacity:.22}
 .toc a.lk{padding:3px 8px 3px 22px;font-size:13px;font-style:italic;color:var(--mute)}
 .toc a.lk .lb{font-weight:400}
-.toc a.l2{padding-left:22px}.toc a.l3{padding-left:38px}
+.toc a.l2{padding-left:22px}.toc a.l3{padding-left:34px}.toc a.l4{padding-left:46px}.toc a.l5{padding-left:58px}.toc a.l6{padding-left:70px}
 .toc a.l2 .lb{font-weight:500;font-size:14px}.toc a.l3 .lb{font-weight:400;font-size:13.5px}
 .toc a.l3 .bar{width:2px}
+.toc a.l4 .lb,.toc a.l5 .lb,.toc a.l6 .lb{font-weight:400;font-size:13px;font-style:italic}.toc a.l4 .bar,.toc a.l5 .bar,.toc a.l6 .bar{width:1.5px}
 .kind{font-size:12px;font-weight:600;color:var(--mute)}
 #backlink{background:var(--panel2);color:var(--ink);font-size:13px}
 .layrow.on{background:var(--acc2);border-radius:8px}
@@ -297,7 +304,7 @@ input.cpick::-moz-color-swatch{border:2px solid var(--panel);border-radius:50%}
   <div class="tools" id="tools">
     <div class="grp" id="laygrp"><label for="laybtn">Layer</label><button id="laybtn" aria-haspopup="true" title="Active layer, show or hide layers (keys 1 to 9)"></button><div id="laypop" hidden></div></div>
     <div class="grp" id="toolbtns"></div>
-    <div class="grp" id="shapegrp" hidden><button class="tb" data-shape="rect" title="Rectangle"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/></svg></button><button class="tb" data-shape="ellipse" title="Circle"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="7"/></svg></button><button class="tb" data-shape="arrow" title="Arrow"><svg viewBox="0 0 24 24"><path d="M4 19 19 5M10 5h9v9"/></svg></button><button class="tb" data-shape="line" title="Line"><svg viewBox="0 0 24 24"><path d="M4 19 20 5"/></svg></button></div>
+    <div class="grp" id="shapegrp" hidden><button class="tb" data-shape="rect" title="Rectangle"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/></svg></button><button class="tb" data-shape="fill" title="Shaded box (B)"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1" fill="currentColor" fill-opacity=".3"/></svg></button><button class="tb" data-shape="ellipse" title="Circle"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="7"/></svg></button><button class="tb" data-shape="arrow" title="Arrow"><svg viewBox="0 0 24 24"><path d="M4 19 19 5M10 5h9v9"/></svg></button><button class="tb" data-shape="line" title="Line"><svg viewBox="0 0 24 24"><path d="M4 19 20 5"/></svg></button><span class="swsep"></span><button class="tb" data-sopen="r" data-tip="Open on the right: for a passage that continues on the next system"><svg viewBox="0 0 24 24"><path d="M19 6H5v12h14"/></svg></button><button class="tb" data-sopen="l" data-tip="Open on the left: the continuation at the start of the next system"><svg viewBox="0 0 24 24"><path d="M5 6h14v12H5"/></svg></button></div>
     <div class="grp" id="swatches"></div>
     <div class="grp"><input type="range" id="width" min="1" max="100" title="Stroke width" aria-label="Stroke width"></div>
     <div class="grp">
@@ -363,12 +370,11 @@ function fitToolColors(p){for(const k in TOOL_DEF){if(p.labels.some(l=>l.c===S.t
 const TOOLS=[
  {id:'sel',k:'v',n:'Select: click a mark to edit or move it; drag the page to scroll',i:'<path d="M5 3l13 8-6 1.5L9 19z"/>'},
  {id:'hl',k:'h',n:'Highlighter: drag over the music (hold Shift for a straight line)',i:'<path d="M14 4l6 6-9 9H5v-6z"/><path d="M3 21h8"/>'},
- {id:'box',k:'b',n:'Box: drag to shade a rectangle',i:'<rect x="4" y="6" width="16" height="12" rx="1"/>'},
- {id:'shp',k:'o',n:'Shapes: rectangle, circle, arrow or line (hold Shift to keep it square or snap to 45°)',i:'<rect x="3" y="9" width="10" height="10" rx="1"/><circle cx="16" cy="8" r="5"/>'},
+ {id:'shp',k:'o',n:'Shapes: box, shaded box, circle, arrow or line. Select one and drag a corner to resize. Shift keeps it square or snaps to 45°',i:'<rect x="3" y="9" width="10" height="10" rx="1"/><circle cx="16" cy="8" r="5"/>'},
  {id:'pen',k:'p',n:'Pen: draw freehand (hold Shift for a straight line)',i:'<path d="M4 20c4-1 6-5 9-9s5-6 7-7"/>'},
  {id:'sec',k:'s',n:'Section mark: drag down beside a passage to add it to Contents',i:'<path d="M7 3v18"/><path d="M7 4h11l-3 3 3 3H7"/>'},
  {id:'rn',k:'r',n:'Numerals and chords: click to type, Space for the next chord, Enter to finish. Drag right for an extension line. Key change: F: I. Pivot: iv=F: ii',i:'<path d="M5 6h4M7 6v12M5 18h4M12 6l3 12 3-12"/>'},
- {id:'txt',k:'t',n:'Text: click and type on the score',i:'<path d="M5 6V5h14v1M12 5v14M9 19h6"/>'},
+ {id:'txt',k:'t',n:'Text: click and type, Enter to finish, Shift+Enter for a new line, Tab for the next spot. Drag right for a dashed line (rit. - - -). Click any text to edit it',i:'<path d="M5 6V5h14v1M12 5v14M9 19h6"/>'},
  {id:'note',k:'n',n:'Note: click to pin a comment, with optional links to essays or other scores',i:'<path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/>'},
  {id:'erase',k:'e',n:'Eraser: click or drag over marks',i:'<path d="M8 20h12"/><path d="M4 15l9-9 6 6-7 7H8z"/>'}];
 const TOOL_DEF={hl:{c:'#fdd835',w:14,min:4,max:40},pen:{c:'#1a1a1a',w:1.4,min:.4,max:5},box:{c:'#fdd835'},shp:{c:'#1a1a1a',w:1.6,min:.5,max:6},sec:{c:'#e53935'},rn:{c:'#1a1a1a'},txt:{c:'#1a1a1a'},note:{c:'#1e88e5'}};
@@ -460,7 +466,7 @@ if(BC)BC.onmessage=ev=>{const d=ev.data||{};
       if(keepFig){q.figures=q.figures||[];const ix=q.figures.findIndex(x=>x.id===keepFig.id);if(ix>=0){differs=JSON.stringify(q.figures[ix])!==JSON.stringify(keepFig);q.figures[ix]=keepFig}else{q.figures.push(keepFig);differs=true}}
       renderTop();renderTools();renderSide();if(differs)saveProject()}
     else{for(const k of Object.keys(q))delete q[k];Object.assign(q,d.p)}}
-  else if(d.t==='page'&&S.proj&&d.k.startsWith(S.proj.id+'__')){S.pages[d.k]=d.marks;const [,sid,pg]=d.k.split('__');if(S.score&&S.score.id===sid)drawPage(+pg);renderSideSoon()}};
+  else if(d.t==='page'&&S.proj&&d.k.startsWith(S.proj.id+'__')){S.pages[d.k]=migrateMarks(d.marks);const [,sid,pg]=d.k.split('__');if(S.score&&S.score.id===sid)drawPage(+pg);renderSideSoon()}};
 function saveProject(now){const p=S.proj;if(!p)return;p.updated=Date.now();clearTimeout(projTimer);
   const go=()=>{const snap=clone(p);queueWrite('p:'+p.id,()=>S.store.saveProject(snap));if(BC)try{BC.postMessage({t:'proj',p:snap})}catch(e){}};
   if(now)go();else projTimer=setTimeout(go,500)}
@@ -544,7 +550,7 @@ async function openProject(id,target){
   renderTop();renderTools();renderSide();
   $('#pages').innerHTML='';
   loading('Loading marks…');
-  try{for(const g of await S.store.loadPages(id))S.pages[g.id]=g.marks||[]}catch(e){saveErr='could not load marks'}
+  try{for(const g of await S.store.loadPages(id))S.pages[g.id]=migrateMarks(g.marks)}catch(e){saveErr='could not load marks'}
   loading(null);showStatus();renderSide();
   renderBack();
   if(target&&target.f&&p.figures.some(x=>x.id===target.f)){openFigure(target.f);return}
@@ -569,7 +575,7 @@ function exportCss(){const out=[];const re=/\.(mk|hl|pen|hit|rn|note|boxr|shp|se
   return out.join('\n')+'\n.hit,.handle{display:none!important}'}
 function overlaySVG(marks,w,h,k,fonts,css){const NS='http://www.w3.org/2000/svg';const box=document.createElement('div');box.style.cssText='position:fixed;left:-30000px;top:0;width:10px;height:10px;overflow:hidden';document.body.appendChild(box);
   const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('width',w);svg.setAttribute('height',h);box.appendChild(svg);
-  svg.innerHTML=marks.map(markSVG).join('');svg.querySelectorAll('.rn').forEach(fitRn);svg.querySelectorAll('.hit,.handle,title').forEach(e=>e.remove());
+  svg.innerHTML=marks.map(markSVG).join('');svg.querySelectorAll('.rn,.txt').forEach(fitRn);svg.querySelectorAll('.sec').forEach(fitSec);svg.querySelectorAll('.hit,.handle,title').forEach(e=>e.remove());
   svg.setAttribute('width',Math.round(w*k));svg.setAttribute('height',Math.round(h*k));
   const st=document.createElementNS(NS,'style');st.textContent=fonts+'\n'+css;svg.insertBefore(st,svg.firstChild);
   const str=new XMLSerializer().serializeToString(svg);box.remove();return str}
@@ -588,7 +594,7 @@ async function exportMarkedPdf(sid){const p=S.proj,s=p&&p.scores.find(x=>x.id===
       loading(`Adding marks to page ${i} of ${pages.length}…`);n++;
       const pg=pages[i-1],cb=pg.getCropBox(),rot=((pg.getRotation().angle%360)+360)%360,side=rot===90||rot===270;
       const w=side?cb.height:cb.width,h=side?cb.width:cb.height,k=Math.min(3,Math.sqrt(12e6/(w*h)));
-      for(const mult of [true,false]){const ms=marks.filter(m=>(m.type==='hl'||m.type==='box')===mult);if(!ms.length)continue;
+      for(const mult of [true,false]){const ms=marks.filter(m=>(m.type==='hl'||m.type==='box'||(m.type==='shp'&&m.kind==='fill'))===mult);if(!ms.length)continue;
         const img=await doc.embedPng(await svgToPng(overlaySVG(ms,w,h,k,fonts,css),Math.round(w*k),Math.round(h*k)));
         const o={width:w,height:h,blendMode:mult?BlendMode.Multiply:BlendMode.Normal};
         if(rot===0)Object.assign(o,{x:cb.x,y:cb.y});
@@ -809,34 +815,49 @@ function missingFile(s){
 }
 /* inline numeral entry: Space = next chord, Enter = done */
 let IL=null;
-function openInline(i,p,ext=0,keepStep){
+function openInline(i,p,ext=0,keepStep,o={}){
   const step=keepStep&&IL?IL.step:(IL&&IL.step)||null;closeInline();
-  const el=pageEl(i);if(!el)return;
-  const inp=document.createElement('input');inp.className='rnin';inp.setAttribute('autocomplete','off');inp.setAttribute('spellcheck','false');inp.setAttribute('aria-label','Numeral or chord');
+  const el=pageEl(i);if(!el)return;const kind=o.kind||'rn',edit=o.edit||null;
+  const inp=document.createElement(kind==='txt'?'textarea':'input');inp.className='rnin'+(kind==='txt'?' txtin':kind==='sec'?' secin':'');
+  if(kind==='txt')inp.rows=1;inp.setAttribute('autocomplete','off');inp.setAttribute('spellcheck','false');inp.setAttribute('aria-label',kind==='txt'?'Text':kind==='sec'?'Section label':'Numeral or chord');
+  if(edit)inp.value=kind==='sec'?(edit.label||''):(edit.text||'');
   const hint=document.createElement('div');hint.hidden=true;
   el.append(inp,hint);
-  IL={i,x:p[0],y:p[1],ext,inp,hint,step,lastX:null};
-  placeInline();inp.focus();
+  IL={i,x:p[0],y:p[1],ext,inp,hint,step,lastX:null,kind,edit};
+  placeInline();inp.focus();if(edit){const n=inp.value.length;try{inp.setSelectionRange(n,n)}catch(e){}const g=el.querySelector(`svg [data-id="${CSS.escape(edit.id)}"]`);if(g)g.style.opacity='.2'}
+  if(kind==='txt'){const grow=()=>{inp.style.height='auto';inp.style.height=inp.scrollHeight+'px'};inp.addEventListener('input',grow);grow()}
   inp.addEventListener('keydown',inlineKey);
   inp.addEventListener('blur',()=>setTimeout(()=>{if(IL&&IL.inp===inp&&document.activeElement!==inp&&$('#modal').hidden){commitInline();closeInline()}},150));
   showInlineDot();
 }
+function editInline(i,m){const k=m.type;let p;
+  if(k==='rn')p=[m.x,r1(m.y-(m.size||11)*.3)];else if(k==='txt')p=[m.x,r1(m.y-(m.size||10)*.35)];
+  else{const fs=SECL[Math.max(0,Math.min(6,m.level??1))].fs;p=[m.x+2,r1(m.y1-fs*.75)]}
+  openInline(i,p,0,false,{kind:k,edit:m})}
 function placeInline(){const sc=S.scale;IL.inp.style.left=(IL.x*sc-8)+'px';IL.inp.style.top=(IL.y*sc)+'px';IL.hint.style.left=(IL.x*sc-8)+'px';IL.hint.style.top=(IL.y*sc+18)+'px';showInlineDot()}
 function showInlineDot(){
+  if(IL.edit){hideGhost();return}
   const svg=pageEl(IL.i)?.querySelector('svg');if(!svg)return;hideGhost();
   ghost=document.createElementNS('http://www.w3.org/2000/svg','g');ghost.setAttribute('class','ghost-dot');
   ghost.innerHTML='<circle r="7" fill="none" stroke="#5a7896" stroke-opacity=".45" stroke-width="1.2"/><circle r="2.6" fill="#5a7896"/>';
   ghost.setAttribute('transform',`translate(${IL.x} ${IL.y})`);svg.appendChild(ghost);
 }
 function commitInline(){
-  if(!IL)return false;const t=IL.inp.value.trim();if(!t)return false;
-  const size=+(S.rnSize||11);const {i,x,y,ext}=IL;
-  mutate(i,a=>a.concat({id:'m_'+uid(),layer:layerFor('rn',S.tc.rn),color:S.tc.rn,type:'rn',x,y:r1(y+size*.3),text:t,size,ext}));
+  if(!IL)return false;const k=IL.kind,raw=IL.inp.value,t=k==='txt'?raw.replace(/\s+$/,'').replace(/^\n+/,''):raw.trim();
+  if(IL.edit){const id=IL.edit.id,i=IL.i,cur=findMark(i,id);IL.edit=null;if(!cur)return false;
+    const v=k==='txt'?t.slice(0,500):t,old=k==='sec'?cur.label:cur.text;
+    if(!v.trim()){if(k!=='sec')mutate(i,a=>a.filter(x=>x.id!==id));else drawPage(i)}
+    else if(v!==old)mutate(i,a=>a.map(x=>x.id===id?(k==='sec'?{...x,label:v}:{...x,text:v}):x));else drawPage(i);
+    if(IL){IL.lastX=cur.x;IL.inp.value=''}return true}
+  if(!t.trim())return false;
+  const {i,x,y,ext}=IL;
+  if(k==='txt'){const size=+(S.txtSize||11);mutate(i,a=>a.concat({id:'m_'+uid(),layer:layerFor('txt',S.tc.txt),color:S.tc.txt,type:'txt',x,y:r1(y+size*.35),text:t.slice(0,500),size,...(ext?{ext}:{})}))}
+  else if(k==='rn'){const size=+(S.rnSize||11);mutate(i,a=>a.concat({id:'m_'+uid(),layer:layerFor('rn',S.tc.rn),color:S.tc.rn,type:'rn',x,y:r1(y+size*.3),text:t,size,ext}))}
   if(IL.lastX!=null&&x>IL.lastX)IL.step=r1(x-IL.lastX);
-  IL.lastX=x;IL.inp.value='';IL.ext=0;showInlineDot();return true;
+  IL.lastX=x;IL.inp.value='';IL.ext=0;if(k==='txt')IL.inp.style.height='auto';showInlineDot();return true;
 }
 function advanceInline(dir){
-  const w=S.docs[S.score.id].sizes[IL.i-1][0];const st=IL.step||36;
+  const w=S.docs[S.score.id].sizes[IL.i-1][0];const st=IL.step||(IL.kind==='txt'?60:36);
   const nx=r1(IL.x+dir*st);
   if(nx>w-6){flashMsg('End of line');return}
   if(nx<4)return;
@@ -844,16 +865,19 @@ function advanceInline(dir){
   IL.x=nx;placeInline();
 }
 function inlineKey(e){
-  const v=IL.inp.value;
-  if(e.key===' '&&/[:=]\s*$/.test(v))return;
-  if(e.key===' '||e.key==='Tab'){e.preventDefault();const had=commitInline();if(!had&&IL.lastX==null)IL.lastX=IL.x;advanceInline(e.shiftKey?-1:1);return}
-  if(e.key==='Enter'){e.preventDefault();commitInline();closeInline();return}
+  const v=IL.inp.value,k=IL.kind;
+  if((e.ctrlKey||e.metaKey)&&IL.edit&&!e.altKey){const kk=e.key.toLowerCase(),inp=IL.inp,same=v===(k==='sec'?IL.edit.label:IL.edit.text)&&inp.selectionStart===inp.selectionEnd;
+    if(kk==='d'||(same&&(kk==='c'||kk==='x'||kk==='v'))){e.preventDefault();e.stopPropagation();const o={key:e.key,ctrlKey:e.ctrlKey,metaKey:e.metaKey,shiftKey:e.shiftKey,bubbles:true,cancelable:true};closeInline();document.body.dispatchEvent(new KeyboardEvent('keydown',o));return}}
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeInline();return}
-  if(e.key==='Backspace'&&!v){e.preventDefault();advanceInline(-1);return}
+  if(e.key==='Enter'&&!(k==='txt'&&e.shiftKey)){e.preventDefault();commitInline();closeInline();return}
+  if(k==='sec')return;
+  if(k==='rn'&&e.key===' '&&/[:=]\s*$/.test(v))return;
+  if((k==='rn'&&e.key===' ')||e.key==='Tab'){e.preventDefault();const had=commitInline();if(!had&&IL.lastX==null)IL.lastX=IL.x;advanceInline(e.shiftKey?-1:1);return}
+  if(k==='rn'&&e.key==='Backspace'&&!v){e.preventDefault();advanceInline(-1);return}
   if(!v&&e.key.startsWith('Arrow')){e.preventDefault();const d=e.shiftKey?8:2;
     if(e.key==='ArrowLeft')IL.x=r1(IL.x-d);if(e.key==='ArrowRight')IL.x=r1(IL.x+d);if(e.key==='ArrowUp')IL.y=r1(IL.y-d);if(e.key==='ArrowDown')IL.y=r1(IL.y+d);placeInline();return}
 }
-function closeInline(){if(!IL)return;const {inp,hint}=IL;IL=null;inp.remove();hint.remove();hideGhost()}
+function closeInline(){if(!IL)return;const {inp,hint,edit,i}=IL;IL=null;inp.remove();hint.remove();hideGhost();if(edit)drawPage(i)}
 function buildPages(goto){
   closeInline();
   const d=S.docs[S.score.id];if(!d)return;
@@ -990,35 +1014,47 @@ function markSVG(m){
   switch(m.type){
     case'hl':return`<g class="mk hl${cls}${dimc(m)}" data-id="${id}"><path d="${pathD(m.pts)}" stroke="${c}" stroke-width="${m.w}"/></g>`;
     case'pen':return`<g class="mk pen${cls}${dimc(m)}" data-id="${id}"><path class="hit" d="${pathD(m.pts)}" stroke-width="${Math.max(9,m.w)}"/><path d="${pathD(m.pts)}" stroke="${c}" stroke-width="${m.w}"/></g>`;
-    case'shp':return`<g class="mk shp${cls}${dimc(m)}" data-id="${id}">${shapeSVG(m,c,true)}</g>`;
+    case'shp':return`<g class="mk shp${cls}${dimc(m)}" data-id="${id}">${shapeSVG(m,c,true)}${cls&&selAll().length===1?resizeHandles(m):''}</g>`;
     case'box':return`<g class="mk box${cls}${dimc(m)}" data-id="${id}"><rect class="boxr" x="${m.x}" y="${m.y}" width="${m.w}" height="${m.h}" fill="${c}"/></g>`;
-    case'sec':{const lv=m.level??1,fs=[11,9,8,7.5][lv],sw=[6.5,4.5,3,1.8][lv],lw=String(m.label||'').length*fs*.58+8,lab=esc(m.label||'');
+    case'sec':{const lv=Math.max(0,Math.min(6,m.level??1)),fs=SECL[lv].fs,sw=SECL[lv].sw,lw=String(m.label||'').length*fs*.58+8,lab=esc(m.label||'');
       let tag='';
-      if(lab&&lv===0)tag=`<rect x="${m.x-sw/2}" y="${m.y1-fs-8}" width="${r1(lw+4)}" height="${fs+8}" rx="2" fill="${c}"/><text x="${m.x+3}" y="${m.y1-5.5}" font-size="${fs}" fill="#fff" stroke="none">${lab}</text>`;
-      else if(lab&&lv===1)tag=`<rect x="${m.x-sw/2}" y="${m.y1-fs-6}" width="${r1(lw)}" height="${fs+6}" rx="2" fill="${c}"/><text x="${m.x+3}" y="${m.y1-4.5}" font-size="${fs}" fill="#fff" stroke="none">${lab}</text>`;
-      else if(lab&&lv===2)tag=`<rect x="${m.x-sw/2}" y="${m.y1-fs-6}" width="${r1(lw)}" height="${fs+6}" rx="2" fill="#fff" stroke="${c}" stroke-width="1.2"/><text x="${m.x+3}" y="${m.y1-4.5}" font-size="${fs}" fill="${c}" stroke="none">${lab}</text>`;
-      else if(lab)tag=`<text class="l3" x="${m.x+3}" y="${m.y1-3}" font-size="${fs}" fill="${c}" stroke="#fff" stroke-width="2.4" paint-order="stroke" font-style="italic">${lab}</text>`;
-      return`<g class="mk sec${cls}${dimc(m)}" data-id="${id}"><line class="hit" x1="${m.x}" y1="${m.y1}" x2="${m.x}" y2="${m.y2}" stroke-width="12"/><line x1="${m.x}" y1="${m.y1}" x2="${m.x}" y2="${m.y2}" stroke="${c}" stroke-width="${sw}"/>${lv===3?`<line x1="${m.x}" y1="${m.y2}" x2="${m.x+5}" y2="${m.y2}" stroke="${c}" stroke-width="${sw}"/><line x1="${m.x}" y1="${m.y1}" x2="${m.x+5}" y2="${m.y1}" stroke="${c}" stroke-width="${sw}"/>`:''}${tag}</g>`}
+      if(lab&&lv===0)tag=`<rect class="tag" x="${m.x-sw/2}" y="${m.y1-fs-8}" width="${r1(lw+4)}" height="${fs+8}" rx="2" fill="${c}"/><text class="tag" x="${m.x+3}" y="${m.y1-5.5}" font-size="${fs}" fill="#fff" stroke="none">${lab}</text>`;
+      else if(lab&&lv===1)tag=`<rect class="tag" x="${m.x-sw/2}" y="${m.y1-fs-6}" width="${r1(lw)}" height="${fs+6}" rx="2" fill="${c}"/><text class="tag" x="${m.x+3}" y="${m.y1-4.5}" font-size="${fs}" fill="#fff" stroke="none">${lab}</text>`;
+      else if(lab&&lv===2)tag=`<rect class="tag" x="${m.x-sw/2}" y="${m.y1-fs-6}" width="${r1(lw)}" height="${fs+6}" rx="2" fill="#fff" stroke="${c}" stroke-width="1.2"/><text class="tag" x="${m.x+3}" y="${m.y1-4.5}" font-size="${fs}" fill="${c}" stroke="none">${lab}</text>`;
+      else if(lab)tag=`<text class="l3 tag" x="${m.x+3}" y="${m.y1-3}" font-size="${fs}" fill="${c}" stroke="#fff" stroke-width="2.4" paint-order="stroke"${lv>=4?' font-style="italic"':''}>${lab}</text>`;
+      const da=lv===5?' stroke-dasharray="3 2"':lv===6?' stroke-dasharray="0.1 2.2"':'',tk=lv>=4?5:lv===3?3:0;
+      return`<g class="mk sec${cls}${dimc(m)}" data-id="${id}"><line class="hit" x1="${m.x}" y1="${m.y1}" x2="${m.x}" y2="${m.y2}" stroke-width="12"/><line x1="${m.x}" y1="${m.y1}" x2="${m.x}" y2="${m.y2}" stroke="${c}" stroke-width="${sw}"${da}/>${tk?`<line x1="${m.x}" y1="${m.y2}" x2="${m.x+tk}" y2="${m.y2}" stroke="${c}" stroke-width="${Math.max(1,sw)}"/><line x1="${m.x}" y1="${m.y1}" x2="${m.x+tk}" y2="${m.y1}" stroke="${c}" stroke-width="${Math.max(1,sw)}"/>`:''}${tag}</g>`}
     case'rn':{const fs=m.size||11,ly=r1(m.y-fs*.3),sw=r1(Math.max(.7,fs*.08));
       const ext=m.ext>0?`<line class="hit ext-hit" x1="${m.x}" y1="${ly}" x2="${r1(m.x+m.ext)}" y2="${ly}" stroke-width="8"/><line class="ext" x1="${m.x}" y1="${ly}" x2="${r1(m.x+m.ext)}" y2="${ly}" stroke="${c}" stroke-width="${sw}"/><line class="ext" x1="${r1(m.x+m.ext)}" y1="${r1(ly-fs*.28)}" x2="${r1(m.x+m.ext)}" y2="${r1(ly+fs*.28)}" stroke="${c}" stroke-width="${sw}"/>`:'';
       const hd=cls?`<circle class="handle" data-h="ext" cx="${r1(m.x+(m.ext||fs*1.6))}" cy="${ly}" r="3.2"><title>Drag to extend</title></circle>`:'';
       return`<g class="mk rn${cls}${dimc(m)}" data-id="${id}" data-fs="${fs}">${rnSVG(m)}${ext}${hd}</g>`}
     case'txt':{const fs=m.size||10,lines=String(m.text||'').split('\n');
-      return`<g class="mk txt${cls}${dimc(m)}" data-id="${id}"><text x="${m.x}" y="${m.y}" font-size="${fs}" fill="${c}" stroke-width="${r1(fs*.3)}">${lines.map((l,k)=>`<tspan x="${m.x}" dy="${k?r1(fs*1.2):0}">${esc(l)||' '}</tspan>`).join('')}</text></g>`}
+      const ly=r1(m.y-fs*.3),ext=m.ext>0?`<line class="hit ext-hit" x1="${m.x}" y1="${ly}" x2="${r1(m.x+m.ext)}" y2="${ly}" stroke-width="8"/><line class="ext" x1="${m.x}" y1="${ly}" x2="${r1(m.x+m.ext)}" y2="${ly}" stroke="${c}" stroke-width="${r1(Math.max(.6,fs*.07))}" stroke-dasharray="${r1(fs*.35)} ${r1(fs*.3)}"/>`:'';
+      const hd=cls&&selAll().length===1?`<circle class="handle" data-h="ext" cx="${r1(m.x+(m.ext||fs*String(lines[0]).length*.55+8))}" cy="${ly}" r="3.2"><title>Drag for a dashed line</title></circle>`:'';
+      return`<g class="mk txt${cls}${dimc(m)}" data-id="${id}"><text class="rl" x="${m.x}" y="${m.y}" font-size="${fs}" fill="${c}" stroke-width="${r1(fs*.3)}">${lines.map((l,k)=>`<tspan x="${m.x}" dy="${k?r1(fs*1.2):0}">${esc(l)||' '}</tspan>`).join('')}</text>${ext}${hd}</g>`}
     case'note':return`<g class="mk note${cls}${dimc(m)}" data-id="${id}"><title>${esc((m.measures?'mm. '+m.measures+': ':'')+(m.text||''))}</title><circle cx="${m.x}" cy="${m.y}" r="12" fill="transparent"/><path d="M${m.x-6} ${m.y-7}h12v9l-4 4h-8z" fill="${c}" stroke="#fff" stroke-width="1.2"/>${m.measures?`<text x="${m.x+9}" y="${m.y+3}" font-size="7.5" fill="${c}" stroke-width="2.4">mm. ${esc(m.measures)}</text>`:''}</g>`;
   }
   return'';
 }
 let inspOn=false;
 const TYPE_NAME={shp:'Shape',hl:'Highlight',pen:'Pen line',box:'Box',sec:'Section mark',rn:'Numeral',txt:'Text',note:'Note'};
-function shapeSVG(m,c,hit){const w=m.w||1.6,x=Math.min(m.x1,m.x2),y=Math.min(m.y1,m.y2),W=Math.abs(m.x2-m.x1),H=Math.abs(m.y2-m.y1);let el;
-  if(m.kind==='ellipse')el=a=>`<ellipse ${a} cx="${r1(x+W/2)}" cy="${r1(y+H/2)}" rx="${r1(W/2)}" ry="${r1(H/2)}"/>`;
+function shapeSVG(m,c,hit){const w=m.w||1.6,x=Math.min(m.x1,m.x2),y=Math.min(m.y1,m.y2),W=Math.abs(m.x2-m.x1),H=Math.abs(m.y2-m.y1),op=m.open||'';let el;
+  if(m.kind==='fill')return`<rect class="boxr" x="${x}" y="${y}" width="${r1(W)}" height="${r1(H)}" style="fill:${c}"/>`;
+  if(m.kind==='ellipse'){if(op){const cx=op==='r'?r1(x+W):x;el=a=>`<path ${a} fill="none" d="M${cx} ${y}A${r1(W)} ${r1(H/2)} 0 0 ${op==='r'?0:1} ${cx} ${r1(y+H)}"/>`}
+    else el=a=>`<ellipse ${a} cx="${r1(x+W/2)}" cy="${r1(y+H/2)}" rx="${r1(W/2)}" ry="${r1(H/2)}"/>`}
   else if(m.kind==='arrow'||m.kind==='line'){const L=Math.hypot(m.x2-m.x1,m.y2-m.y1)||1,ux=(m.x2-m.x1)/L,uy=(m.y2-m.y1)/L,hs=Math.max(5,w*3.6);
     const bx=m.kind==='arrow'?m.x2-ux*hs*.8:m.x2,by=m.kind==='arrow'?m.y2-uy*hs*.8:m.y2;
     const head=m.kind==='arrow'?`<path class="ah" d="M${r1(m.x2)} ${r1(m.y2)}L${r1(m.x2-ux*hs-uy*hs*.5)} ${r1(m.y2-uy*hs+ux*hs*.5)}L${r1(m.x2-ux*hs+uy*hs*.5)} ${r1(m.y2-uy*hs-ux*hs*.5)}Z" fill="${c}"/>`:'';
     el=a=>`<line ${a} x1="${m.x1}" y1="${m.y1}" x2="${r1(bx)}" y2="${r1(by)}"/>`;return(hit?el(`class="hit" stroke-width="${Math.max(10,w+8)}"`):'')+el(`stroke="${c}" stroke-width="${w}"`)+head}
+  else if(op){const x2=r1(x+W),y2=r1(y+H);el=a=>`<path ${a} fill="none" stroke-linejoin="round" d="${op==='r'?`M${x2} ${y}H${x}V${y2}H${x2}`:`M${x} ${y}H${x2}V${y2}H${x}`}"/>`}
   else el=a=>`<rect ${a} x="${x}" y="${y}" width="${r1(W)}" height="${r1(H)}" rx="1.5"/>`;
   return(hit?el(`class="hit" stroke-width="${Math.max(10,w+8)}"`):'')+el(`stroke="${c}" stroke-width="${w}"`)}
+function resizeHandles(m){const pts=(m.kind==='arrow'||m.kind==='line')?[['x1','y1'],['x2','y2']]:[['x1','y1'],['x2','y1'],['x1','y2'],['x2','y2']];
+  return pts.map(([a,b])=>`<circle class="handle rs" data-h="${a}${b}" cx="${m[a]}" cy="${m[b]}" r="3.4"/>`).join('')}
+function rszApply(d,p){const m=clone(d.orig);m[d.h.slice(0,2)]=p[0];m[d.h.slice(2)]=p[1];return m}
+function migrateMarks(a){return(a||[]).map(m=>{if(!m)return m;
+  if(m.type==='box')return{id:m.id,layer:m.layer,color:m.color,type:'shp',kind:'fill',w:1.6,x1:m.x,y1:m.y,x2:r1(m.x+m.w),y2:r1(m.y+m.h)};
+  if(m.type==='sec'&&m.sv!==2)return{...m,level:[0,1,2,4][m.level??1]??1,sv:2};return m})}
 function renderInsp(){
   const el=$('#insp');const m=S.sel&&S.score&&findMark(S.sel.i,S.sel.id);
   inspOn=!!m;el.hidden=!m;if(!m){el.innerHTML='';return}
@@ -1029,11 +1065,11 @@ function renderInsp(){
   const lay=`<select data-ilay>${p.layers.map(l=>`<option value="${esc(l.id)}"${l.id===m.layer?' selected':''}>${esc(l.name)}</option>`).join('')}</select>`;
   let extra='';
   if(m.type==='rn'||m.type==='txt')extra=`<select data-isize>${SIZE_OPTS.map(o=>`<option value="${o.v}"${String(m.size||11)===o.v?' selected':''}>${o.t}</option>`).join('')}</select>`;
-  if(m.type==='sec')extra=`<select data-ilev>${['Movement','Section','Subsection','Phrase'].map((n,k)=>`<option value="${k}"${(m.level??1)===k?' selected':''}>${n}</option>`).join('')}</select>`;
+  if(m.type==='sec')extra=`<select data-ilev>${SECL.map(l=>l.n).map((n,k)=>`<option value="${k}"${(m.level??1)===k?' selected':''}>${n}</option>`).join('')}</select>`;
   if(m.type==='hl'||m.type==='pen'){const ws=m.type==='hl'?[[6,'Thin'],[14,'Medium'],[24,'Thick'],[36,'Wide']]:[[.7,'Thin'],[1.4,'Medium'],[2.4,'Thick'],[3.6,'Heavy']];
     extra=`<select data-iw>${ws.map(([v,n])=>`<option value="${v}"${Math.abs(m.w-v)<.01?' selected':''}>${n}</option>`).join('')}${ws.some(([v])=>Math.abs(m.w-v)<.01)?'':`<option selected value="${m.w}">Custom</option>`}</select>`}
   if(m.type==='shp'){const ws=[[.8,'Thin'],[1.6,'Medium'],[2.6,'Thick'],[4,'Heavy']];
-    extra=`<select data-ikind>${[['rect','Rectangle'],['ellipse','Circle'],['arrow','Arrow'],['line','Line']].map(([v,n])=>`<option value="${v}"${m.kind===v?' selected':''}>${n}</option>`).join('')}</select><select data-iw>${ws.map(([v,n])=>`<option value="${v}"${Math.abs(m.w-v)<.01?' selected':''}>${n}</option>`).join('')}${ws.some(([v])=>Math.abs(m.w-v)<.01)?'':`<option selected value="${m.w}">Custom</option>`}</select>`}
+    extra=`<select data-ikind>${[['rect','Box'],['fill','Shaded box'],['ellipse','Circle'],['arrow','Arrow'],['line','Line']].map(([v,n])=>`<option value="${v}"${m.kind===v?' selected':''}>${n}</option>`).join('')}</select><select data-iw>${ws.map(([v,n])=>`<option value="${v}"${Math.abs(m.w-v)<.01?' selected':''}>${n}</option>`).join('')}${ws.some(([v])=>Math.abs(m.w-v)<.01)?'':`<option selected value="${m.w}">Custom</option>`}</select>${m.kind==='rect'||m.kind==='ellipse'?`<select data-iopen>${[['','Closed'],['r','Open right'],['l','Open left']].map(([v,n])=>`<option value="${v}"${(m.open||'')===v?' selected':''}>${n}</option>`).join('')}</select>`:''}`}
   const canEdit=['rn','txt','sec','note'].includes(m.type);
   el.innerHTML=`<b>${TYPE_NAME[m.type]||'Mark'}</b>${sw}<label class="small mute" style="margin-left:4px">Layer</label>${lay}${extra}${canEdit?'<button data-iedit>Edit…</button>':''}<button class="del" data-idel>Delete</button><button class="ghost" data-iclose title="Done (Esc)">✕</button>`;
 }
@@ -1048,15 +1084,18 @@ $('#insp').addEventListener('change',e=>{const t=e.target;if(!S.sel)return;
   else if(t.hasAttribute('data-isize'))inspSet(x=>(x.size=+t.value,x));
   else if(t.hasAttribute('data-ilev'))inspSet(x=>(x.level=+t.value,x));
   else if(t.hasAttribute('data-iw'))inspSet(x=>(x.w=+t.value,x));
-  else if(t.hasAttribute('data-ikind'))inspSet(x=>(x.kind=t.value,x));});
+  else if(t.hasAttribute('data-ikind'))inspSet(x=>(x.kind=t.value,x));
+  else if(t.hasAttribute('data-iopen'))inspSet(x=>{if(t.value)x.open=t.value;else delete x.open;return x});});
 function drawPage(i){
   if(!S.score)return;const el=pageEl(i);if(!el)return;
   if(S.sel?S.sel.i===i:inspOn)setTimeout(renderInsp,0);
   const svg=el.querySelector('svg');
   if(ghost&&ghost.ownerSVGElement===svg)ghost=null;
   svg.innerHTML=marksOf(i).filter(m=>visibleLayer(m.layer)).map(markSVG).join('');
-  for(const g of svg.querySelectorAll('.rn'))fitRn(g);
+  for(const g of svg.querySelectorAll('.rn,.txt'))fitRn(g);
+  for(const g of svg.querySelectorAll('.sec'))fitSec(g);
 }
+function fitSec(g){const t=g.querySelector('text.tag'),r=g.querySelector('rect.tag');if(!t||!r)return;let bb;try{bb=t.getBBox()}catch(e){return}if(bb.width)r.setAttribute('width',r1(bb.x+bb.width+4-(+r.getAttribute('x'))))}
 function fitRn(g){
   const t=g.querySelector('text.rl')||g.querySelector('text');if(!t)return;let bb;try{bb=t.getBBox()}catch(e){return}
   if(!bb.width)return;const right=bb.x+bb.width+1.5;
@@ -1105,7 +1144,7 @@ function markAnchor(m){if(m.pts){let x=1e9,y=1e9;for(const p of m.pts){x=Math.mi
 function copyMark(cut,quiet){const list=selAll();const ms=list.map(x=>({i:x.i,m:findMark(x.i,x.id)})).filter(x=>x.m);if(!ms.length)return;
   S.clip={items:ms.map(x=>({i:x.i,m:clone(x.m)})),sid:S.score.id,i:list[0].i};lsSet('sa_clip',JSON.stringify(S.clip));
   if(cut){const g=byPage(list);S.sel=null,S.more=[];for(const pg in g)mutate(+pg,a=>a.filter(x=>!g[pg].has(x.id)))}else if(!quiet)flashMsg(ms.length>1?`Copied ${ms.length} marks`:'Copied')}
-function pasteMark(dup){const c=S.clip;if(!c||!S.score)return;const items=(c.items||[{i:c.i,m:c.m}]).map(x=>({i:x.i,m:clone(x.m)}));
+function pasteMark(dup){const c=S.clip;if(!c||!S.score)return;const items=(c.items||[{i:c.i,m:c.m}]).map(x=>({i:x.i,m:migrateMarks([clone(x.m)])[0]}));
   let ax0=1e9,ay0=1e9;for(const x of items){const a=markAnchor(x.m);ax0=Math.min(ax0,a[0]);ay0=Math.min(ay0,a[1])}
   let i=S.curPage,dx=12,dy=12;
   if(!dup&&hoverPt){i=hoverPt.i;dx=hoverPt.p[0]-ax0;dy=hoverPt.p[1]-ay0}
@@ -1128,6 +1167,8 @@ $('#pages').addEventListener('pointerdown',e=>{
   const i=+svg.dataset.i,p=svgPt(svg,e),t=S.tool;
   const mk=e.target.closest('.mk');const mid=mk&&mk.dataset.id;
   if(mk&&mk.classList.contains('note')&&t!=='sel'&&t!=='erase'){e.preventDefault();return openNote(i,mid)}
+  if(t==='sel'&&mid&&/^x[12]y[12]$/.test(e.target.dataset.h||'')){e.preventDefault();drag={k:'rsz',i,svg,id:mid,h:e.target.dataset.h,orig:clone(findMark(i,mid))};svg.setPointerCapture(e.pointerId);return}
+  if((t==='rn'||t==='txt')&&mid){const m=findMark(i,mid);if(m&&m.type===t){e.preventDefault();if(IL){commitInline();closeInline()}return editInline(i,m)}}
   if(t==='sel'&&e.target.dataset.h==='ext'&&mid){e.preventDefault();drag={k:'ext',i,svg,id:mid,orig:clone(findMark(i,mid))};svg.setPointerCapture(e.pointerId);return}
   if(t==='sel'){
     if(!mid){if(S.sel&&!e.shiftKey){S.sel=null,S.more=[];redrawAll()}return}
@@ -1136,7 +1177,7 @@ $('#pages').addEventListener('pointerdown',e=>{
     if(!isSel(mid)){S.sel={i,id:mid};S.more=[]}else{const rest=selAll().filter(x=>x.id!==mid);S.sel={i,id:mid};S.more=rest}
     drawAllSel();
     const grp=selAll().filter(x=>x.i===i).map(x=>({id:x.id,orig:clone(findMark(i,x.id))})).filter(x=>x.orig);
-    drag={k:'move',i,svg,start:p,id:mid,orig:clone(findMark(i,mid)),grp,moved:false};svg.setPointerCapture(e.pointerId);return}
+    drag={k:'move',i,svg,start:p,id:mid,orig:clone(findMark(i,mid)),grp,moved:false,lab:!!e.target.closest('.tag'),solo:selAll().length===1};svg.setPointerCapture(e.pointerId);return}
   if(t==='erase'){e.preventDefault();drag={k:'erase',i,svg,before:clone(marksOf(i)),hit:new Set()};svg.setPointerCapture(e.pointerId);eraseAt(e);return}
   e.preventDefault();
   if(t==='hl'||t==='pen'){
@@ -1147,9 +1188,9 @@ $('#pages').addEventListener('pointerdown',e=>{
     const tmp=document.createElementNS('http://www.w3.org/2000/svg','g');tmp.setAttribute('class','mk '+t);svg.appendChild(tmp);
     drag={k:t,i,svg,start:p,cur:p,tmp};svg.setPointerCapture(e.pointerId);updTemp();return}
   if(t==='rn'&&IL){commitInline();openInline(i,p,0,true);return}
-  if(t==='rn'){const tmp=document.createElementNS('http://www.w3.org/2000/svg','g');tmp.setAttribute('class','ghost-dot');svg.appendChild(tmp);
-    drag={k:'rn',i,svg,start:[p[0],p[1]],cur:p,tmp};svg.setPointerCapture(e.pointerId);updTemp();hideGhost();return}
-  if(t==='txt')return addText(i,p);
+  if(t==='txt'&&IL){commitInline();closeInline()}
+  if(t==='rn'||t==='txt'){const tmp=document.createElementNS('http://www.w3.org/2000/svg','g');tmp.setAttribute('class','ghost-dot');svg.appendChild(tmp);
+    drag={k:'rn',kind:t,i,svg,start:[p[0],p[1]],cur:p,tmp};svg.setPointerCapture(e.pointerId);updTemp();hideGhost();return}
   if(t==='note')return addNote(i,p);
 });
 let ghost=null;
@@ -1178,24 +1219,26 @@ $('#pages').addEventListener('pointermove',e=>{
       if(k==='arrow'||k==='line'){const ang=Math.round(Math.atan2(dy,dx)/(Math.PI/4))*(Math.PI/4),L=Math.hypot(dx,dy);q=[r1(a[0]+Math.cos(ang)*L),r1(a[1]+Math.sin(ang)*L)]}
       else{const d=Math.max(Math.abs(dx),Math.abs(dy));q=[r1(a[0]+Math.sign(dx||1)*d),r1(a[1]+Math.sign(dy||1)*d)]}}
     drag.cur=q;updTemp()}
+  else if(drag.k==='rsz'){const m=rszApply(drag,p);const g=drag.svg.querySelector(`[data-id="${CSS.escape(drag.id)}"]`);if(g)g.outerHTML=markSVG(m)}
   else if(drag.k==='ext'){const m=clone(drag.orig);m.ext=Math.max(0,r1(p[0]-m.x));const g=drag.svg.querySelector(`[data-id="${CSS.escape(drag.id)}"]`);if(g){g.outerHTML=markSVG(m);const g2=drag.svg.querySelector(`[data-id="${CSS.escape(drag.id)}"]`);if(g2)fitRn(g2)}}
   else if(drag.k==='move'){const dx=p[0]-drag.start[0],dy=p[1]-drag.start[1];if(Math.abs(dx)+Math.abs(dy)>1.5)drag.moved=true;
     for(const gi of drag.grp){if(gi.id===drag.id)continue;const m2=clone(gi.orig);moveMark(m2,dx,dy);const ge=drag.svg.querySelector(`[data-id="${CSS.escape(gi.id)}"]`);if(ge){ge.outerHTML=markSVG(m2);const g3=drag.svg.querySelector(`[data-id="${CSS.escape(gi.id)}"]`);if(g3&&g3.classList.contains('rn'))fitRn(g3)}}
     const m=clone(drag.orig);moveMark(m,dx,dy);const g=drag.svg.querySelector(`[data-id="${CSS.escape(drag.id)}"]`);if(g){g.outerHTML=markSVG(m);const g2=drag.svg.querySelector(`[data-id="${CSS.escape(drag.id)}"]`);if(g2&&g2.classList.contains('rn'))fitRn(g2)}}
   else if(drag.k==='erase')eraseAt(e);
 });
-function updTemp(){const a=drag.start,b=drag.cur,c=esc(S.tc[drag.k]);
-  if(drag.k==='shp'){drag.tmp.setAttribute('class','mk shp');drag.tmp.innerHTML=shapeSVG({kind:S.shape||'rect',x1:a[0],y1:a[1],x2:b[0],y2:b[1],w:S.tw.shp},c,false);return}
+const tcKey=()=>S.tool==='shp'&&S.shape==='fill'?'box':S.tool;
+function updTemp(){const a=drag.start,b=drag.cur,c=esc(S.tc[drag.k==='shp'?tcKey():drag.k]);
+  if(drag.k==='shp'){drag.tmp.setAttribute('class','mk shp');drag.tmp.innerHTML=shapeSVG({kind:S.shape||'rect',open:S.shapeOpen||'',x1:a[0],y1:a[1],x2:b[0],y2:b[1],w:S.tw.shp},c,false);return}
   if(drag.k==='box')drag.tmp.innerHTML=`<rect class="boxr" x="${Math.min(a[0],b[0])}" y="${Math.min(a[1],b[1])}" width="${Math.abs(b[0]-a[0])}" height="${Math.abs(b[1]-a[1])}" fill="${c}"/>`;
   else if(drag.k==='rn')drag.tmp.innerHTML=`<circle cx="${a[0]}" cy="${a[1]}" r="3" fill="#5a7896"/><line x1="${a[0]}" y1="${a[1]}" x2="${Math.max(a[0],b[0])}" y2="${a[1]}" stroke="#5a7896" stroke-width="1.2" stroke-dasharray="3 2"/>`;
-  else drag.tmp.innerHTML=`<line x1="${a[0]}" y1="${a[1]}" x2="${a[0]}" y2="${Math.max(b[1],a[1]+4)}" stroke="${c}" stroke-width="${[6.5,4.5,3,1.8][S.secLevel??1]}"/>`}
+  else drag.tmp.innerHTML=`<line x1="${a[0]}" y1="${a[1]}" x2="${a[0]}" y2="${Math.max(b[1],a[1]+4)}" stroke="${c}" stroke-width="${SECL[S.secLevel??1].sw}"/>`}
 function eraseAt(e){
   const el=document.elementFromPoint(e.clientX,e.clientY);const mk=el&&el.closest('.mk');
   if(mk&&drag.svg.contains(mk)&&!drag.hit.has(mk.dataset.id)){drag.hit.add(mk.dataset.id);mk.remove()}}
 async function endDrag(e){
   const d=drag;if(!d)return;drag=null;
   try{d.svg.releasePointerCapture(e.pointerId)}catch(x){}
-  const base={id:'m_'+uid(),layer:layerFor(S.tool,S.tc[S.tool]),color:S.tc[S.tool]};
+  const tk=tcKey();const base={id:'m_'+uid(),layer:layerFor(S.tool,S.tc[tk]),color:S.tc[tk]};
   if(d.k==='stroke'){d.tmp.remove();let pts=d.pts;
     if(!d.straight)pts=simplify(pts,S.tool==='hl'?.8:.35);
     if(pts.length===1)pts=[pts[0],[r1(pts[0][0]+.5),pts[0][1]]];
@@ -1203,15 +1246,16 @@ async function endDrag(e){
   else if(d.k==='box'){d.tmp.remove();const a=d.start,b=d.cur;const w=Math.abs(b[0]-a[0]),h=Math.abs(b[1]-a[1]);if(w<3||h<3)return;
     mutate(d.i,arr=>arr.concat({...base,type:'box',x:Math.min(a[0],b[0]),y:Math.min(a[1],b[1]),w:r1(w),h:r1(h)}))}
   else if(d.k==='shp'){d.tmp.remove();const a=d.start,b=d.cur;if(Math.hypot(b[0]-a[0],b[1]-a[1])<4)return;
-    mutate(d.i,arr=>arr.concat({...base,type:'shp',kind:S.shape||'rect',w:S.tw.shp,x1:a[0],y1:a[1],x2:r1(b[0]),y2:r1(b[1])}))}
+    const kind=S.shape||'rect',op=(kind==='rect'||kind==='ellipse')&&S.shapeOpen?{open:S.shapeOpen}:{};mutate(d.i,arr=>arr.concat({...base,type:'shp',kind,w:S.tw.shp,x1:a[0],y1:a[1],x2:r1(b[0]),y2:r1(b[1]),...op}))}
   else if(d.k==='sec'){let y2=d.cur[1];if(y2-d.start[1]<12)y2=d.start[1]+90;
-    const v=await dialog({title:'Section mark',fields:[{id:'label',label:'Label',ph:'Development'},LEVEL_FIELD(S.secLevel??1)],ok:'Add'});
+    const v=await secDialog('Section mark','',S.secLevel??1,false);
     d.tmp.remove();if(!v)return;S.secLevel=+v.level;
-    mutate(d.i,arr=>arr.concat({...base,type:'sec',level:+v.level,x:d.start[0],y1:d.start[1],y2:r1(y2),label:v.label.trim()||'Section'}))}
-  else if(d.k==='rn'){d.tmp.remove();const ext=d.cur[0]-d.start[0];openInline(d.i,d.start,ext>10?r1(ext):0)}
+    mutate(d.i,arr=>arr.concat({...base,type:'sec',sv:2,level:+v.level,x:d.start[0],y1:d.start[1],y2:r1(y2),label:v.label.trim()||'Section'}))}
+  else if(d.k==='rn'){d.tmp.remove();const ext=d.cur[0]-d.start[0];openInline(d.i,d.start,ext>10?r1(ext):0,false,{kind:d.kind||'rn'})}
+  else if(d.k==='rsz'){const m=rszApply(d,svgPt(d.svg,e));if(Math.abs(m.x2-m.x1)+Math.abs(m.y2-m.y1)<3){drawPage(d.i);return}mutate(d.i,arr=>arr.map(x=>x.id===d.id?m:x))}
   else if(d.k==='ext'){const p=svgPt(d.svg,e);const ext=r1(Math.max(0,p[0]-d.orig.x));mutate(d.i,arr=>arr.map(m=>m.id===d.id?{...m,ext:ext<4?0:ext}:m))}
   else if(d.k==='move'){
-    if(!d.moved){drawPage(d.i);return}
+    if(!d.moved){drawPage(d.i);const m=findMark(d.i,d.id);if(m&&d.solo&&(m.type==='rn'||m.type==='txt'||(m.type==='sec'&&d.lab)))editInline(d.i,m);return}
     const p=svgPt(d.svg,e),dx=p[0]-d.start[0],dy=p[1]-d.start[1];
     const ids=new Set((d.grp||[]).map(x=>x.id).concat(d.id));mutate(d.i,arr=>arr.map(m=>{if(ids.has(m.id))moveMark(m,dx,dy);return m}))}
   else if(d.k==='erase'){if(!d.hit.size)return;const ids=d.hit;mutate(d.i,arr=>arr.filter(m=>!ids.has(m.id)))}
@@ -1221,13 +1265,26 @@ $('#pages').addEventListener('pointercancel',e=>{if(drag&&drag.tmp)drag.tmp.remo
 $('#pages').addEventListener('dblclick',e=>{
   const mk=e.target.closest('.mk');const svg=e.target.closest('svg[data-i]');if(!mk||!svg)return;
   const i=+svg.dataset.i,m=findMark(i,mk.dataset.id);if(!m)return;
-  if(m.type==='rn')editNumeral(i,m);else if(m.type==='txt')editText(i,m);else if(m.type==='sec')editSection(i,m);else if(m.type==='note')openNote(i,m.id);
+  if(m.type==='sec'&&!e.target.closest('.tag'))editSection(i,m);else if(m.type==='note')openNote(i,m.id);
 });
 function drawAllSel(){redrawAll()}
 let flT=null;function flashMsg(t){loading(t);clearTimeout(flT);flT=setTimeout(()=>loading(null),2600)}
 
 /* numerals */
-const LEVEL_FIELD=v=>({id:'level',label:'Level',type:'select',value:String(v),options:[{v:'0',t:'Movement'},{v:'1',t:'Section'},{v:'2',t:'Subsection'},{v:'3',t:'Phrase'}]});
+const SECL=[
+ {n:'Movement',fs:11,sw:6.5,s:['I. Allegro','II. Adagio','III. Minuet and Trio','IV. Finale']},
+ {n:'Section',fs:9.5,sw:4.6,s:['Introduction','Exposition','Development','Recapitulation','Coda','A','B','A′','Refrain','Episode','Trio']},
+ {n:'Thematic area',fs:8.8,sw:3.4,s:['Main theme (P)','Transition (TR)','Subordinate theme (S)','Closing (C)','Retransition','Pre-core','Core','Standing on the dominant']},
+ {n:'Theme',fs:8.4,sw:2.6,s:['Sentence','Period','Hybrid','Small ternary','Small binary','Theme 1','Theme 2']},
+ {n:'Phrase',fs:7.8,sw:1.9,s:['Presentation','Continuation','Cadential','Antecedent','Consequent','Phrase a','Phrase b']},
+ {n:'Idea / sub-phrase',fs:7.2,sw:1.4,s:['Basic idea','Contrasting idea','Cadential idea','Sub-phrase']},
+ {n:'Motive / fragment',fs:6.8,sw:1.1,s:['Motive','Fragment','Liquidation']}];
+const LEVEL_FIELD=v=>({id:'level',label:'Level',type:'select',value:String(v),options:SECL.map((l,k)=>({v:String(k),t:l.n}))});
+function secDialog(title,label,level,del){const pr=dialog({title,fields:[{id:'label',label:'Label',value:label||'',ph:'Exposition'},LEVEL_FIELD(level)],ok:del?'Save':'Add',del:del?'Delete':null});
+  const lab=$('#d_label'),sel=$('#d_level');if(lab&&sel){const box=document.createElement('div');box.className='sugg';
+    const fill=()=>{box.innerHTML=SECL[+sel.value].s.map(x=>`<button type="button">${esc(x)}</button>`).join('')};
+    box.onclick=e=>{const b=e.target.closest('button');if(b){lab.value=b.textContent;lab.focus()}};sel.after(box);sel.addEventListener('change',fill);fill()}
+  return pr}
 const rnHint='Roman numerals: V65, I64, V43/V, viio7 (o or 0 = °, % = ø, b and # = flat and sharp). Chord symbols: Gdim7, G07, Bbmaj7, G/B. Both together: Dmin/i, Dmin i or i/Dmin puts the chord above the numeral. To extend a numeral over several measures, drag right with the numeral tool, or select it and drag its round handle.';
 const SIZE_OPTS=[{v:'8',t:'Small'},{v:'11',t:'Medium'},{v:'14',t:'Large'},{v:'18',t:'Extra large'}];
 async function addText(i,p){
@@ -1251,7 +1308,7 @@ async function editNumeral(i,m){
   mutate(i,a=>a.map(x=>x.id===m.id?{...x,text:v.text.trim()||x.text,size:+v.size}:x));
 }
 async function editSection(i,m){
-  const v=await dialog({title:'Section mark',fields:[{id:'label',label:'Label',value:m.label},LEVEL_FIELD(m.level??1)],del:'Delete'});
+  const v=await secDialog('Section mark',m.label,m.level??1,true);
   if(!v)return;if(v._del)return mutate(i,a=>a.filter(x=>x.id!==m.id));
   mutate(i,a=>a.map(x=>x.id===m.id?{...x,label:v.label.trim()||x.label,level:+v.level}:x));
 }
@@ -1317,19 +1374,19 @@ async function jumpTo(sid,page,y,mid){
 }
 
 /* ---------- toolbar ---------- */
-function renderTools(){
+function renderTools(){if(S.tool==='box'){S.tool='shp';S.shape='fill'}
   $('#toolbtns').innerHTML=TOOLS.map(t=>`<button class="tb${S.tool===t.id?' on':''}" data-t="${t.id}" data-tip="${esc(t.n)}" data-key="${t.k.toUpperCase()}" aria-label="${esc(t.n)} (${t.k.toUpperCase()})"><svg viewBox="0 0 24 24">${t.i}</svg></button>`).join('');
   const al=S.proj.layers.find(l=>l.id===S.layer);$('#laybtn').textContent=(al?al.name:'Layer')+' ▾';
   if(!$('#laypop').hidden)renderLayPop();
-  const cur=S.tc[S.tool];const has=S.tool in TOOL_DEF;
+  const cur=S.tc[tcKey()];const has=S.tool in TOOL_DEF;
   $('#swatches').hidden=!has;
   $('#swatches').innerHTML=labelsOrdered(S.proj).map(({l,sep})=>sep!=null?`<span class="swsep" title="${esc(sep)}"></span>`:`<button class="sw${l.c===cur?' on':''}" data-c="${esc(l.c)}" style="background:${esc(l.c)}" data-tip="${esc(swTip(l))}" aria-label="${esc(l.name||l.n||l.c)}"></button>`).join('')+`<button class="tb" id="addcolor" title="Add or edit colors" style="width:30px;height:30px">+</button><span id="swlabel">${esc(labelOf(cur))}</span>`;
   const tw=TOOL_DEF[S.tool];const wEl=$('#width');wEl.parentElement.hidden=!(tw&&tw.max);
   if(tw&&tw.max)wEl.value=Math.round((S.tw[S.tool]-tw.min)/(tw.max-tw.min)*100);
-  $('#shapegrp').hidden=S.tool!=='shp';document.querySelectorAll('#shapegrp [data-shape]').forEach(b=>b.classList.toggle('on',b.dataset.shape===(S.shape||'rect')));
+  $('#shapegrp').hidden=S.tool!=='shp';document.querySelectorAll('#shapegrp [data-shape]').forEach(b=>b.classList.toggle('on',b.dataset.shape===(S.shape||'rect')));document.querySelectorAll('#shapegrp [data-sopen]').forEach(b=>b.classList.toggle('on',b.dataset.sopen===(S.shapeOpen||'')));
   applyToolClass();
 }
-$('#shapegrp').onclick=e=>{const b=e.target.closest('[data-shape]');if(b){S.shape=b.dataset.shape;renderTools()}};
+$('#shapegrp').onclick=e=>{const b=e.target.closest('[data-shape]');if(b){S.shape=b.dataset.shape;if(!S.tc.box)S.tc.box=TOOL_DEF.box.c;renderTools()}const o=e.target.closest('[data-sopen]');if(o){S.shapeOpen=S.shapeOpen===o.dataset.sopen?'':o.dataset.sopen;renderTools()}};
 const tipEl=document.createElement('div');tipEl.id='tip';tipEl.hidden=true;document.body.appendChild(tipEl);let tipT=null;
 document.addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('[data-tip]');clearTimeout(tipT);if(!b||e.pointerType==='touch'){tipEl.hidden=true;return}
   tipT=setTimeout(()=>{const [h,...rest]=b.dataset.tip.split(': ');tipEl.innerHTML=`<div><b>${esc(h)}</b>${b.dataset.key?`<kbd>${esc(b.dataset.key)}</kbd>`:''}</div>${rest.length?`<div class="td">${esc((x=>x[0].toUpperCase()+x.slice(1))(rest.join(': ')))}</div>`:''}`;
@@ -1339,7 +1396,7 @@ function labelsOrdered(p){const G=p.groups||[];const out=[];const ung=p.labels.f
   for(const g of G){const ls=p.labels.filter(l=>l.group===g.id);if(!ls.length)continue;if(out.length)out.push({sep:g.name});out.push(...ls.map(l=>({l,g:g.name})))}return out}
 const swTip=l=>l.name?l.name+': '+(l.n||l.c):(l.n||l.c);
 const labelOf=c=>{const l=S.proj.labels.find(x=>x.c===c);return l&&l.name||''};
-function applyToolClass(){const t=S.tool;viewer.classList.toggle('drawtool',!['sel','erase'].includes(t));viewer.classList.toggle('seltool',t==='sel');viewer.classList.toggle('erasetool',t==='erase');viewer.classList.toggle('scrolltool',t==='sel')}
+function applyToolClass(){const t=S.tool;viewer.classList.toggle('t-rn',t==='rn');viewer.classList.toggle('t-txt',t==='txt');viewer.classList.toggle('drawtool',!['sel','erase'].includes(t));viewer.classList.toggle('seltool',t==='sel');viewer.classList.toggle('erasetool',t==='erase');viewer.classList.toggle('scrolltool',t==='sel')}
 function setTool(t){if(IL){commitInline();closeInline()}S.tool=t;hideGhost();if(t!=='sel'&&S.sel){S.sel=null,S.more=[];redrawAll()}renderTools()}
 function layerFor(tool,color){
   const p=S.proj,ok=id=>id&&p.layers.some(l=>l.id===id);
@@ -1367,7 +1424,7 @@ $('#laypop').addEventListener('click',e=>{e.stopPropagation();const t=e.target;
 $('#laypop').addEventListener('change',e=>{const t=e.target;if(t.dataset.pvis){const l=S.proj.layers.find(x=>x.id===t.dataset.pvis);l.visible=t.checked;saveProject();redrawAll();renderSide();renderTools()}});
 document.addEventListener('click',()=>{if(!$('#laypop').hidden)$('#laypop').hidden=true});
 $('#toolbtns').onclick=e=>{const b=e.target.closest('[data-t]');if(b)setTool(b.dataset.t)};
-$('#swatches').onclick=e=>{if(e.target.closest('#addcolor')){S.side='colors';openSide();renderSide();return}const b=e.target.closest('[data-c]');if(!b)return;S.tc[S.tool]=b.dataset.c;
+$('#swatches').onclick=e=>{if(e.target.closest('#addcolor')){S.side='colors';openSide();renderSide();return}const b=e.target.closest('[data-c]');if(!b)return;S.tc[tcKey()]=b.dataset.c;
   if(S.tool==='sel'&&S.sel){}renderTools()};
 $('#width').oninput=e=>{const tw=TOOL_DEF[S.tool];if(tw&&tw.max)S.tw[S.tool]=r1(tw.min+(tw.max-tw.min)*e.target.value/100)};
 function setSide(open){$('#proj').classList.toggle('sc',!open);const n=$('#notch');n.textContent=open?'‹':'›';n.title=n.ariaLabel=open?'Hide panel':'Show panel';lsSet('sa_side',open?'1':'0');
@@ -1391,6 +1448,7 @@ addEventListener('keydown',e=>{
   if(S.sel&&e.key.startsWith('Arrow')){e.preventDefault();const st=e.shiftKey?5:1;const dx=e.key==='ArrowLeft'?-st:e.key==='ArrowRight'?st:0,dy=e.key==='ArrowUp'?-st:e.key==='ArrowDown'?st:0;
     const g=byPage(selAll());for(const pg in g)mutate(+pg,a=>a.map(m=>{if(g[pg].has(m.id))moveMark(m,dx,dy);return m}));return}
   if(e.key==='Escape'&&S.sel){S.sel=null,S.more=[];redrawAll();return}
+  if(e.key.toLowerCase()==='b'){S.shape='fill';setTool('shp');return}
   const t=TOOLS.find(x=>x.k===e.key.toLowerCase());if(t){setTool(t.id);return}
   if(/^[1-9]$/.test(e.key)){const l=S.proj.layers[+e.key-1];if(l)setLayer(l.id);return}
   if(e.key==='PageDown'||e.key==='PageUp'){e.preventDefault();scrollToPage(Math.max(1,S.curPage+(e.key==='PageDown'?1:-1)),0,false)}
