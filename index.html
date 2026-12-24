@@ -285,7 +285,13 @@ input.cpick::-moz-color-swatch{border:2px solid var(--panel);border-radius:50%}
 #rec .nx{font-weight:600;white-space:nowrap}
 #rec .ps{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}#rec .ps button{border:0;border-radius:0;min-height:30px;padding:2px 10px;background:transparent}#rec .ps button.on{background:var(--panel2);font-weight:600}
 #recbtn.on{background:var(--panel2)}
-#rec .tb svg .f{fill:currentColor;stroke:none}
+#rec .tb svg .f,.pi .f{fill:currentColor;stroke:none}
+#rec .sg{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}#rec button.on{background:var(--panel2);box-shadow:inset 0 0 0 1px var(--mute)}
+#rec .fix{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:2px}
+.pi{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;width:26px;height:26px;min-height:26px;padding:0;border-color:transparent;background:transparent;color:var(--mute);border-radius:6px}.pi:hover{color:var(--ink);background:var(--line)}.pi[data-on="1"]{color:var(--acc)}.pi svg{width:16px;height:16px;flex:none}
+.pi.wd{width:auto;padding:4px 12px 4px 8px;height:34px;border-color:var(--line);color:var(--ink)}
+.nl .h .pi,.toc a .pi{margin:-4px -4px -4px auto}.toc a .pi{align-self:center}
+.cc.lit .cb{box-shadow:0 0 0 2px #1e6fd0}
 .play,.nextm{position:absolute;pointer-events:none;border-radius:4px;z-index:2}
 .play{background:rgba(62,90,120,.17);mix-blend-mode:multiply}
 .nextm{border:2px solid #1e6fd0}
@@ -1129,8 +1135,8 @@ function migrateMarks(a){return(a||[]).map(m=>{if(!m)return m;
   if(m.type==='sec'&&m.sv!==2)return{...m,level:[0,1,2,4][m.level??1]??1,sv:2};return m})}
 function renderInsp(){
   if(S.tool==='bar'){inspOn=true;return mapBar()}
-  if(S.bsel&&mapped()){inspOn=true;return bselBar()}
-  const el=$('#insp');const m=S.sel&&S.score&&findMark(S.sel.i,S.sel.id);
+  if(S.bsel&&mapped()){inspOn=true;recSel();return bselBar()}
+  recSel();const el=$('#insp');const m=S.sel&&S.score&&findMark(S.sel.i,S.sel.id);
   inspOn=!!m;el.hidden=!m;if(!m){el.innerHTML='';return}
   const p=S.proj;const N=selAll().length;
   if(N>1){const cs=new Set(selAll().map(x=>(findMark(x.i,x.id)||{}).color));const ls=new Set(selAll().map(x=>(findMark(x.i,x.id)||{}).layer));
@@ -1146,6 +1152,7 @@ function renderInsp(){
     extra=`<select data-ikind>${[['rect','Box'],['fill','Shaded box'],['ellipse','Circle'],['bracket','Bracket'],['arrow','Arrow'],['line','Line']].map(([v,n])=>`<option value="${v}"${m.kind===v?' selected':''}>${n}</option>`).join('')}</select><select data-iw>${ws.map(([v,n])=>`<option value="${v}"${Math.abs(m.w-v)<.01?' selected':''}>${n}</option>`).join('')}${ws.some(([v])=>Math.abs(m.w-v)<.01)?'':`<option selected value="${m.w}">Custom</option>`}</select>${m.kind==='rect'||m.kind==='ellipse'?`<select data-iopen>${[['','Closed'],['r','Open right'],['l','Open left']].map(([v,n])=>`<option value="${v}"${(m.open||'')===v?' selected':''}>${n}</option>`).join('')}</select>`:''}`}
   if(mapped()&&['shp','hl','pen','rn','txt'].includes(m.type)){const sid=S.score.id,pg=S.sel.i,v=coverOf(sid,[{page:pg,m}]);if(v){extra=`<span class="small" data-tip="Measures it covers">${mmText(rangeText(sid,v.a,v.b))}</span>`+(Object.keys(v.st).some(r=>rowsOf(sid,+r).length)?insButton(sid,v.st):'')+extra;ensureRows(sid,[pg]).then(ok=>{if(ok&&S.sel&&S.sel.id===m.id)renderInsp()})}}
   if(AREA[m.type]&&cmpMany(m.color))extra+=`<button data-cmp1="${esc(m.color)}" data-tip="Compare: see every passage in this color, lined up">Compare</button>`;
+  if(mapped()&&(AREA[m.type]||m.type==='sec'||m.type==='note'))extra=markIcon(S.score.id,S.sel.i,m)+extra;
   const canEdit=['rn','txt','sec','note'].includes(m.type);
   el.innerHTML=`<b>${TYPE_NAME[m.type]||'Mark'}</b>${sw}<label class="small mute" style="margin-left:4px">Layer</label>${lay}${extra}${canEdit?'<button data-iedit>Edit…</button>':''}<button class="del" data-idel>Delete</button><button class="ghost" data-iclose title="Done (Esc)">✕</button>`;
 }
@@ -1199,7 +1206,7 @@ function syncLinks(){
 }
 async function histStep(from,to,key){
   if(R.tap)return;const h=from.pop();if(!h)return;to.push(h);
-  if(h.rec){const r=recBy(h.rec);if(!r)return;r.taps=clone(h[key]);saveProject();if(!S.score||S.score.id!==h.sid)await openScore(h.sid);R.pass=null;renderRec();return}
+  if(h.rec){const r=recBy(h.rec);if(!r)return;r.taps=clone(h[key]);dropSeg();saveProject();tapsChanged();if(!S.score||S.score.id!==h.sid)await openScore(h.sid);R.pass=null;renderRec();return}
   S.bsel=null;if(h.g)while(from.length&&from[from.length-1].g===h.g){const q=from.pop();to.push(q);setMarks(q.sid,q.i,clone(q[key]))}
   if(!S.score||S.score.id!==h.sid){await openScore(h.sid)}
   if(h.map)setLines(h.sid,h.i,clone(h[key]));else setMarks(h.sid,h.i,clone(h[key]));S.sel=null,S.more=[];drawBsel();renderInsp();renderSideSoon();
@@ -1447,7 +1454,7 @@ async function openNote(i,id){
   const e=S.proj.essays.find(x=>x.id===m.essayId);
   const ref=m.ref||(e&&e.docId?{p:S.proj.id,s:e.docId}:null);
   const pg=locPage(m.loc);
-  const v=await dialog({title:['Note',m.measures&&'mm. '+m.measures,m.ins].filter(Boolean).join(' · '),html:`<p>${esc(m.text||'')}</p>${essayLinkHTML(e,m.loc)}${m.ref?`<p class="mute">Links to ${esc(refName(m.ref))}${m.loc?', '+esc(m.loc):''}</p>`:''}`,ok:'Edit',cancel:'Close',del:'Delete',extra:ref?('Open '+refName(ref).slice(0,40)+', p. '+pg):null});
+  const v=await dialog({title:['Note',m.measures&&'mm. '+m.measures,m.ins].filter(Boolean).join(' · '),html:`<p>${esc(m.text||'')}</p>${essayLinkHTML(e,m.loc)}${m.ref?`<p class="mute">Links to ${esc(refName(m.ref))}${m.loc?', '+esc(m.loc):''}</p>`:''}${(v=>v?playIcon(S.score.id,v.a,v.b,'Play '+mmText(rangeText(S.score.id,v.a,v.b))):'')(noteSpan(S.score.id,i,m))}`,ok:'Edit',cancel:'Close',del:'Delete',extra:ref?('Open '+refName(ref).slice(0,40)+', p. '+pg):null});
   if(!v)return;
   if(v._del)return mutate(i,a=>a.filter(x=>x.id!==id));
   if(v._extra){await followRef(ref,pg);return}
@@ -1602,7 +1609,7 @@ function renderSide(){
       for(const o of secs){if(o.sid!==last){last=o.sid;h+=`<h4>${esc(p.scores.find(s=>s.id===o.sid).name)}</h4>`}
         if(o.m.type==='rn'){h+=`<a class="lk" data-j="${esc(o.sid)}|${o.page}|${o.m.y}|${esc(o.m.id)}"><span class="lb">${ax(keyName(lastKey(o.m.text)))}</span><span class="pg">p. ${o.page}</span></a>`;continue}
         const ln=labelOf(o.m.color);const hid=!visibleLayer(o.m.layer);
-        h+=`<a class="l${o.m.level??1}" data-j="${esc(o.sid)}|${o.page}|${o.m.y1}|${esc(o.m.id)}"${hid?' style="opacity:.5" title="On a hidden layer"':''}><span class="bar" style="background:${esc(o.m.color)}"></span><span class="lb">${esc(o.m.label)}${ln?`<span class="mute small"> · ${esc(ln)}</span>`:''}</span><span class="pg">${(n=>n?n+' · ':'')(secRange(o.sid,o.page,o.m))}p. ${o.page}</span></a>`}
+        h+=`<a class="l${o.m.level??1}" data-j="${esc(o.sid)}|${o.page}|${o.m.y1}|${esc(o.m.id)}"${hid?' style="opacity:.5" title="On a hidden layer"':''}><span class="bar" style="background:${esc(o.m.color)}"></span><span class="lb">${esc(o.m.label)}${ln?`<span class="mute small"> · ${esc(ln)}</span>`:''}</span><span class="pg">${(n=>n?n+' · ':'')(secRange(o.sid,o.page,o.m))}p. ${o.page}</span>${markIcon(o.sid,o.page,o.m)}</a>`}
       h+='</div>'}
   }else if(S.side==='meas'){h=sideMeasures();
   }else if(S.side==='layers'){
@@ -1632,7 +1639,7 @@ function renderSide(){
     if(!ns.length)h='<p class="empty-side">No notes yet.</p>';
     else{let last='';for(const o of ns){if(o.sid!==last){last=o.sid;h+=`<h4>${esc(p.scores.find(s=>s.id===o.sid).name)}</h4>`}
       const e=p.essays.find(x=>x.id===o.m.essayId);
-      h+=`<div class="nl" data-j="${esc(o.sid)}|${o.page}|${o.m.y}|${esc(o.m.id)}" tabindex="0"><div class="h"><i style="background:${esc(o.m.color)}"></i><b>${esc([o.m.measures&&'mm. '+o.m.measures,o.m.ins].filter(Boolean).join(' · ')||'Note')}</b><span class="pg">p. ${o.page}</span></div><div class="t">${esc(o.m.text)}</div>${e?`<div class="small mute">Cites ${esc(e.title)}${o.m.loc?', '+esc(o.m.loc):''}</div>`:''}</div>`}}
+      h+=`<div class="nl" data-j="${esc(o.sid)}|${o.page}|${o.m.y}|${esc(o.m.id)}" tabindex="0"><div class="h"><i style="background:${esc(o.m.color)}"></i><b>${esc([o.m.measures&&'mm. '+o.m.measures,o.m.ins].filter(Boolean).join(' · ')||'Note')}</b><span class="pg">p. ${o.page}</span>${markIcon(o.sid,o.page,o.m)}</div><div class="t">${esc(o.m.text)}</div>${e?`<div class="small mute">Cites ${esc(e.title)}${o.m.loc?', '+esc(o.m.loc):''}</div>`:''}</div>`}}
   }else if(S.side==='essays'){
     const ns=allMarks('note');
     h='<h4>Web essays</h4>'+(p.essays.map(e=>{const u=safeUrl(e.url);const doc=p.scores.find(s=>s.id===e.docId);const cites=ns.filter(o=>o.m.essayId===e.id);
@@ -2077,7 +2084,7 @@ function placesAll(only){const out={},ord=Object.fromEntries(S.proj.scores.map((
 const placeName=g=>g.v?mmText(rangeText(g.sid,g.v.a,g.v.b)):TYPE_NAME[g.list[0].m.type];
 function colorPlaces(c,L=[]){let last='',h=L.filter(g=>g.area).length>1?`<button class="small" data-cmp="${esc(c)}" data-tip="Compare: see these passages lined up, measure by measure">Compare</button>`:'';
   for(const g of L.slice(0,300)){const o=g.list[0];if(g.sid!==last){last=g.sid;if(S.proj.scores.length>1)h+=`<p class="small mute" style="margin:6px 0 2px">${esc(S.proj.scores.find(s=>s.id===g.sid).name)}</p>`}
-    const ins=g.v?insText(g.sid,g.v.st):'';h+=`<div class="nl" data-j="${esc(g.sid)}|${o.page}|${r1(g.y)}|${esc(o.m.id)}" tabindex="0"><div class="h"><b>${placeName(g)}</b><span class="pg">p. ${o.page}</span></div>${ins?`<div class="t small mute">${esc(ins)}</div>`:''}</div>`}
+    const ins=g.v?insText(g.sid,g.v.st):'';h+=`<div class="nl" data-j="${esc(g.sid)}|${o.page}|${r1(g.y)}|${esc(o.m.id)}" tabindex="0"><div class="h"><b>${placeName(g)}</b><span class="pg">p. ${o.page}</span>${g.v?playIcon(g.sid,g.v.a,g.v.b):''}</div>${ins?`<div class="t small mute">${esc(ins)}</div>`:''}</div>`}
   return h||'<p class="empty-side small">Not used yet.</p>'}
 /* ---------- compare: every passage in a color, cut out of the scores and lined up measure by measure ---------- */
 let C=null;/* {c,sid,all,line,marks,only,z,pick:Set,shift:{key:n},L} */
@@ -2090,7 +2097,7 @@ async function openCompare(c,pick){if(!C||C.c!==c||C.p!==S.proj.id)C={p:S.proj.i
   const me=C,proj=S.proj,ids=new Set((placesAll(c)[c]||[]).filter(g=>g.area).map(g=>g.sid));for(const id of ids){try{await loadDoc(proj.scores.find(s=>s.id===id))}catch(e){loading(null)}if(C!==me||!cmpOpen())return}
   const pages={};for(const g of (placesAll(c)[c]||[]))if(g.area&&g.v)(pages[g.sid]=pages[g.sid]||[]).push(...pagesOf(g.sid,g.v.a,g.v.b));
   await Promise.all(Object.keys(pages).map(id=>ensureRows(id,pages[id])));if(C===me&&cmpOpen()&&S.proj===proj)drawCompare()}
-function closeCompare(back){$('#cmp').hidden=true;$('#cmpb').innerHTML='';if(cmpIO)cmpIO.disconnect();cmpSeq++;const b=$('#cmpback');b.hidden=!back;if(back)b.firstElementChild.textContent='‹ Compare '+cmpName();else redrawAll()}
+function closeCompare(back){cmpStop();$('#cmp').hidden=true;syncRec();$('#cmpb').innerHTML='';if(cmpIO)cmpIO.disconnect();cmpSeq++;const b=$('#cmpback');b.hidden=!back;if(back)b.firstElementChild.textContent='‹ Compare '+cmpName();else redrawAll()}
 const cmpName=()=>{const l=S.proj.labels.find(l=>l.c===C.c);return l?l.name||l.n||'color':'color'};
 function cmpHead(){const P=placesAll(),n=c=>(P[c]||[]).filter(g=>g.area).length,L=C.L=(P[C.c]||[]).filter(g=>g.area),ids=[...new Set(L.map(g=>g.sid))];if(C.sid&&!ids.includes(C.sid))C.sid='';for(const k of C.pick)if(!L.some(g=>g.key===k))C.pick.delete(k);if(!C.pick.size)C.only=false;
   const on=(k,t,tip)=>`<label class="ck" data-tip="${tip}"><input type="checkbox" data-cset="${k}"${C[k]?' checked':''}>${t}</label>`;
@@ -2098,7 +2105,7 @@ function cmpHead(){const P=placesAll(),n=c=>(P[c]||[]).filter(g=>g.area).length,
     +(ids.length>1?`<select data-csid aria-label="PDF"><option value="">All PDFs</option>${ids.map(i=>`<option value="${esc(i)}"${C.sid===i?' selected':''}>${esc(S.proj.scores.find(s=>s.id===i).name)}</option>`).join('')}</select>`:'')
     +`<select data-call aria-label="Staves"><option value="">Marked staves</option><option value="1"${C.all?' selected':''}>All staves</option></select>`
     +on('line','Line up','Line up: start each measure at the same place in every passage')+on('marks','Marks','Marks: show your marks on the music')
-    +`<button class="tb" data-cz="-1" aria-label="Smaller">−</button><button class="tb" data-cz="1" aria-label="Larger">+</button>`
+    +(cmpPlayable().length>1?'<button data-cplay data-tip="Play all: hear these passages one after another">Play all</button>':'')+`<button class="tb" data-cz="-1" aria-label="Smaller">−</button><button class="tb" data-cz="1" aria-label="Larger">+</button>`
     +(C.pick.size?`<button data-conly>${C.only?'Show all '+L.length:'Show ticked ('+C.pick.size+')'}</button>`:'')+`<button class="ghost" data-cx data-tip="Close" data-key="Esc" aria-label="Close">✕</button>`}
 /* the key and the section a measure falls in, from numerals and section marks */
 function cmpPlaces(sid){const K=[],Q=[];if(!mapOf(sid))return{K,Q};const pre=pk(sid,'');for(const [k,arr] of Object.entries(S.pages))if(k.startsWith(pre))for(const m of arr){const pg=+k.slice(pre.length);if(m.type==='rn'&&lastKey(m.text)){const v=coverOf(sid,[{page:pg,m}]);if(v)K.push({a:v.a,x:m.x,t:keyName(lastKey(m.text))})}else if(m.type==='sec'&&m.label){const v=secSpan(sid,pg,m);if(v)Q.push({a:v.a,b:v.b,lv:m.level??1,t:m.label})}}
@@ -2119,7 +2126,7 @@ function drawCompare(){cmpHead();const seq=++cmpSeq,box=$('#cmpb'),L=C.L.filter(
   if(C.line)for(const r of al)r.cells.forEach((c,k)=>{const q=k+r.sh-lo;cols[q]=Math.max(cols[q]||0,Math.ceil((c.x2-c.x1)*c.s))});for(let k=0;k<cols.length;k++)cols[k]=cols[k]||40;
   box.innerHTML=rows.map((r,i)=>{const g=r.g,o=g.list[0],[sec,key]=g.v?cmpContext(info[g.sid]=info[g.sid]||cmpPlaces(g.sid),g.v.a,g.v.b):[],ins=g.v?insText(g.sid,g.v.st):'',mv=C.line&&g.v&&r.cells.length;
     const meta=[many&&S.proj.scores.find(s=>s.id===g.sid).name,sec,key,ins,'p. '+o.page].filter(Boolean).map(esc).join(' · '),grid=C.line&&g.v;
-    return`<section class="cr"><div class="ch"><input type="checkbox" data-cpick="${esc(g.key)}"${C.pick.has(g.key)?' checked':''} aria-label="Tick ${placeName(g)}"><button class="ghost" data-cj="${esc(g.sid)}|${o.page}|${r1(g.y)}|${esc(o.m.id)}" data-tip="Go to it in the score">${placeName(g)}</button><span class="small mute">${meta}</span>${mv?`<span class="cm"><button class="tb" data-csh="${esc(g.key)}|-1" data-tip="Move one measure left" aria-label="Move one measure left">‹</button><button class="tb" data-csh="${esc(g.key)}|1" data-tip="Move one measure right" aria-label="Move one measure right">›</button></span>`:''}</div>`
+    return`<section class="cr"><div class="ch"><input type="checkbox" data-cpick="${esc(g.key)}"${C.pick.has(g.key)?' checked':''} aria-label="Tick ${placeName(g)}"><button class="ghost" data-cj="${esc(g.sid)}|${o.page}|${r1(g.y)}|${esc(o.m.id)}" data-tip="Go to it in the score">${placeName(g)}</button>${g.v?playIcon(g.sid,g.v.a,g.v.b):''}<span class="small mute">${meta}</span>${mv?`<span class="cm"><button class="tb" data-csh="${esc(g.key)}|-1" data-tip="Move one measure left" aria-label="Move one measure left">‹</button><button class="tb" data-csh="${esc(g.key)}|1" data-tip="Move one measure right" aria-label="Move one measure right">›</button></span>`:''}</div>`
       +(r.cells.length?`<div class="cg${grid?' al':''}"${grid?` style="grid-template-columns:${cols.map(w=>w+'px').join(' ')}"`:''}>${r.cells.map((c,k)=>`<div class="cc" data-r="${i}" data-k="${k}"${grid?` style="grid-column:${k+r.sh-lo+1}"`:''}>${c.num!=null?`<span class="cn">${c.num}</span>`:''}${c.bands.map(([a,b])=>`<div class="cb" style="width:${Math.round((c.x2-c.x1)*c.s)}px;height:${Math.round((b-a)*c.s)}px"><canvas></canvas><svg viewBox="${r1(c.x1)} ${r1(a)} ${r1(c.x2-c.x1)} ${r1(b-a)}"></svg></div>`).join('')}</div>`).join('')}</div>`:`<p class="mute small" style="margin:0 18px">This PDF is not on this device.</p>`)+'</section>'}).join('');
   const done={};cmpIO=new IntersectionObserver(E=>{for(const e of E){if(!e.isIntersecting)continue;const r=+e.target.dataset.r,sg=rows[r].cells[+e.target.dataset.k].seg,id=r+'|'+sg;if(done[id])continue;done[id]=1;cmpQ=cmpQ.then(()=>seq===cmpSeq?cmpPaint(rows[r],r,sg,seq):0).catch(()=>{})}},{root:box,rootMargin:'500px'});
   box.querySelectorAll('.cc').forEach(e=>cmpIO.observe(e))}
@@ -2131,6 +2138,7 @@ async function cmpPaint(r,i,sg,seq){const cs=r.cells.map((c,k)=>({c,k})).filter(
   for(const {c,k} of cs){const el=$('#cmpb').querySelector(`.cc[data-r="${i}"][data-k="${k}"]`);if(!el)continue;el.querySelectorAll('.cb').forEach((b,q)=>{const [a,z]=c.bands[q],cv=b.firstElementChild,sv=b.lastElementChild;cv.width=Math.max(1,Math.round((c.x2-c.x1)*f));cv.height=Math.max(1,Math.round((z-a)*f));cv.getContext('2d').drawImage(off,(c.x1-x1)*f,(a-y1)*f,cv.width,cv.height,0,0,cv.width,cv.height);
       sv.innerHTML=html;sv.querySelectorAll('.hit,.handle').forEach(e=>e.remove());sv.querySelectorAll('.rn,.txt').forEach(fitRn);sv.querySelectorAll('.sec').forEach(fitSec)})}}
 $('#cmp').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!C)return;const d=t.dataset;
+  if('cplay'in d){const q=cmpPlayable();t.blur();if(q.length)playPassage(q[0],q.slice(1));return}
   if('cx'in d)closeCompare();else if(d.cmpc)openCompare(d.cmpc);else if('conly'in d){C.only=!C.only;drawCompare()}
   else if(d.cz){C.z=Math.max(.5,Math.min(3,C.z*(d.cz>0?1.2:1/1.2)));cmpSave();drawCompare()}
   else if(d.csh){const k=d.csh.lastIndexOf('|'),q=d.csh.slice(0,k);C.shift[q]=(C.shift[q]||0)+ +d.csh.slice(k+1);cmpKeep(drawCompare)}
@@ -2141,7 +2149,7 @@ $('#cmp').addEventListener('change',e=>{const t=e.target,d=t.dataset;if(!C)retur
   if(d.cset){C[d.cset]=t.checked;cmpSave();cmpKeep(drawCompare)}else if('call'in d){C.all=!!t.value;cmpSave();drawCompare()}else if('csid'in d){C.sid=t.value;drawCompare()}
   else if(d.cpick){t.checked?C.pick.add(d.cpick):C.pick.delete(d.cpick);if(C.only)cmpKeep(drawCompare);else cmpHead()}});
 $('#cmpback').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b===$('#cmpback').firstElementChild&&C&&S.proj&&C.p===S.proj.id)openCompare(C.c);else $('#cmpback').hidden=true});
-addEventListener('keydown',e=>{if(!cmpOpen())return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();return closeCompare()}if(!/^(INPUT|SELECT)$/.test(e.target.tagName)||e.target.type==='checkbox'){if((e.ctrlKey||e.metaKey)&&'zydcxva'.includes(e.key.toLowerCase()))e.preventDefault();e.stopImmediatePropagation()}},true);
+addEventListener('keydown',e=>{if(!cmpOpen())return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();return closeCompare()}if(e.key===' '&&recNow()&&R.seg&&!e.target.matches('input,select,button:focus-visible')){e.preventDefault();if(!e.repeat)togglePlay()}if(!/^(INPUT|SELECT)$/.test(e.target.tagName)||e.target.type==='checkbox'){if((e.ctrlKey||e.metaKey)&&'zydcxva'.includes(e.key.toLowerCase()))e.preventDefault();e.stopImmediatePropagation()}},true);
 /* ---- section marks: a start anywhere in a measure, and an optional last measure ---- */
 const toPoint=(sid,b)=>{const z=strips(sid)[b];return{page:z.page,x:(z.x0+z.x1)/2,y:(z.top+z.bot)/2}};
 function secSpan(sid,page,m){const sz=sizesOf(sid);if(!sz||!sz[page-1]||!mapOf(sid))return null;const [W,H]=sz[page-1],a=stripAt(sid,page,m.x/W+.01,(m.y1+Math.min(m.y2,m.y1+20))/2/H);if(a<0)return null;
@@ -2247,7 +2255,7 @@ let bshape=lsGet('sa_bshape')||'fill',bw=1.6;
 function bselBar(){const el=$('#insp'),v=S.bsel,sid=S.score.id,P=v.pid?passage(sid,v.pid):[],look=partLook(P),bad=look?[]:[...new Set(rangeBoxes(sid,v.a,v.b,v.st).filter(o=>o.guess).map(o=>o.page))],box=P.find(o=>isPart(o.m)),sec=P.some(o=>o.m.type==='sec'),note=P.some(o=>o.m.type==='note');
   const sw=labelsOrdered(S.proj).map(({l,sep})=>sep!=null?'<span class="swsep"></span>':`<button class="sw${box&&box.m.color===l.c?' on':''}" data-bc="${esc(l.c)}" style="background:${esc(l.c)}" data-tip="${esc(swTip(l))}" aria-label="${esc(l.name||l.n||l.c)}"></button>`).join('');
   const to=S.proj.scores.filter(s=>s.id!==sid&&mapOf(s.id));
-  el.hidden=false;el.innerHTML=`<label class="small">mm. <input id="brange" value="${esc(rangeText(sid,v.a,v.b))}" aria-label="Measures" data-tip="Measures: type a range, such as 41-56"></label><select data-bst aria-label="Staves" data-tip="Staves: drag over the ones you want. Ctrl-click or Cmd-click a staff to add or remove it"><option value="">${v.st?'Picked staves':'All staves'}</option>${v.st?'<option value="now">All staves</option>':''}${allSt?'<option value="pick">Pick by dragging</option>':'<option value="all">Always all staves</option>'}</select><select data-bshape aria-label="Shape" data-tip="Shape">${BSHAPES.map(([k,n])=>`<option value="${k}"${(look?look.kind:bshape)===k?' selected':''}>${n}</option>`).join('')}</select>${(look?look.kind:bshape)!=='fill'?`<select data-bw aria-label="Thickness" data-tip="Thickness">${BW.map(([k,n])=>`<option value="${k}"${(look?look.w:bw)===k?' selected':''}>${n}</option>`).join('')}</select>`:''}${sw}${box?`<select data-blay aria-label="Layer" data-tip="Layer">${S.proj.layers.map(l=>`<option value="${esc(l.id)}"${l.id===box.m.layer?' selected':''}>${esc(l.name)}</option>`).join('')}</select>`:''}${insButton(sid,selSt(sid,v))}${box&&cmpMany(box.m.color)?`<button data-cmp1="${esc(box.m.color)}" data-tip="Compare: see every passage in this color, lined up">Compare</button>`:''}<button data-bk="sec">${sec?'Edit section':'Section'}</button><button data-bk="note">${note?'Open note':'Note'}</button>${P.length&&to.length?`<select data-bcopy aria-label="Copy to" data-tip="Copy to: put this mark on the same measures in another PDF"><option value="">Copy to…</option>${to.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select>`:''}${box?'<button class="del" data-bk="del">Delete</button>':''}<button class="ghost" data-bk="close" title="Done (Esc)">✕</button>${bad.length?`<span class="small" style="color:#b26a00">Different staves on p. ${bad.join(', ')}. Check the dashed boxes.</span>`:''}`}
+  el.hidden=false;el.innerHTML=`<label class="small">mm. <input id="brange" value="${esc(rangeText(sid,v.a,v.b))}" aria-label="Measures" data-tip="Measures: type a range, such as 41-56"></label>${playIcon(sid,v.a,v.b)}<select data-bst aria-label="Staves" data-tip="Staves: drag over the ones you want. Ctrl-click or Cmd-click a staff to add or remove it"><option value="">${v.st?'Picked staves':'All staves'}</option>${v.st?'<option value="now">All staves</option>':''}${allSt?'<option value="pick">Pick by dragging</option>':'<option value="all">Always all staves</option>'}</select><select data-bshape aria-label="Shape" data-tip="Shape">${BSHAPES.map(([k,n])=>`<option value="${k}"${(look?look.kind:bshape)===k?' selected':''}>${n}</option>`).join('')}</select>${(look?look.kind:bshape)!=='fill'?`<select data-bw aria-label="Thickness" data-tip="Thickness">${BW.map(([k,n])=>`<option value="${k}"${(look?look.w:bw)===k?' selected':''}>${n}</option>`).join('')}</select>`:''}${sw}${box?`<select data-blay aria-label="Layer" data-tip="Layer">${S.proj.layers.map(l=>`<option value="${esc(l.id)}"${l.id===box.m.layer?' selected':''}>${esc(l.name)}</option>`).join('')}</select>`:''}${insButton(sid,selSt(sid,v))}${box&&cmpMany(box.m.color)?`<button data-cmp1="${esc(box.m.color)}" data-tip="Compare: see every passage in this color, lined up">Compare</button>`:''}<button data-bk="sec">${sec?'Edit section':'Section'}</button><button data-bk="note">${note?'Open note':'Note'}</button>${P.length&&to.length?`<select data-bcopy aria-label="Copy to" data-tip="Copy to: put this mark on the same measures in another PDF"><option value="">Copy to…</option>${to.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select>`:''}${box?'<button class="del" data-bk="del">Delete</button>':''}<button class="ghost" data-bk="close" title="Done (Esc)">✕</button>${bad.length?`<span class="small" style="color:#b26a00">Different staves on p. ${bad.join(', ')}. Check the dashed boxes.</span>`:''}`}
 function restyle(x){const v=S.bsel,sid=S.score.id,P=passage(sid,v.pid),look=partLook(P);if(!look)return;const n={...look,...x},re=n.kind!==look.kind||n.dy!==look.dy;
   putPassage(sid,v.pid,(re?partsFor(sid,v.a,v.b,v.pid,n,v.st,freeOf(sid,v.pid)):P.filter(o=>isPart(o.m)).map(o=>({page:o.page,m:{...o.m,layer:n.layer,color:n.color,w:n.w}}))).concat(P.filter(o=>!isPart(o.m))));drawBsel();renderInsp()}
 function colorBars(c){const v=S.bsel,sid=S.score.id,pid=v.pid||'q_'+uid(),P=passage(sid,pid),box=P.find(o=>isPart(o.m));let next;
@@ -2299,25 +2307,30 @@ function pastePassage(){const q=S.clip.psg;if(!mapped()){flashMsg('Find measures
    the measure (shares of the page), so taps stay put when barlines are fixed. n = how many measures the tap was meant to cover, j = you
    clicked this measure while tapping, so the players jumped here. Taps are kept in the order they are heard. */
 const A=new Audio();A.preload='auto';for(const k of['preservesPitch','webkitPreservesPitch','mozPreservesPitch'])if(k in A)A[k]=true;
-const R={id:null,url:null,state:'off',at:0,from:0,follow:true,tap:null,row:null,pass:null,ctx:null,gain:null,seq:0,rate:1,missing:false};
+const R={id:null,url:null,state:'off',at:0,from:0,follow:true,tap:null,row:null,pass:null,ctx:null,gain:null,seq:0,rate:1,missing:false,seg:null,loop:false,queue:null,sel:null,all:false,loading:null};
 const recsOf=sid=>(S.proj&&S.proj.recs||[]).filter(r=>r.sid===sid);
 const recBy=id=>(S.proj&&S.proj.recs||[]).find(r=>r.id===id);
 const recNow=()=>R.id?recBy(R.id):null;
 const recOpen=()=>!$('#rec').hidden;
 const clock=t=>{t=Math.max(0,Math.floor(t||0));const h=Math.floor(t/3600),m=Math.floor(t/60)%60,s=String(t%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+s:m+':'+s};
-/* every measure heard, in order: {t,e,k} with k the measure counted through the PDF */
+/* every measure heard, in order: {t,e,k,i,m} with k the measure counted through the PDF, i its tap and m how many measures after that tap */
 let tlc={};
 function timeline(r){
-  if(!r||!mapOf(r.sid))return[];const Z=strips(r.sid);if(tlc.Z===Z&&tlc.taps===r.taps&&tlc.dur===r.dur)return tlc.out;
-  const T=(r.taps||[]).map(a=>({...a,k:stripAt(r.sid,a.p,a.x,a.y,.05)})).filter(a=>a.k>=0),out=[];
+  if(!r||!mapOf(r.sid))return[];const Z=strips(r.sid),q=tlc[r.id];if(q&&q.Z===Z&&q.taps===r.taps&&q.dur===r.dur)return q.out;
+  const T=(r.taps||[]).map((a,i)=>({...a,i,k:stripAt(r.sid,a.p,a.x,a.y,.05)})).filter(a=>a.k>=0),out=[];
   T.forEach((a,i)=>{const b=T[i+1],n=Math.max(1,a.n||1);let c,e;
     if(b){const d=b.k-a.k;c=d>0&&(!b.j||d<=n)?d:n;e=b.t}
     else{const q=out[out.length-1];c=n;const len=q?q.e-q.t:2;e=a.t+len*n;const z=a.k+n-1;if(z>=Z.length-1||Z[z+1].seg!==Z[z].seg)e=Math.max(e,r.dur||0);if(r.dur)e=Math.max(a.t+.05,Math.min(e,r.dur))}
     c=Math.min(c,Z.length-a.k);
     /* the last chord rings on, so measures after a final tap keep the tempo before it */
     const step=b?(e-a.t)/c:Math.min((e-a.t)/c,out.length?out[out.length-1].e-out[out.length-1].t:2);
-    for(let m=0;m<c;m++)out.push({t:a.t+step*m,e:m===c-1?e:a.t+step*(m+1),k:a.k+m})});
-  tlc={Z,taps:r.taps,dur:r.dur,out};return out}
+    for(let m=0;m<c;m++)out.push({t:a.t+step*m,e:m===c-1?e:a.t+step*(m+1),k:a.k+m,i:a.i,m})});
+  tlc[r.id]={Z,taps:r.taps,dur:r.dur,out};return out}
+/* every time measures a to b are heard: {t,e,i0,i1}, from the first measure until the music leaves the passage or starts it over */
+function spans(r,a,b){const L=timeline(r),out=[];let c=null;const end=()=>{if(c&&c.b)out.push(c);c=null};
+  L.forEach((e,i)=>{if(e.k<a||e.k>b)return end();if(e.k===a&&(!c||L[i-1].k===b&&(a<b||L[i-1].k===a))){end();c={t:e.t,i0:i,b:false}}if(!c)return;c.e=e.e;c.i1=i;if(e.k===b)c.b=true});end();return out}
+/* the recording to use for a passage: the one in the bar, then the last one used for that PDF, then any that covers it */
+function recFor(sid,a,b){if(!S.proj||a==null||a<0||!mapOf(sid))return null;const L=recsOf(sid);if(!L.length)return null;const s=S.proj.scores.find(x=>x.id===sid),w=r=>r.id===R.id?0:s&&r.id===s.rec?1:2;return[...L].sort((x,y)=>w(x)-w(y)).find(r=>spans(r,a,b).length)||null}
 function eventAt(L,t){let a=0,b=L.length-1,g=-1;while(a<=b){const m=(a+b)>>1;if(L[m].t<=t+1e-4){g=m;a=m+1}else b=m-1}return g>=0&&t<L[g].e?g:-1}
 
 /* sound */
@@ -2334,27 +2347,35 @@ function fade(to,secs){
 function gainNow(){const f=R.gf;if(!f)return R.g??1;const q=Math.min(1,Math.max(0,(R.ctx.currentTime-f.n)/f.secs));return f.from+(f.to-f.from)*(1-Math.cos(Math.PI*q))/2}
 /* play so that `t` is at full volume; lead: seconds of run-up before it */
 async function playFrom(t,lead=1,rise){
-  const r=recNow();if(!r||!A.src)return;const seq=++R.seq;audioOut();
-  if(!A.paused){fade(0,.12);R.state='play';await sleep(130);if(seq!==R.seq)return}
+  const r=recNow();if(!r||!A.src)return;const seq=++R.seq;R.moving=true;audioOut();
+  if(!A.paused){fade(0,.2);R.state='play';await sleep(210);if(seq!==R.seq)return}
   const start=Math.max(0,t-lead);R.state='play';R.from=t;R.at=t;setGain(start>0?0:1);
   A.playbackRate=R.rate;if(Math.abs(A.currentTime-start)>.005)A.currentTime=start;
   try{await A.play()}catch(e){if(seq===R.seq){R.state='off';renderRec();if(e&&e.name!=='AbortError')flashMsg('Could not play this file')}return}
-  if(seq!==R.seq)return;if(start>0)fade(1,rise||Math.max(.15,(t-A.currentTime)/R.rate));
+  if(seq!==R.seq)return;R.moving=false;if(start>0)fade(1,rise||Math.max(.15,(t-A.currentTime)/R.rate));
   recButtons();tick()}
-function stopSound(secs=.8){const on=!A.paused;if(on&&R.state==='play')R.at=Math.max(R.from,heard());R.state='off';const seq=++R.seq;
+function stopSound(secs=.8){const on=!A.paused;if(on&&R.state==='play')R.at=R.moving?R.from:Math.max(R.from,heard());R.moving=false;R.state='off';const seq=++R.seq;
   if(on){fade(0,secs);setTimeout(()=>{if(seq===R.seq)A.pause()},secs*1000+30)}recButtons()}
-function cutSound(){++R.seq;R.state='off';A.pause();recButtons()}
-function togglePlay(){const r=recNow();if(!r)return;if(R.state==='play')return stopSound();if(R.missing)return;R.follow=true;const end=A.duration||r.dur||0;if(end&&R.at>=end-.1)R.at=0;playFrom(R.at)}
-A.addEventListener('ended',()=>{if(R.tap)return endTap();R.state='off';R.at=A.duration||0;recButtons();paintRec()});
+function cutSound(){++R.seq;R.moving=false;R.state='off';A.pause();recButtons()}
+function togglePlay(){const r=recNow();if(!r)return;if(R.state==='play'){R.queue=null;return stopSound()}if(R.missing)return;R.follow=true;const end=A.duration||r.dur||0;if(end&&R.at>=end-.1)R.at=0;if(R.seg&&(R.at>=R.seg.e-.05||R.at<R.seg.t-.05))R.at=R.seg.t;playFrom(R.at)}
+/* the end of a passage: go round again, on to the next one, or fade out and wait at its start */
+function segEnd(){const g=R.seg;if(!g||R.state!=='play'||R.moving)return;
+  if(g.probe){R.seg=null;stopSound(.35);R.at=g.t;return}
+  if(R.loop){R.row=null;return playFrom(g.t)}
+  const q=R.queue;stopSound(1);R.at=g.t;if(q&&q.length){const seq=R.seq;setTimeout(()=>{if(seq===R.seq&&R.queue===q&&cmpOpen())playPassage(q[0],q.slice(1))},1300)}else R.queue=null}
+const segCheck=()=>{if(R.seg&&R.state==='play'&&!R.moving&&!R.tap&&heard()>=R.seg.e)segEnd()};
+A.addEventListener('timeupdate',segCheck);
+A.addEventListener('ended',()=>{if(R.tap)return endTap();if(R.seg&&R.state==='play')return segEnd();R.state='off';R.at=A.duration||0;recButtons();paintRec()});
 A.addEventListener('loadedmetadata',()=>{const r=recNow();if(r&&isFinite(A.duration)&&Math.abs((r.dur||0)-A.duration)>.01){r.dur=A.duration;saveProject()}if(recOpen())renderRec()});
 
 /* choosing and loading */
-async function loadRec(id){const r=recBy(id);if(R.tap)endTap(true);cutSound();if(R.url)URL.revokeObjectURL(R.url);R.url=null;A.removeAttribute('src');A.load();R.id=r?r.id:null;R.at=0;R.pass=null;R.missing=false;paintRec();if(!r)return renderRec();
+const loadRec=id=>R.loading=loadRec1(id);
+async function loadRec1(id){const r=recBy(id);if(R.tap)endTap(true);cutSound();if(R.url)URL.revokeObjectURL(R.url);R.url=null;A.removeAttribute('src');A.load();R.id=r?r.id:null;R.at=0;R.pass=null;R.seg=null;R.missing=false;paintRec();if(!r)return renderRec();
   const s=S.proj.scores.find(x=>x.id===r.sid);if(s&&s.rec!==r.id){s.rec=r.id;saveProject()}
   let b=null;try{b=await S.store.blob(r.ref)}catch(e){}if(R.id!==r.id)return;
   if(b){R.url=URL.createObjectURL(b.type||!r.type?b:new Blob([b],{type:r.type}));A.src=R.url;A.playbackRate=R.rate}else R.missing=true;renderRec()}
 /* the bar follows the PDF on screen */
-function syncRec(){const s=S.score,L=s?recsOf(s.id):[];$('#recgrp').hidden=!s;const show=!!s&&!S.fig&&lsGet('sa_rec')==='1';
+function syncRec(){if(cmpOpen()&&R.seg)return;const s=S.score,L=s?recsOf(s.id):[];$('#recgrp').hidden=!s;const show=!!s&&!S.fig&&lsGet('sa_rec')==='1';
   if(!show||!s){if(R.id)loadRec(null);$('#rec').hidden=true;$('#recbtn').classList.remove('on');return}
   $('#rec').hidden=false;$('#recbtn').classList.add('on');const cur=recNow();
   if(!cur||cur.sid!==s.id){const w=L.find(r=>r.id===s.rec)||L[0];if(w||R.id)loadRec(w?w.id:null);else renderRec()}else renderRec()}
@@ -2375,7 +2396,7 @@ async function editRec(){const r=recNow();if(!r)return;const v=await dialog({tit
   if(v._extra)return pickAudio(r.id);
   if(v._del){if(!await confirmDlg('Remove this recording?',`"${r.name}" and its taps will be removed from the project.`,'Remove'))return;dropRecs(x=>x.id===r.id);saveProject(true);return syncRec()}
   if(v.name.trim()){r.name=v.name.trim();saveProject();renderRec()}}
-function dropRecs(f){const p=S.proj;for(const r of(p.recs||[]).filter(f)){if(R.id===r.id)loadRec(null);S.store.deleteFile(r.ref);S.undo=S.undo.filter(h=>h.rec!==r.id);S.redo=S.redo.filter(h=>h.rec!==r.id)}p.recs=(p.recs||[]).filter(r=>!f(r))}
+function dropRecs(f){const p=S.proj;for(const r of(p.recs||[]).filter(f)){if(R.id===r.id)loadRec(null);S.store.deleteFile(r.ref);S.undo=S.undo.filter(h=>h.rec!==r.id);S.redo=S.redo.filter(h=>h.rec!==r.id)}p.recs=(p.recs||[]).filter(r=>!f(r));tapsChanged()}
 
 /* the bar */
 const ICO={play:'<svg viewBox="0 0 24 24"><path class="f" d="M7 4.5v15l12-7.5z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>'};
@@ -2384,20 +2405,22 @@ const mName=(sid,k)=>{const z=strips(sid)[k];return z?'m. '+z.num:''};
 function renderRec(){const el=$('#rec');if(el.hidden||!S.score)return;const L=recsOf(S.score.id),r=recNow(),T=R.tap;
   const sp=`<select data-rs aria-label="Speed" data-tip="Speed: the pitch stays the same">${SPEEDS.map(([v,n])=>`<option value="${v}"${R.rate===v?' selected':''}>${n}</option>`).join('')}</select>`;
   if(!r){el.innerHTML='<button data-ra="add">Add recording</button>';return}
-  if(T)el.innerHTML=`<button class="pri tapb" data-ra="tap"></button><span class="nx"></span><button data-ra="back" data-tip="Take back the last tap" data-key="Backspace">Take back</button><label class="small mute" for="revery">Tap every</label><select id="revery" data-rn data-tip="Tap every: use 2, 4 or 8 measures only where the meter and tempo hold. Go back to 1 before a repeat">${[1,2,4,8].map(n=>`<option value="${n}"${T.every===n?' selected':''}>${n===1?'measure':n+' measures'}</option>`).join('')}</select>${sp}<span class="tm"></span><button data-ra="done" data-key="Esc" data-tip="Stop tapping">Done</button>`;
+  if(T)el.innerHTML=`<button class="pri tapb" data-ra="tap"></button><span class="nx"></span><button data-ra="back" data-tip="Take back the last tap" data-key="Backspace">Take back</button>${T.re?'':`<label class="small mute" for="revery">Tap every</label>`}<select id="revery"${T.re?' hidden':''} data-rn data-tip="Tap every: use 2, 4 or 8 measures only where the meter and tempo hold. Go back to 1 before a repeat">${[1,2,4,8].map(n=>`<option value="${n}"${T.every===n?' selected':''}>${n===1?'measure':n+' measures'}</option>`).join('')}</select>${sp}<span class="tm"></span><button data-ra="done" data-key="Esc" data-tip="Stop tapping">Done</button>`;
   else{const n=(r.taps||[]).length;
     el.innerHTML=(R.missing?`<button data-ra="find" data-tip="This recording is not stored on this device: choose the same file again">Choose file</button>`:`<button class="tb" data-ra="play" data-key="Space"></button><input type="range" min="0" max="${r.dur||0}" step=".01" aria-label="Position"><span class="tm"></span>`)
-    +`<span class="ps" hidden></span><button data-ra="follow" hidden data-tip="Follow the music again">Follow</button>${sp}`
+    +`<span class="sg" hidden></span><span class="ps" hidden></span><button data-ra="follow" hidden data-tip="Follow the music again">Follow</button>${sp}`
     +(R.missing?'':`<button data-ra="sync"${n?'':' class="pri"'} data-tip="Tap along with the recording to sync it to the score">Tap</button>`)
     +`<select data-rr aria-label="Recording">${L.map(x=>`<option value="${esc(x.id)}"${x===r?' selected':''}>${esc(x.name)}</option>`).join('')}<option value="+">Add recording…</option></select><button class="ghost" data-ra="edit" title="Recording settings" aria-label="Recording settings">⋯</button>`}
-  recButtons();paintRec()}
-function recButtons(){const el=$('#rec'),r=recNow();if(!r||el.hidden)return;const T=R.tap,b=el.querySelector('[data-ra=play]');
+  recButtons();recSel(true);paintRec()}
+function recButtons(){const el=$('#rec'),r=recNow();icons();if(!r||el.hidden)return;const T=R.tap,b=el.querySelector('[data-ra=play]');
   if(b){const on=R.state==='play';b.innerHTML=on?ICO.pause:ICO.play;b.setAttribute('aria-label',on?'Pause':'Play');b.dataset.tip=on?'Pause':'Play: double-click a measure to play from there'}
   const f=el.querySelector('[data-ra=follow]');if(f)f.hidden=!(R.state==='play'&&!R.follow);
+  const sg=el.querySelector('.sg');if(sg){const g=R.seg&&!R.seg.probe?R.seg:null;sg.hidden=!g;if(g)sg.innerHTML=`<b>${esc(g.name)}</b><button data-ra="loop" class="${R.loop?'on':''}" aria-pressed="${R.loop}" data-tip="Loop: repeat this passage">Loop</button><button class="ghost" data-ra="noseg" data-tip="Play on past this passage" aria-label="Play on past this passage">✕</button>`}
   const ps=el.querySelector('.ps');if(ps){ps.hidden=!R.pass;if(R.pass)ps.innerHTML=R.pass.ts.map((_,i)=>`<button data-rp="${i}" class="${i===R.pass.i?'on':''}" data-tip="${['First','Second','Third','Fourth','Fifth'][i]||'Time '+(i+1)} time through">${i+1}</button>`).join('')}
-  if(T){const b=el.querySelector('.tapb'),z=T.next;b.textContent=T.on?'Tap':'Start';b.dataset.key='Space';b.dataset.tip=T.on?'Tap on the downbeat':'Start the recording';el.querySelector('.nx').textContent=z==null?'End of the score':(T.on?'Next: ':'First: ')+mName(r.sid,z);el.querySelector('[data-ra=back]').disabled=!(r.taps||[]).length}}
+  if(T){const b=el.querySelector('.tapb'),z=T.next;b.textContent=T.on?'Tap':'Start';b.dataset.key='Space';b.dataset.tip=T.on?'Tap on the downbeat':'Start the recording';el.querySelector('.nx').textContent=z==null?'End of the score':(T.on?'Next: ':'First: ')+mName(r.sid,z);el.querySelector('[data-ra=back]').disabled=!(T.re?T.re.got:r.taps||[]).length}}
 $('#rec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(!b.matches(':focus-visible'))b.blur();const k=b.dataset.ra;
-  if(b.dataset.rp!=null&&R.pass){R.pass.i=+b.dataset.rp;R.follow=true;return playFrom(R.pass.ts[R.pass.i])}
+  if(b.dataset.rp!=null&&R.pass){R.pass.i=+b.dataset.rp;R.follow=true;R.row=null;const g=R.seg;if(g&&g.runs){const q=g.runs[R.pass.i];g.t=q.t;g.e=q.e;g.i=R.pass.i}recButtons();return playFrom(R.pass.ts[R.pass.i])}
+  if(k==='loop'){R.loop=!R.loop;return recButtons()}if(k==='noseg'){dropSeg();return recButtons()}
   if(k==='add')pickAudio(null);else if(k==='find')pickAudio(R.id);else if(k==='play')togglePlay();else if(k==='edit')editRec();else if(k==='sync')startTap();
   else if(k==='back')tapBack();else if(k==='done')endTap();else if(k==='follow'){R.follow=true;R.row=null;recButtons();paintRec()}
   else if(k==='tap'&&e.detail===0)tapNow(e)});
@@ -2406,7 +2429,7 @@ $('#rec').addEventListener('pointerdown',e=>{if(e.target.closest('.tapb')&&!(e.b
 $('#rec').addEventListener('change',e=>{const t=e.target;if('rs'in t.dataset){R.rate=+t.value;A.playbackRate=R.rate;t.blur()}
   else if('rn'in t.dataset){if(R.tap){R.tap.every=+t.value;if(!R.tap.j&&R.tap.on)R.tap.next=nextTap();recButtons();paintRec()}t.blur()}
   else if('rr'in t.dataset){if(t.value==='+'){t.value=R.id;pickAudio(null)}else loadRec(t.value);t.blur()}
-  else if(t.type==='range'){R.drag=false;R.pass=null;const v=+t.value;if(R.state==='play'){R.follow=true;playFrom(v,0,.4)}else{A.currentTime=v;R.at=v;R.from=v;R.follow=true;paintRec()}t.blur()}});
+  else if(t.type==='range'){R.drag=false;dropSeg();const v=+t.value;recButtons();if(R.state==='play'){R.follow=true;playFrom(v,0,.4)}else{A.currentTime=v;R.at=v;R.from=v;R.follow=true;paintRec()}t.blur()}});
 $('#rec').addEventListener('input',e=>{if(e.target.type==='range'){R.drag=true;R.at=R.state==='play'?R.at:+e.target.value;const c=$('#rec .tm'),r=recNow();if(c&&r)c.textContent=clock(+e.target.value)+' / '+clock(r.dur)}});
 
 /* what is lit on the page */
@@ -2418,22 +2441,83 @@ function bringIn(sid,k){const z=strips(sid)[k],el=z&&pageEl(z.page);if(!el)retur
   const w=el.offsetWidth,l=el.offsetLeft+z.x0*w,q=el.offsetLeft+z.x1*w,vl=viewer.scrollLeft,vw=viewer.clientWidth;if(l<vl||q>vl+vw)o.left=Math.max(0,l-40);
   if('top'in o&&Math.abs(o.top-vt)<2)delete o.top;if('top'in o||'left'in o)viewer.scrollTo({top:o.top??vt,left:o.left??vl,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function paintRec(){const r=recNow();if(!r||!recOpen()||!S.score||S.score.id!==r.sid){putBox('play');putBox('nextm');return}
-  const T=R.tap,on=R.state==='play';let t=on||T&&T.on?heard():R.at;if(on&&!T&&t<R.from)t=R.from;
-  const L=timeline(r),g=eventAt(L,t),k=g>=0?L[g].k:null;R.ev=g;
+  const T=R.tap,on=R.state==='play',re=T&&T.re;let t=on||T&&T.on?heard():R.at;if(on&&!T&&(t<R.from||R.moving))t=R.from;
+  const L=timeline(r),g=eventAt(L,t),k=re&&re.got.length?re.seq[re.got.length-1]:g>=0?L[g].k:null;
   putBox('play',r.sid,T&&!T.on?null:k);putBox('nextm',r.sid,T?T.next:null);
   if(on&&!T&&R.follow&&k!=null){const z=strips(r.sid)[k],zoom=viewer.scrollWidth>viewer.clientWidth+4,key=z.row+(zoom?'|'+k:'');if(key!==R.row){R.row=key;bringIn(r.sid,k)}}
-  if(R.pass&&on&&k!=null&&k!==R.pass.k&&t>R.from+.3){R.pass=null;recButtons()}
+  if(R.pass&&!R.seg&&on&&k!=null&&k!==R.pass.k&&t>R.from+.3){R.pass=null;recButtons()}
   const el=$('#rec'),s=el.querySelector('input[type=range]'),c=el.querySelector('.tm');if(!R.drag){if(s)s.value=t;if(c){const x=clock(t)+' / '+clock(r.dur);if(c.textContent!==x)c.textContent=x}}}
-let tickOn=false;function tick(){if(tickOn)return;tickOn=true;const f=()=>{if(R.state!=='play'){tickOn=false;return}paintRec();requestAnimationFrame(f)};requestAnimationFrame(f)}
+let tickOn=false;function tick(){if(tickOn)return;tickOn=true;const f=()=>{if(R.state!=='play'){tickOn=false;paintRec();cmpLit();return}segCheck();reCheck();paintRec();cmpLit();requestAnimationFrame(f)};requestAnimationFrame(f)}
 
 /* play from a measure */
 function playMeasure(k){const r=recNow();if(!r||R.missing)return;const L=timeline(r).filter(e=>e.k===k);
   if(!L.length)return flashMsg((r.taps||[]).length?mName(r.sid,k).replace('m.','Measure')+' is not synced yet':'Tap along first to sync this recording');
-  R.pass=L.length>1?{k,ts:L.map(e=>e.t),i:0}:null;R.follow=true;R.row=null;playFrom(L[0].t)}
+  dropSeg();R.pass=L.length>1?{k,ts:L.map(e=>e.t),i:0}:null;R.follow=true;R.row=null;playFrom(L[0].t)}
 $('#pages').addEventListener('dblclick',e=>{const svg=e.target.closest('svg[data-i]');if(!svg||R.tap||!['sel','msr'].includes(S.tool)||!S.score||!mapOf(S.score.id)||!recsOf(S.score.id).length)return;
   const i=+svg.dataset.i,mk=e.target.closest('.mk'),m=mk&&findMark(i,mk.dataset.id);if(m&&['sec','note','rn','txt'].includes(m.type)||IL)return;
   const p=svgPt(svg,e),[W,H]=S.docs[S.score.id].sizes[i-1],k=stripAt(S.score.id,i,p[0]/W,p[1]/H,.03);if(k<0)return;
   if(!recOpen()){openRec();const go=()=>playMeasure(k);if(A.src&&A.readyState)go();else A.addEventListener('loadedmetadata',go,{once:true})}else playMeasure(k)});
+
+/* playing a passage. P = {sid,a,b}, counted through the PDF */
+const dropSeg=()=>{R.seg=null;R.pass=null;R.queue=null;R.loop=false};
+const segKey=(sid,a,b)=>sid+'|'+a+'|'+b;
+const ready=()=>A.readyState>0?Promise.resolve(true):new Promise(res=>{const f=e=>{clearTimeout(t);A.removeEventListener('loadedmetadata',f);A.removeEventListener('error',f);res(A.readyState>0)},t=setTimeout(f,8000);A.addEventListener('loadedmetadata',f);A.addEventListener('error',f)});
+let playSeq=0;
+async function playPassage(P,queue,o={}){const {sid,a,b}=P,r=recFor(sid,a,b);if(!r||R.tap)return;const me=++playSeq;audioOut();
+  if(!cmpOpen()){if(!S.score||S.score.id!==sid){await openScore(sid);if(me!==playSeq||!S.score||S.score.id!==sid)return}if(!recOpen())openRec()}
+  if(R.id!==r.id)loadRec(r.id);await R.loading;if(me!==playSeq||R.id!==r.id)return;if(R.missing)return flashMsg('The recording is not on this device');if(!await ready()||me!==playSeq||R.id!==r.id)return;
+  const runs=spans(r,a,b),i=Math.min(o.i||0,runs.length-1),q=runs[i];if(!q)return;
+  R.seg={sid,a,b,key:segKey(sid,a,b),name:mmText(rangeText(sid,a,b)),runs,i,t:q.t,e:q.e};R.pass=runs.length>1?{k:a,ts:runs.map(x=>x.t),i}:null;R.loop=!!o.loop;R.queue=queue||null;R.follow=true;R.row=null;
+  playFrom(q.t);recButtons()}
+const isOn=key=>!!R.seg&&R.seg.key===key&&R.state==='play';
+/* a play icon, or nothing when those measures are not synced */
+function playIcon(sid,a,b,words=''){if(!recFor(sid,a,b))return'';const key=segKey(sid,a,b),on=isOn(key),n=mmText(rangeText(sid,a,b));return`<button class="pi${words?' wd':''}" type="button" data-pl="${esc(key)}" data-on="${on?1:0}" data-tip="Play ${esc(n)}" aria-label="Play ${esc(n)}">${on?ICO.pause:ICO.play}${words?`<span>${esc(words)}</span>`:''}</button>`}
+function icons(){for(const b of document.querySelectorAll('[data-pl]')){const on=isOn(b.dataset.pl)?'1':'0';if(b.dataset.on===on)continue;b.dataset.on=on;b.querySelector('svg').outerHTML=on==='1'?ICO.pause:ICO.play}}
+const plOf=t=>{const [sid,a,b]=t.split('|');return{sid,a:+a,b:+b}};
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pl]');if(!b)return;e.preventDefault();e.stopPropagation();if(!b.matches(':focus-visible'))b.blur();if(R.tap)return;
+  if(isOn(b.dataset.pl)){++playSeq;R.queue=null;return stopSound()}if(innerWidth<=820&&b.closest('#side'))setSide(false);playPassage(plOf(b.dataset.pl))},true);
+/* the measures typed in a note, found near the note itself */
+function noteSpan(sid,page,m){const q=/^\D*(\d+)(?:\D+(\d+))?\D*$/.exec(m.measures||''),sz=sizesOf(sid);if(!q||!mapOf(sid))return null;const Z=strips(sid),c=sz&&sz[page-1]?stripAt(sid,page,m.x/sz[page-1][0],m.y/sz[page-1][1]):-1,sg=c>=0?Z[c].seg:0,a=c>=0&&Z[c].num===+q[1]?c:findNum(sid,+q[1],sg);if(a<0)return null;
+  let b=a;if(q[2]&&+q[2]!==+q[1]){b=-1;for(let k=a;k<Z.length;k++)if(Z[k].num===+q[2]){b=k;break}if(b<0)return null}return{a,b}}
+/* a section runs to its last measure, or to the next section of its level or higher */
+function secPlay(sid,page,m){const v=secSpan(sid,page,m);if(!v||v.b!=null)return v;const Z=strips(sid),lv=m.level??1;let b=v.a;while(b+1<Z.length&&Z[b+1].seg===Z[v.a].seg)b++;
+  for(const o of allMarks('sec'))if(o.sid===sid&&o.m.id!==m.id&&(o.m.level??1)<=lv){const w=secSpan(sid,o.page,o.m);if(w&&w.a>v.a&&w.a<=b)b=w.a-1}return{a:v.a,b}}
+function markIcon(sid,page,m){if(!recsOf(sid).length||!mapOf(sid))return'';const v=m.type==='note'?noteSpan(sid,page,m):m.type==='sec'?secPlay(sid,page,m):coverOf(sid,[{page,m}]);return v?playIcon(sid,v.a,v.b):''}
+/* Compare: light the measure being heard */
+function cmpLit(){const old=document.querySelector('#cmpb .cc.lit');let el=null;if(cmpOpen()&&R.seg&&R.state==='play'){const r=recNow(),L=timeline(r),g=eventAt(L,Math.max(R.from,heard())),row=g>=0&&L[g].k<=R.seg.b&&document.querySelector(`#cmpb [data-pl="${CSS.escape(R.seg.key)}"]`);if(row)el=row.closest('.cr').querySelector(`.cc[data-k="${L[g].k-R.seg.a}"]`)}
+  if(el===old)return;if(old)old.classList.remove('lit');if(el){el.classList.add('lit');el.scrollIntoView({block:'nearest',inline:'nearest'})}}
+const cmpPlayable=()=>C.L.filter(g=>g.v&&(!C.sid||g.sid===C.sid)&&(!C.only||C.pick.has(g.key))&&recFor(g.sid,g.v.a,g.v.b)).map(g=>({sid:g.sid,a:g.v.a,b:g.v.b}));
+function cmpStop(){if(!R.id)return;R.queue=null;++playSeq;stopSound(.3);dropSeg();cmpLit()}
+
+/* fixing taps: the row under the bar, for the selected measures */
+let fixT=0;
+function tapsChanged(){renderSideSoon();clearTimeout(fixT);fixT=setTimeout(()=>{if(S.score&&S.docs[S.score.id])renderInsp()},130)}
+function recSel(force){const el=$('#rec'),r=recNow(),v=S.bsel,ok=recOpen()&&!R.tap&&r&&!R.missing&&v&&S.score&&S.score.id===r.sid&&(r.taps||[]).length>0;let f=el.querySelector('.fix');
+  if(!ok){if(f)f.remove();R.sel=null;return}
+  const key=r.id+'|'+v.a+'|'+v.b,Q=spans(r,v.a,v.b);if(!R.sel||R.sel.key!==key)R.sel={key,a:v.a,b:v.b,i:0};R.sel.i=Math.max(0,Math.min(R.sel.i,Q.length-1));
+  const n=mmText(rangeText(r.sid,v.a,v.b)),q=Q[R.sel.i],h=!q?`<b>${n}</b><span class="mute">Not synced</span>`:`<b>${n}</b>${Q.length>1?`<span class="ps">${Q.map((_,i)=>`<button data-fi="${i}" class="${i===R.sel.i?'on':''}">${i+1}</button>`).join('')}</span>`:''}<button data-fx="play">Play</button><button data-fx="loop">Loop</button><span class="swsep"></span><button data-fx="-1" data-tip="Earlier: move the downbeat a little earlier and hear it">‹ Earlier</button><span class="tm">${clock(q.t)}.${String(Math.floor(q.t*100+.001)%100).padStart(2,'0')}</span><button data-fx="1" data-tip="Later: move the downbeat a little later and hear it">Later ›</button><select data-fs aria-label="What to move"><option value="">Only ${n}</option><option value="all"${R.all?' selected':''}>All taps</option></select><button data-fx="tap" data-tip="Tap again: replace the taps for ${n}. The music starts two measures early">Tap again</button>`;
+  if(!f){f=document.createElement('div');f.className='fix';el.appendChild(f);f._h=''}if(force||f._h!==h){f._h=h;f.innerHTML=h}}
+$('#rec').addEventListener('click',e=>{const b=e.target.closest('.fix button');if(!b||!R.sel)return;const s=R.sel,r=recNow(),k=b.dataset.fx,P={sid:r.sid,a:s.a,b:s.b};
+  if(b.dataset.fi!=null){s.i=+b.dataset.fi;return recSel()}
+  if(k==='play')playPassage(P,null,{i:s.i});else if(k==='loop')playPassage(P,null,{i:s.i,loop:true});else if(k==='tap')tapAgain();else nudge(+k*.03)});
+$('#rec').addEventListener('change',e=>{if('fs'in e.target.dataset){R.all=!!e.target.value;e.target.blur()}});
+const tapPoint=z=>{const w=z.x1-z.x0,q=v=>Math.round(v*1e5)/1e5;return{p:z.page,x:q(z.x0+Math.min(w*.3,.02)),y:q((z.top+z.bot)/2)}};
+/* give measures i0 to i1 (places in the timeline) a tap each: {taps,lo,hi} with lo and hi their places in the new list */
+function ownTaps(r,i0,i1){const L=timeline(r),Z=strips(r.sid),need=new Set();for(let i=i0;i<=i1;i++)need.add(L[i].i);const by={};L.forEach((e,i)=>(by[e.i]=by[e.i]||[]).push([e,i]));const taps=[];let lo=-1,hi=-1;
+  r.taps.forEach((a,q)=>{if(!need.has(q)||!by[q]){taps.push(a);return}for(const [e,i] of by[q]){if(i===i0)lo=taps.length;if(i===i1)hi=taps.length;taps.push(e.m?{t:Math.round(e.t*1000)/1000,...tapPoint(Z[e.k]),n:1}:{...a,n:1})}});return{taps,lo,hi}}
+function putTaps(r,taps,tag){const last=S.undo[S.undo.length-1],now=Date.now();if(tag&&last&&last.rec===r.id&&last.tag===tag&&now-last.at<4000){last.after=clone(taps);last.at=now}else S.undo.push({rec:r.id,sid:r.sid,before:clone(r.taps),after:clone(taps),...(tag?{tag,at:now}:{})});if(S.undo.length>200)S.undo.shift();S.redo=[];r.taps=taps;R.seg=null;R.pass=null;R.loop=false;saveProject();tapsChanged()}
+function nudge(d){const r=recNow(),s=R.sel,q=r&&spans(r,s.a,s.b)[s.i];if(!q)return;const ms=v=>Math.round(v*1000)/1000;let taps;
+  if(R.all){const a=r.taps[0].t,z=r.taps[r.taps.length-1].t;d=Math.max(d,-a);if(r.dur)d=Math.min(d,r.dur-.05-z);taps=r.taps.map(x=>({...x,t:ms(x.t+d)}))}
+  else{const o=ownTaps(r,q.i0,q.i1),a=o.taps[o.lo-1],z=o.taps[o.hi+1];d=Math.max(d,(a?a.t+.05:0)-o.taps[o.lo].t);d=Math.min(d,(z?z.t:r.dur||1e9)-.05-o.taps[o.hi].t);taps=o.taps.map((x,i)=>i>=o.lo&&i<=o.hi?{...x,t:ms(x.t+d)}:x)}
+  if(Math.abs(d)<.001)return flashMsg('It cannot move any further');
+  putTaps(r,taps,R.all?'all':s.key+'|'+s.i);recSel();const n=spans(r,s.a,s.b)[s.i];if(!n)return;R.seg={probe:true,t:n.t,e:Math.min(n.t+1.2,r.dur||1e9)};R.follow=false;playFrom(n.t)}
+function tapAgain(){const r=recNow(),s=R.sel,q=r&&spans(r,s.a,s.b)[s.i];if(!q)return;const L=timeline(r),o=ownTaps(r,q.i0,q.i1),seq=L.slice(q.i0,q.i1+1).map(e=>e.k);stopSound(.15);dropSeg();
+  R.at=q.i0>1?L[q.i0-2].t:Math.max(0,q.t-(q.i0?L[0].e-L[0].t:3));if(S.sel)S.sel=null,S.more=[];const keep=S.bsel;setTool('sel');clearBsel();
+  R.tap={on:false,every:1,next:seq[0],j:false,before:clone(r.taps),re:{...o,seq,got:[],keep,prev:o.lo?o.taps[o.lo-1].t:-1,stop:o.taps[o.hi+1]?o.taps[o.hi+1].t:r.dur||1e9}};
+  viewer.classList.add('tapping');bringIn(r.sid,seq[0]);renderRec();tapNow()}
+/* the music has reached the next measure that keeps its tap, with taps still missing */
+function reCheck(){const T=R.tap,e=T&&T.re;if(e&&T.on&&!A.seeking&&!R.moving&&e.got.length<e.seq.length&&heard()>e.stop+.3){endTap(true);flashMsg('Some taps were missed, so nothing changed')}}
+
 /* scrolling by hand stops the page from following */
 const unfollow=()=>{if(R.follow&&R.state==='play'&&!R.tap){R.follow=false;recButtons()}};
 viewer.addEventListener('wheel',e=>{if(!e.ctrlKey)unfollow()},{passive:true});viewer.addEventListener('touchmove',unfollow,{passive:true});
@@ -2444,29 +2528,33 @@ function nextTap(){const r=recNow(),T=R.tap,a=r.taps[r.taps.length-1];if(!a)retu
 async function startTap(){const r=recNow(),sid=r&&r.sid;if(!r||R.missing)return;
   if(!mapped()){S.side='meas';openSide();renderSide();flashMsg('Find measures first');return}
   let again=false;if((r.taps||[]).length){const v=await dialog({title:'Tap',fields:[{id:'m',label:'This recording already has taps',type:'select',value:'on',options:[{v:'on',t:'Carry on from the last tap'},{v:'new',t:'Start over'}]}],ok:'Tap'});if(!v||R.id!==r.id)return;again=v.m==='on'}
-  stopSound(.15);if(S.sel)S.sel=null,S.more=[];const Z=strips(sid),pick=S.bsel?S.bsel.a:null;setTool('sel');clearBsel();redrawAll();
+  stopSound(.15);dropSeg();if(S.sel)S.sel=null,S.more=[];const Z=strips(sid),pick=S.bsel?S.bsel.a:null;setTool('sel');clearBsel();redrawAll();
   R.tap={on:false,every:1,next:0,j:false,before:clone(r.taps||[])};R.pass=null;
   if(again){R.tap.every=1;R.tap.next=nextTap();R.at=Math.max(0,r.taps[r.taps.length-1].t-4)}
   else{r.taps=[];const v=Z.findIndex(z=>z.page>=S.curPage);R.tap.next=pick!=null?pick:v>0&&S.curPage>Z[0].page?v:0;R.at=0}
   viewer.classList.add('tapping');if(R.tap.next!=null)bringIn(sid,R.tap.next);renderRec()}
 /* a tap counts only once the music is well past the last one, so run-ups and double presses are ignored */
-function tapNow(e){const T=R.tap,r=recNow();if(!T||!r)return;
+function tapNow(e){const T=R.tap,r=recNow(),re=T&&T.re;if(!T||!r)return;
   if(!T.on){T.on=true;R.state='play';const at=R.at;recButtons();playFrom(at,0,.3);return}
-  if(A.paused||A.seeking||T.next==null)return;const late=Math.max(0,Math.min(250,performance.now()-(e&&e.timeStamp||performance.now()))),t=heard()-late/1000*A.playbackRate;
+  if(A.paused||A.seeking||R.moving||T.next==null)return;const late=Math.max(0,Math.min(250,performance.now()-(e&&e.timeStamp||performance.now()))),t=heard()-late/1000*A.playbackRate;
+  if(re){const p=re.got.length?re.got[re.got.length-1]:re.prev;if(t<p+Math.max(.12,.35*(re.taps[re.lo+re.got.length].t-(re.lo+re.got.length?re.taps[re.lo+re.got.length-1].t:0)))&&t<re.taps[re.lo+re.got.length].t-.25||t<=p+.05)return;if(t>re.stop-.05){endTap(true);return flashMsg('Some taps were missed, so nothing changed')}
+    re.got.push(Math.round(t*1000)/1000);const was=strips(r.sid)[T.next].row;T.next=re.seq[re.got.length]??null;recButtons();paintRec();if(T.next==null)return endTap();if(strips(r.sid)[T.next].row!==was)bringIn(r.sid,T.next);return}
   const L=r.taps,a=L[L.length-1],b=L[L.length-2];if(t<0)return;if(a&&t<a.t+(b?Math.min(.35*(a.t-b.t)/Math.max(1,b.n||1),.5):.12))return;
-  const z=strips(r.sid)[T.next],w=z.x1-z.x0,q=v=>Math.round(v*1e5)/1e5;
-  r.taps=L.concat({t:Math.round(t*1000)/1000,p:z.page,x:q(z.x0+Math.min(w*.3,.02)),y:q((z.top+z.bot)/2),n:T.every,...(T.j?{j:1}:{})});
+  const z=strips(r.sid)[T.next];
+  r.taps=L.concat({t:Math.round(t*1000)/1000,...tapPoint(z),n:T.every,...(T.j?{j:1}:{})});
   const was=z.row,gap=a?t-a.t:0;T.j=false;T.next=nextTap();saveProject();recButtons();paintRec();
   /* turn to the next line halfway through the last measure on this one */
   if(T.next!=null&&strips(r.sid)[T.next].row!==was){const k=T.next,n=r.taps.length;setTimeout(()=>{if(R.tap===T&&T.next===k&&r.taps.length===n)bringIn(r.sid,k)},Math.min(3000,gap*500/A.playbackRate))}}
-function tapBack(){const T=R.tap,r=recNow();if(!T||!r||!r.taps.length)return;const a=r.taps[r.taps.length-1];r.taps=r.taps.slice(0,-1);T.next=stripAt(r.sid,a.p,a.x,a.y,.05);T.j=!!a.j;T.every=a.n||1;saveProject();
+function tapBack(){const T=R.tap,r=recNow();if(!T||!r)return;if(T.re){const e=T.re;if(!e.got.length)return;const t=e.got.pop();T.next=e.seq[e.got.length];R.at=Math.max(0,t-4);recButtons();bringIn(r.sid,T.next);return playFrom(R.at,0,.3)}
+  if(!r.taps.length)return;const a=r.taps[r.taps.length-1];r.taps=r.taps.slice(0,-1);T.next=stripAt(r.sid,a.p,a.x,a.y,.05);T.j=!!a.j;T.every=a.n||1;saveProject();
   R.at=Math.max(0,a.t-4);renderRec();if(T.next>=0)bringIn(r.sid,T.next);if(T.on)playFrom(R.at,0,.3)}
 function endTap(quiet){const T=R.tap,r=recNow();if(!T)return;const at=A.paused?R.at:heard();R.tap=null;viewer.classList.remove('tapping');
+  if(T.re){const e=T.re,ok=r&&e.got.length===e.seq.length;stopSound(ok?.8:.3);if(ok)putTaps(r,e.taps.map((x,i)=>i>=e.lo&&i<=e.hi?{...x,t:e.got[i-e.lo]}:x));if(!r)return;R.at=ok?e.got[0]:e.taps[e.lo].t;if(e.keep&&S.score&&S.score.id===r.sid){S.bsel=e.keep;drawBsel();renderInsp()}renderRec();if(!quiet)flashMsg(ok?'Tapped again':'Nothing changed');return}
   if(r){if(!r.taps.length&&T.before.length)r.taps=T.before;if(JSON.stringify(r.taps)!==JSON.stringify(T.before)){S.undo.push({rec:r.id,sid:r.sid,before:T.before,after:clone(r.taps)});S.redo=[]}saveProject()}
-  stopSound(.3);R.at=r&&r.taps.length?r.taps[0].t:at;if(!quiet){renderRec();if(r&&r.taps.length)flashMsg(`${new Set(timeline(r).map(e=>e.k)).size} measures synced`)}}
+  stopSound(.3);R.at=r&&r.taps.length?r.taps[0].t:at;tapsChanged();if(!quiet){renderRec();if(r&&r.taps.length)flashMsg(`${new Set(timeline(r).map(e=>e.k)).size} measures synced`)}}
 $('#pages').addEventListener('pointerdown',e=>{if(R.tap&&e.target.closest('svg[data-i]'))e.stopImmediatePropagation()},true);
 $('#pages').addEventListener('click',e=>{const T=R.tap,svg=T&&e.target.closest('svg[data-i]');if(!svg)return;e.stopImmediatePropagation();const i=+svg.dataset.i,p=svgPt(svg,e),sid=S.score.id,[W,H]=S.docs[sid].sizes[i-1],k=stripAt(sid,i,p[0]/W,p[1]/H,.03);if(k<0)return;
-  const L=recNow().taps;T.next=k;T.j=L.length>0;recButtons();paintRec()},true);
+  if(T.re)return;const L=recNow().taps;T.next=k;T.j=L.length>0;recButtons();paintRec()},true);
 addEventListener('keydown',e=>{
   if(!recOpen()||!recNow()||$('#proj').hidden||!$('#modal').hidden||S.fig||cmpOpen()||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,sp=e.key===' '||e.code==='Space';
   if(R.tap){if(/^(INPUT|TEXTAREA)$/.test(t.tagName)&&t.type!=='range')return;
