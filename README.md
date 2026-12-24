@@ -1,6 +1,6 @@
 # Score Annotator
 
-A browser app for marking up music scores. Projects hold PDFs (scores, reductions, essays) and notation figures. Mark-up includes highlights, boxes, shapes, pen, section marks that build a table of contents, Roman numerals and chord symbols (with key labels and pivot chords), text, and notes that link to essays or other projects. Layers and color labels can be shown or hidden. Recordings can be synced to a score by tapping a key on each downbeat, and the score then follows the audio. The Notebook holds linked pages, shared by all projects, with passages from the scores and essays on them.
+A browser app for marking up music scores. Projects hold PDFs (scores, reductions, essays) and notation figures. Mark-up includes highlights, boxes, shapes, pen, section marks that build a table of contents, Roman numerals and chord symbols (with key labels and pivot chords), text, and notes that link to essays or other projects. Layers and color labels can be shown or hidden. Recordings can be synced to a score by tapping a key on each downbeat, and the score then follows the audio. The Notebook holds linked pages, shared by all projects, with passages from the scores and essays on them. Boards in the Notebook hold loose notes, arrows and groups that can be filed under pages later. A page can list every place in the scores that has its name, or a chosen color or theme.
 
 It installs as an app (PWA) and works offline. Projects, PDFs, recordings, marks and the notebook are stored in the browser on each device, not on a server.
 
