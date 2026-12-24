@@ -137,7 +137,7 @@ function staves(a,W,H){
 /* ---------- one page ---------- */
 function analyse(g,W,H){
   const {img,ang}=deskew(g,W,H),a=binar(img,W,H),S0=staves(a,W,H);let st=S0.st;const e=S0.e;
-  if(!st.length)return{ang,res:[],allb:[],feats:[]};
+  if(!st.length)return{ang,res:[],allb:[],feats:[],rows:[]};
   const d1=dil(a,W,H,1),d3=dil(a,W,H,3),cx=[];for(let i=0;i<NS;i++)cx.push((e[i]+e[i+1])/2);
   const cs=new Int32Array((H+1)*W);for(let y=0;y<H;y++)for(let x=0,o=y*W;x<W;x++)cs[o+W+x]=cs[o+x]+d1[o+x];
   const lineOf=s=>{const t=new Float64Array(W);for(let x=0;x<W;x++)t[x]=interp(x,cx,s.Y);return t};
@@ -319,7 +319,16 @@ function analyse(g,W,H){
     o.miss=Q.map(q=>{let b=q[0],bv=-1;for(const v of q){const t=tt(v);if(t>bv){bv=t;b=v}}return b}).filter(x=>!X.some(v=>Math.abs(x-v)<2.6*sp)&&x>x0+(n>1?8:5)*sp).map(info);
     o.weak=X.filter(x=>x<x1-1.6*sp).map(info);
     return o});
-  return{ang,res,allb,feats};
+  /* ---------- where each staff is, top to bottom: [y0,y1 at the left edge, y0,y1 at the right edge] ---------- */
+  const rows=allb.map(([x0,,x1,t0,b0])=>{const {st,top,bot}=geo,xa=clip(T(x0),0,W-1),xb=clip(T(x1),0,W-1),L=st.map((_,k)=>k).filter(k=>t0-3<=st[k].y&&st[k].y<=b0+3),o=[];
+    L.forEach((k,j)=>{o.push([top[k][xa],bot[k][xa],top[k][xb],bot[k][xb]]);const q=L[j+1];if(q===undefined)return;
+      // percussion on a single line, in a wide gap between two staves
+      const sp=st[k].sp,gap=st[q].y-st[k].y-4*sp;if(L.length<4||gap<5*sp)return;
+      const n=T(gap),v=new Float64Array(n),w=xb-xa;if(w<200)return;
+      for(let y=0;y<n;y++){let c=0,m=0;for(let x=xa+T(8*sp);x<xb;x+=3){const yy=T(bot[k][x]+(top[q][x]-bot[k][x])*y/n);m++;if(yy>0&&yy<H-1&&(a[yy*W+x]||a[(yy-1)*W+x]||a[(yy+1)*W+x]))c++}v[y]=c/m}
+      for(let y=T(2.2*sp);y<n-T(2.2*sp);y++){if(v[y]<.9)continue;let e=y;while(e<n&&v[e]>=.9)e++;const u=(y+e-1)/2;if(e-y<=5&&v[Math.max(0,T(u-sp))]<.6&&v[Math.min(n-1,T(u+sp))]<.6){const at=x=>bot[k][x]+(top[q][x]-bot[k][x])*u/n;o.push([at(xa)-1.5*sp,at(xa)+1.5*sp,at(xb)-1.5*sp,at(xb)+1.5*sp]);y=e+T(4*sp)}else y=e}});
+    return o});
+  return{ang,res,allb,feats,rows};
 }
 const skipped=(q,n)=>q.f>=.9&&q.g>=.6&&q.h<=1&&q.e<=.5||q.g>=.95&&q.f>=.85&&n>=2;
 function reasons(x){
@@ -336,7 +345,7 @@ function reasons(x){
 function findPage(g,W,H){
   const r=analyse(g,W,H),a=-r.ang*Math.PI/180,c=Math.cos(a),s=Math.sin(a),R=v=>Math.round(v*1e5)/1e5;
   const pt=(x,t,b)=>[[x,t],[x,b]].flatMap(([p,q])=>{const dx=p-W/2,dy=q-H/2;return[R((W/2+c*dx+s*dy)/W),R((H/2-s*dx+c*dy)/H)]});
-  return r.res.map(([n,N],i)=>{const [x0,X,x1,t,b]=r.allb[i];const F=r.feats[i];return{staves:n,count:N,left:pt(x0,t,b),right:pt(x1,t,b),bars:X.map(x=>pt(x,t,b)),maybe:F.miss.filter(q=>skipped(q,n)).map(q=>pt(q.x,t,b)),flags:reasons(F)}});
+  return r.res.map(([n,N],i)=>{const [x0,X,x1,t,b]=r.allb[i];const F=r.feats[i];return{staves:n,count:N,left:pt(x0,t,b),right:pt(x1,t,b),bars:X.map(x=>pt(x,t,b)),rows:r.rows[i].map(q=>[pt(x0,q[0],q[1]),pt(x1,q[2],q[3])].flatMap(v=>[v[1],v[3]]).map(v=>Math.round(v*1e4)/1e4)),maybe:F.miss.filter(q=>skipped(q,n)).map(q=>pt(q.x,t,b)),flags:reasons(F)}});
 }
 const api={analyse,findPage,reasons};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;

@@ -163,7 +163,9 @@ input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--ink)
 textarea.rnin{resize:none;overflow:hidden;width:16em;line-height:1.25;transform:translateY(-.85em)}
 .rnin.txtin{font:500 14px "IBM Plex Sans",sans-serif}
 .rnin.secin{font:700 13px "IBM Plex Sans",sans-serif;width:12em}
-.handle.rs{cursor:nwse-resize}
+.handle.rs{cursor:nwse-resize}.handle.ne{cursor:nesw-resize}.handle.ew{cursor:ew-resize}.handle.ns{cursor:ns-resize}
+.nmd label{float:left;clear:left;width:30px;margin:9px 0 0;color:var(--mute)}.nmd input{width:calc(100% - 34px);margin:3px 0;padding:5px 9px}.nmd .btns{clear:both}.nmd.crops label{width:100px;margin:3px 0 0}.nmd.crops label canvas{width:100px;height:34px;display:block;border-radius:4px}.nmd.crops input{width:calc(100% - 108px);margin:3px 0 3px 8px}
+.cwl{padding:0 0 10px 28px}.cwh{border:0;background:none;padding:2px 6px;min-height:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px}
 .sugg{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}.sugg button{font-size:12.5px;padding:2px 8px;min-height:0;border-radius:12px}
 .seltool .mk{cursor:move}
 .erasetool .mk{cursor:crosshair}
@@ -204,6 +206,7 @@ textarea.rnin{resize:none;overflow:hidden;width:16em;line-height:1.25;transform:
 #laypop .ft button{flex:1;font-size:13px}
 #insp{position:sticky;top:8px;left:8px;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px;width:max-content;max-width:calc(100vw - 340px);background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.08);border-radius:10px;padding:8px 10px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 #insp b{font-size:13px}
+@media(max-width:820px){#insp{max-width:calc(100vw - 24px);position:fixed;top:auto;bottom:8px;max-height:45vh;overflow:auto}}
 #insp select{width:auto;padding:5px 8px;font-size:14px}
 #insp .sw{width:24px;height:24px;min-height:24px}
 #insp .del{color:var(--danger)}
@@ -266,9 +269,37 @@ input.cpick::-moz-color-swatch{border:2px solid var(--panel);border-radius:50%}
 .mm .ml{fill:#3e5a78;fill-opacity:.03;stroke:none}.mm .ml.q{fill:#f0a020;fill-opacity:.1;stroke:#e08a00;stroke-width:1}.mm .ml.cur{stroke:#e08a00;stroke-width:2}
 .mm .ml.cur:not(.q){stroke:#3e5a78}
 .t-bar .pgw svg{cursor:crosshair}
+.t-msr .pgw svg{cursor:cell}
+.bs .br{fill:#1e6fd0;fill-opacity:.1;stroke:#1e6fd0;stroke-width:1.2;pointer-events:none}
+.bs .br.on{fill:none}.bs .br.gs{stroke:#e08a00;stroke-dasharray:5 3}
+.bs [data-bh]{cursor:ew-resize;touch-action:none}.bs [data-bh] line{stroke:#1e6fd0;stroke-width:2.4}.bs [data-bh] circle{fill:#fff;stroke:#1e6fd0;stroke-width:1.6}
+#brange,.rgi{width:84px;text-align:center;padding:4px;font-size:14px}
 .mgo{fill:#1e88e5;fill-opacity:.2;pointer-events:none;animation:mgo 1.8s ease-out forwards}@keyframes mgo{60%{fill-opacity:.2}100%{fill-opacity:0}}
 #min{width:56px;text-align:center;padding:4px;font-size:15px}
+/* recordings */
+#rec{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:5px 14px;background:var(--panel);border-bottom:1px solid var(--line);font-size:14px}
+#rec select{width:auto;max-width:220px;padding:4px 8px;font-size:14px;min-height:34px}
+#rec input[type=range]{flex:1 1 160px;width:auto;padding:0;min-width:120px}
+#rec .tm{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+#rec .tapb{min-width:112px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#rec .nx{font-weight:600;white-space:nowrap}
+#rec .ps{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}#rec .ps button{border:0;border-radius:0;min-height:30px;padding:2px 10px;background:transparent}#rec .ps button.on{background:var(--panel2);font-weight:600}
+#recbtn.on{background:var(--panel2)}
+#rec .tb svg .f{fill:currentColor;stroke:none}
+.play,.nextm{position:absolute;pointer-events:none;border-radius:4px;z-index:2}
+.play{background:rgba(62,90,120,.17);mix-blend-mode:multiply}
+.nextm{border:2px solid #1e6fd0}
+.tapping .pgw svg{cursor:pointer}
 /* modal */
+#cmp{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column}
+#cmph{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+#cmph b{font:600 20px/1.1 "Source Serif 4",serif}#cmph .cs{display:flex;margin-right:8px}#cmph select{width:auto;padding:5px 8px;font-size:14px}
+#cmph .ck{display:flex;align-items:center;gap:6px;font-size:14px}#cmph input[type=checkbox],.ch input{width:18px;height:18px;flex:none;margin:0}#cmph [data-cx]{margin-left:auto}
+#cmpb{flex:1;overflow:auto;padding:14px 0 40px}.cr{width:max-content;min-width:100%;margin-bottom:18px}
+.ch{position:sticky;left:0;display:flex;align-items:center;gap:6px;width:max-content;max-width:100vw;padding:0 18px;margin-bottom:4px}.ch>button{font-weight:600;padding:3px 6px;min-height:28px;white-space:nowrap}.ch .cm{display:flex}.ch .tb{width:26px;height:28px;min-height:28px}
+.cg{display:flex;padding:0 18px}.cg.al{display:grid;justify-content:start;column-gap:5px}.cc{width:max-content}.cn{display:block;font-size:11px;line-height:15px;color:var(--mute)}
+.cb{position:relative;background:#fff;overflow:hidden;margin-bottom:4px}.cb canvas,.cb svg{position:absolute;inset:0;width:100%;height:100%}.cb svg{pointer-events:none}
+#cmpback{position:absolute;z-index:8;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.14);padding:4px}#cmpback button{white-space:nowrap;border-color:transparent}
 #modal{position:fixed;inset:0;background:rgba(10,12,16,.5);display:grid;place-items:center;z-index:50;padding:16px}
 .dlg{background:var(--panel);border-radius:14px;padding:20px;width:min(460px,100%);max-height:90vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .dlg h3{margin:0 0 14px;font:600 22px/1.2 "Source Serif 4",serif}
@@ -328,8 +359,11 @@ input.cpick::-moz-color-swatch{border:2px solid var(--panel);border-radius:50%}
     </div>
     <div class="grp small">p.&nbsp;<input id="pgin" inputmode="numeric" aria-label="Page">&nbsp;<span id="pgcount" class="mute"></span></div>
     <div class="grp small" id="mgrp" hidden>m.&nbsp;<input id="min" inputmode="numeric" aria-label="Go to measure" data-tip="Go to measure: type a number and press Enter"></div>
+    <div class="grp" id="recgrp" hidden><button id="recbtn" data-tip="Recording: add an audio file, sync it to the score and listen along">Recording</button></div>
   </div>
+  <div id="rec" hidden></div>
   <div class="body">
+    <div id="cmpback" hidden><button></button><button class="ghost" aria-label="Dismiss">✕</button></div>
     <aside id="side">
       <div class="seg" id="seg"></div>
       <div id="sidebody"></div>
@@ -349,9 +383,11 @@ input.cpick::-moz-color-swatch{border:2px solid var(--panel);border-radius:50%}
   </div>
 </section>
 
+<div id="cmp" role="dialog" aria-label="Compare" hidden><div id="cmph"></div><div id="cmpb"></div></div>
 <div id="modal" hidden></div>
 <input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
 <input type="file" id="projfile" hidden>
+<input type="file" id="audfile" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg,.opus,.aif,.aiff" hidden>
 <input type="file" id="mapfile" accept=".json,application/json" hidden>
 
 <script src="pdf.min.js"></script>
@@ -382,6 +418,7 @@ function fitToolColors(p){for(const k in TOOL_DEF){if(p.labels.some(l=>l.c===S.t
 const TOOLS=[
  {id:'sel',k:'v',n:'Select: click a mark to edit or move it; drag the page to scroll',i:'<path d="M5 3l13 8-6 1.5L9 19z"/>'},
  {id:'hl',k:'h',n:'Highlighter: drag over the music (hold Shift for a straight line)',i:'<path d="M14 4l6 6-9 9H5v-6z"/><path d="M3 21h8"/>'},
+ {id:'msr',k:'m',n:'Select measures: drag over the staves and measures you want, or click the first and Shift-click the last. Ctrl-click or Cmd-click adds or removes a staff',i:'<path d="M3 6v12M21 6v12M12 6v12"/><path d="M3 9h18M3 12h18M3 15h18" stroke-width="1"/>'},
  {id:'shp',k:'o',n:'Shapes: box, shaded box, circle, arrow or line. Select one and drag a corner to resize. Shift keeps it square or snaps to 45°',i:'<rect x="3" y="9" width="10" height="10" rx="1"/><circle cx="16" cy="8" r="5"/>'},
  {id:'pen',k:'p',n:'Pen: draw freehand (hold Shift for a straight line)',i:'<path d="M4 20c4-1 6-5 9-9s5-6 7-7"/>'},
  {id:'sec',k:'s',n:'Section mark: drag down beside a passage to add it to Contents',i:'<path d="M7 3v18"/><path d="M7 4h11l-3 3 3 3H7"/>'},
@@ -422,6 +459,7 @@ async function localStore(){
     deletePage:id=>del('pages',id),
     putFile:f=>files.put(f),
     openFile:async ref=>{const b=await files.get(ref.id);return b?{data:new Uint8Array(await b.arrayBuffer())}:null},
+    putLocal:f=>files.put(f),blob:ref=>files.get(ref.id),
     deleteFile:ref=>files.del(ref.id)}
 }
 async function cloudStore(db,id,assets){
@@ -439,6 +477,7 @@ async function cloudStore(db,id,assets){
     deletePage:pid=>G.doc(pid).delete(),
     putFile:async f=>{if(assets){const r=await assets.upload(f);return{kind:'asset',id:r.id,url:r.url}}return files.put(f)},
     openFile:async ref=>{if(ref.kind==='asset')return{url:ref.url||('/_blob/'+ref.id)};const b=await files.get(ref.id);return b?{data:new Uint8Array(await b.arrayBuffer())}:null},
+    putLocal:f=>files.put(f),blob:ref=>files.get(ref.id),
     deleteFile:async ref=>{try{if(ref.kind==='asset'&&assets)await assets.delete(ref.id);else await files.del(ref.id)}catch(e){}}}
 }
 async function initStore(){
@@ -522,7 +561,8 @@ function newProject(name){return{id:'p_'+uid(),name,composer:'',kind:'score',tag
   labels:PALETTE.map(p=>({id:'c_'+uid(),c:p.c,n:p.n,name:'',layer:''})),layers:[{id:'l_'+uid(),name:'Unlabeled',visible:true}],toolLayers:{},
   essays:[],scores:[]}}
 function renderHome(){
-  $('#proj').hidden=true;$('#home').hidden=false;
+  if(R.id)loadRec(null);
+  $('#proj').hidden=true;$('#cmpback').hidden=true;$('#home').hidden=false;
   const tags=[...new Set(S.projects.flatMap(p=>p.tags||[]))].sort();
   if(S.tagFilter&&!S.tagFilter.startsWith('kind:')&&!tags.includes(S.tagFilter))S.tagFilter=null;
   const kinds=KINDS.filter(k=>S.projects.some(p=>kindOf(p)===k.v));
@@ -551,7 +591,7 @@ const parseTags=s=>[...new Set(String(s||'').split(',').map(t=>t.trim().replace(
 async function openProject(id,target){
   const p=S.projects.find(x=>x.id===id);if(!p)return renderHome();
   if(S.score)S.score.lastPage=S.curPage;
-  closeFigure();S.proj=p;S.score=null;S.pages={};S.maps={};S.mapCur=null;mapChanged();if(S.tool==='bar')S.tool='sel';S.undo=[];S.redo=[];S.sel=null,S.more=[];
+  closeFigure();S.proj=p;S.score=null;S.pages={};S.maps={};S.mapCur=null;S.bsel=null;mapChanged();if(S.tool==='bar'||S.tool==='msr')S.tool='sel';S.undo=[];S.redo=[];S.sel=null,S.more=[];
   p.labels=p.labels||PALETTE.map(x=>({c:x.c,name:''}));
   for(const l of p.labels){if(!l.id)l.id='c_'+uid();if(l.n==null)l.n=(PALETTE.find(x=>x.c===l.c)||{}).n||'';if(l.layer==null)l.layer=''}
   p.toolLayers=p.toolLayers||{};p.figures=p.figures||[];p.layers=p.layers||[];p.essays=p.essays||[];p.scores=p.scores||[];
@@ -637,25 +677,36 @@ function zipRead(buf){const u=new Uint8Array(buf),dv=new DataView(u.buffer,u.byt
     const name=dec.decode(u.subarray(q+46,q+46+nl)),st=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);out[name]={meth,data:u.subarray(st,st+cs)};q+=46+nl+xl+cl}
   return out}
 async function unzipEntry(x){if(x.meth===0)return x.data;if(x.meth===8&&window.DecompressionStream){const s=new Blob([x.data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return new Uint8Array(await new Response(s).arrayBuffer())}throw new Error('the project file uses an unsupported format')}
-async function saveProjectFile(){const p=S.proj;if(!p)return;loading('Packing the project…');
+async function saveProjectFile(){const p=S.proj;if(!p)return;let withRecs=false;
+  if((p.recs||[]).length){const v=await dialog({title:'Save project file',fields:[{id:'r',label:`Recordings (${MB(p.recs.reduce((a,r)=>a+(r.size||0),0))})`,type:'select',value:'yes',options:[{v:'yes',t:'Include them'},{v:'no',t:'Leave them out, keep the taps'}]}],ok:'Save'});if(!v)return;withRecs=v.r==='yes'}
+  loading('Packing the project…');
   try{const pages=Object.keys(S.pages).filter(k=>k.startsWith(p.id+'__')&&(S.pages[k]||[]).length).map(k=>{const [,scoreId,page]=k.split('__');return{scoreId,page:+page,marks:S.pages[k]}});
     const files=[],missing=[];
     for(const s of p.scores){loading('Packing '+s.name+'…');let b=null;try{b=await fileBytes(s.ref)}catch(e){}if(b)files.push({name:'pdf/'+s.id+'.pdf',data:b});else missing.push(s.name)}
+    if(withRecs)for(const r of p.recs){loading('Packing '+r.name+'…');let b=null;try{b=await S.store.blob(r.ref)}catch(e){}if(b)files.push({name:'rec/'+r.id,data:new Uint8Array(await b.arrayBuffer())});else missing.push(r.name)}
     const meta={format:'score-annotator-project',version:1,saved:new Date().toISOString(),project:clone(p),pages,maps:clone(S.maps)};
     files.unshift({name:'project.json',data:new TextEncoder().encode(JSON.stringify(meta))});
-    const blob=zipMake(files);const data=new Uint8Array(await blob.arrayBuffer());loading(null);
+    const blob=zipMake(files),data=window.claude?new Uint8Array(await blob.arrayBuffer()):blob;loading(null);
     if(!await downloadFile(fileBase(p.name)+'.scoreproject.zip',data,'application/zip'))flashMsg('The download did not start');
     else if(missing.length)flashMsg('Saved. Not on this device, so not included: '+missing.join(', '))
   }catch(e){loading(null);flashMsg('Could not save: '+(e&&e.message||e))}}
+/* recordings from the project file, or the ones already on this device when the file leaves them out */
+async function openRecs(z,p,old,copy){const keep=new Set();
+  for(const r of p.recs||[]){const x=z['rec/'+r.id],o=old&&(old.recs||[]).find(q=>q.id===r.id);let b=null;
+    if(x){loading('Adding '+r.name+'…');b=new File([await unzipEntry(x)],r.file||r.name,{type:r.type||''})}
+    else if(o){try{b=await S.store.blob(o.ref)}catch(e){}if(b&&!copy){r.ref=o.ref;keep.add(o.ref.id);continue}}
+    r.ref=b?await S.store.putLocal(b):{kind:'local',id:'none'}}
+  if(old&&!copy)for(const o of old.recs||[])if(!keep.has(o.ref.id))try{await S.store.deleteFile(o.ref)}catch(e){}}
 async function openProjectFile(file){loading('Opening the project file…');
   try{const z=zipRead(await file.arrayBuffer());if(!z['project.json'])throw new Error('this is not a Score Annotator project file');
     const meta=JSON.parse(new TextDecoder().decode(await unzipEntry(z['project.json'])));if(meta.format!=='score-annotator-project'||!meta.project)throw new Error('this is not a Score Annotator project file');
-    const p=meta.project;const old=S.projects.find(x=>x.id===p.id);loading(null);
+    const p=meta.project;const old=S.projects.find(x=>x.id===p.id);let copy=false;loading(null);
     if(old){const v=await dialog({title:'“'+(old.name||'This project')+'” is already here',fields:[{id:'m',label:'What should happen?',type:'select',value:'replace',options:[{v:'replace',t:'Replace it with the file'},{v:'copy',t:'Keep both'}]}],ok:'Open'});if(!v)return;
-      if(v.m==='copy'){p.id='p_'+uid();p.name=(p.name||'Project')+' (copy)'}
+      if(v.m==='copy'){copy=true;p.id='p_'+uid();p.name=(p.name||'Project')+' (copy)'}
       else{loading('Replacing…');try{for(const g of await S.store.loadPages(old.id))await S.store.deletePage(g.id)}catch(e){}
         for(const s of old.scores||[])if(s.ref&&!(p.scores||[]).some(x=>x.ref&&x.ref.id===s.ref.id))try{await S.store.deleteFile(s.ref)}catch(e){}
         S.projects=S.projects.filter(x=>x.id!==old.id)}}
+    await openRecs(z,p,old,copy);
     for(const s of p.scores||[]){const x=z['pdf/'+s.id+'.pdf'];if(!x)continue;loading('Adding '+s.name+'…');
       const data=await unzipEntry(x);s.ref=await S.store.putFile(new File([data],fileBase(s.name)+'.pdf',{type:'application/pdf'}))}
     loading('Adding marks…');p.updated=Date.now();
@@ -723,7 +774,7 @@ function renderTop(){
   $('#tabs').innerHTML=p.scores.filter(x=>pinS(x)||(S.score&&S.score.id===x.id)).map(x=>`<span class="tabw${S.score&&S.score.id===x.id?' on':''}"><button class="tab" data-id="${esc(x.id)}">${esc(x.name)}</button>${pinS(x)?`<button class="tabb" data-unpin="s|${esc(x.id)}" title="Close tab" aria-label="Close tab">×</button>`:''}</span>`).join('')+
     (p.figures||[]).filter(f=>pinF(f)||(S.fig&&S.fig.id===f.id)).map(f=>`<span class="tabw${S.fig&&S.fig.id===f.id?' on':''}"><button class="tab" data-fig="${esc(f.id)}"><span class="fic">♪</span>${esc(f.name)}</button>${pinF(f)?`<button class="tabb" data-unpin="f|${esc(f.id)}" title="Close tab" aria-label="Close tab">×</button>`:''}</span>`).join('');
   if(S.side==='files')renderSide();
-  showStatus();
+  showStatus();syncRec();
 }
 $('#back').onclick=()=>{closeFigure();S.back=null;if(S.score)S.score.lastPage=S.curPage;S.proj=null;S.score=null;lsSet('sa_last','');renderHome()};
 $('#pname').onclick=async()=>{const v=await dialog({title:'Project settings',fields:[{id:'name',label:'Title',value:S.proj.name},{id:'composer',label:'Composer or author',value:S.proj.composer||''},{id:'kind',label:'Kind',type:'select',value:kindOf(S.proj),options:KINDS}],del:'Delete project'});
@@ -735,6 +786,7 @@ async function deleteProject(){
   for(const k of Object.keys(S.pages))queueWrite('g:'+k,()=>S.store.deletePage(k));
   for(const sid in S.maps){const k=mapKey(sid);queueWrite('g:'+k,()=>S.store.deletePage(k))}
   for(const s of p.scores)S.store.deleteFile(s.ref);
+  for(const r of p.recs||[])S.store.deleteFile(r.ref);
   queueWrite('p:'+p.id,()=>S.store.deleteProjectDoc(p.id));
   S.projects=S.projects.filter(x=>x!==p);S.proj=null;lsSet('sa_last','');renderHome();
 }
@@ -748,7 +800,8 @@ function togglePin(key){const [k,id]=key.split('|');const p=S.proj;
   saveProject();renderTop();renderSide()}
 $('#tabs').ondblclick=e=>{const b=e.target.closest('[data-id]');if(b)editScore(b.dataset.id)};
 async function removeScore(s){
-if(!await confirmDlg('Remove this PDF?',`"${s.name}" and its marks will be removed from the project.`,'Remove'))return;
+if(!await confirmDlg('Remove this PDF?',`"${s.name}" and its marks${recsOf(s.id).length?' and recordings':''} will be removed from the project.`,'Remove'))return;
+    dropRecs(r=>r.sid===s.id);
     for(const k in pageTimers)if(k.startsWith(S.proj.id+'__'+s.id+'__')){clearTimeout(pageTimers[k]);delete pageTimers[k]}
     for(const k of Object.keys(S.pages))if(k.startsWith(S.proj.id+'__'+s.id+'__')){delete S.pages[k];queueWrite('g:'+k,()=>S.store.deletePage(k))}
     if(S.maps[s.id]){const k=mapKey(s.id);delete S.maps[s.id];queueWrite('g:'+k,()=>S.store.deletePage(k))}
@@ -775,7 +828,7 @@ $('#addpdf2').onclick=()=>pickFiles(addFiles);
 const viewer=$('#viewer');
 viewer.addEventListener('dragover',e=>{if(S.proj){e.preventDefault();viewer.classList.add('drop')}});
 viewer.addEventListener('dragleave',()=>viewer.classList.remove('drop'));
-viewer.addEventListener('drop',e=>{e.preventDefault();viewer.classList.remove('drop');const fs=[...e.dataTransfer.files].filter(f=>/\.pdf$/i.test(f.name)||/pdf/.test(f.type));if(fs.length)addFiles(fs)});
+viewer.addEventListener('drop',e=>{e.preventDefault();viewer.classList.remove('drop');const fs=[...e.dataTransfer.files].filter(f=>/\.pdf$/i.test(f.name)||/pdf/.test(f.type));if(fs.length)return addFiles(fs);const au=[...e.dataTransfer.files].find(isAudio);if(au&&S.score)addRecording(au)});
 const MB=n=>(n/1048576).toFixed(1)+' MB';
 async function addFiles(fs){
   let last=null;
@@ -798,34 +851,31 @@ async function replaceFile(s,f){
 const pdfjs=window.pdfjsLib;
 if(pdfjs){try{pdfjs.GlobalWorkerOptions.workerSrc=new URL('pdf.worker.min.js',location.href).href}catch(e){}}
 let io=null,openSeq=0;
+const docJobs={};
+/* the PDF and its page sizes, or null when the file is not on this device */
+function loadDoc(s){if(S.docs[s.id])return Promise.resolve(S.docs[s.id]);return docJobs[s.id]=docJobs[s.id]||(async()=>{try{
+    loading('Opening '+s.name+'…');const src=await S.store.openFile(s.ref);if(!src){loading(null);return null}
+    const task=pdfjs.getDocument(src.url?{url:src.url}:{data:src.data});
+    task.onProgress=p=>{if(p.total)loading(`Opening ${s.name}… ${Math.round(p.loaded/p.total*100)}%`)};
+    const pdf=await task.promise,sizes=[];
+    for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i),v=pg.getViewport({scale:1});sizes.push([v.width,v.height]);if(i%10===0)loading(`Reading pages ${i} of ${pdf.numPages}…`)}
+    loading(null);return S.docs[s.id]={pdf,sizes,zoom:1}}finally{delete docJobs[s.id]}})()}
 async function openScore(id){
   const s=S.proj.scores.find(x=>x.id===id);if(!s)return;
   closeFigure();
   if(S.score){S.score.lastPage=S.curPage}
-  S.score=s;S.sel=null,S.more=[];S.mapCur=null;S.proj.lastScore=s.id;saveProject();
+  S.score=s;S.sel=null,S.more=[];S.mapCur=null;S.bsel=null;S.proj.lastScore=s.id;saveProject();
   renderTop();showEmpty(false);
   const seq=++openSeq;
   $('#pages').innerHTML='';
   if(!pdfjs){$('#pages').innerHTML='<p class="mute">The PDF library did not load. Check your connection and reload.</p>';return}
-  let d=S.docs[s.id];
-  if(!d){
-    loading('Opening '+s.name+'…');
-    try{
-      const src=await S.store.openFile(s.ref);
-      if(!src){loading(null);if(seq===openSeq)missingFile(s);return}
-      const task=pdfjs.getDocument(src.url?{url:src.url}:{data:src.data});
-      task.onProgress=p=>{if(p.total)loading(`Opening ${s.name}… ${Math.round(p.loaded/p.total*100)}%`)};
-      const pdf=await task.promise;
-      const sizes=[];
-      for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i);const v=pg.getViewport({scale:1});sizes.push([v.width,v.height]);
-        if(i%10===0)loading(`Reading pages ${i} of ${pdf.numPages}…`)}
-      d=S.docs[s.id]={pdf,sizes,zoom:1};
-    }catch(e){loading(null);if(seq===openSeq)$('#pages').innerHTML=`<p class="mute">Could not open this PDF: ${esc(e&&e.message||e)}</p>`;return}
-    loading(null);
-  }
+  let d;
+  try{d=await loadDoc(s)}catch(e){loading(null);if(seq===openSeq)$('#pages').innerHTML=`<p class="mute">Could not open this PDF: ${esc(e&&e.message||e)}</p>`;return}
+  if(!d){if(seq===openSeq)missingFile(s);return}
   if(seq!==openSeq)return;
+  if(mapOf(s.id)&&!mapOf(s.id).sizes){mapOf(s.id).sizes=d.sizes;saveMap(s.id)}
   buildPages(s.lastPage||1);
-  if(S.tool==='bar'&&!mapOf(s.id))setTool('sel');mapChanged();redrawAll();renderInsp();$('#mgrp').hidden=!mapOf(s.id);updatePageNum();if(S.side==='meas'||S.side==='toc')renderSide();
+  if((S.tool==='bar'||S.tool==='msr')&&!mapOf(s.id))setTool('sel');mapChanged();redrawAll();renderInsp();$('#mgrp').hidden=!mapOf(s.id);updatePageNum();if(S.side==='meas'||S.side==='toc')renderSide();
 }
 function missingFile(s){
   $('#pages').innerHTML=`<div class="dlg" style="margin:40px auto"><h3>PDF not on this device</h3><p class="mute">"${esc(s.name)}" was uploaded on another device, so the file is not stored here. Your marks are safe. Choose the same PDF to view them.</p><div class="btns"><button class="pri" id="relink">Choose PDF</button></div></div>`;
@@ -934,7 +984,7 @@ async function renderCanvas(i){
 }
 function releaseCanvas(i){const el=pageEl(i);if(!el)return;const cv=el.querySelector('canvas');if(rendering[i])try{rendering[i].cancel()}catch(e){};cv.width=0;cv.height=0;cv.dataset.k=''}
 const pageEl=i=>document.querySelector(`.pgw[data-i="${i}"]`);
-function scrollToPage(i,y=0,smooth=true){const el=pageEl(i);if(!el)return;viewer.scrollTo({top:el.offsetTop+y*S.scale-(y?90:16),behavior:smooth?'smooth':'auto'})}
+function scrollToPage(i,y=0,smooth=true){unfollow();const el=pageEl(i);if(!el)return;viewer.scrollTo({top:el.offsetTop+y*S.scale-(y?90:16),behavior:smooth?'smooth':'auto'})}
 function updatePageNum(){
   if(!S.score||!S.docs[S.score.id])return;
   const top=viewer.scrollTop+viewer.clientHeight*.3;let cur=1;
@@ -1051,7 +1101,7 @@ function markSVG(m){
       const ly=r1(m.y-fs*.3),ext=m.ext>0?`<line class="hit ext-hit" x1="${m.x}" y1="${ly}" x2="${r1(m.x+m.ext)}" y2="${ly}" stroke-width="8"/><line class="ext" x1="${m.x}" y1="${ly}" x2="${r1(m.x+m.ext)}" y2="${ly}" stroke="${c}" stroke-width="${r1(Math.max(.6,fs*.07))}" stroke-dasharray="${r1(fs*.35)} ${r1(fs*.3)}"/>`:'';
       const hd=cls&&selAll().length===1?`<circle class="handle" data-h="ext" cx="${r1(m.x+(m.ext||fs*String(lines[0]).length*.55+8))}" cy="${ly}" r="3.2"><title>Drag for a dashed line</title></circle>`:'';
       return`<g class="mk txt${cls}${dimc(m)}" data-id="${id}"><text class="rl" x="${m.x}" y="${m.y}" font-size="${fs}" fill="${c}" stroke-width="${r1(fs*.3)}">${lines.map((l,k)=>`<tspan x="${m.x}" dy="${k?r1(fs*1.2):0}">${esc(l)||' '}</tspan>`).join('')}</text>${ext}${hd}</g>`}
-    case'note':return`<g class="mk note${cls}${dimc(m)}" data-id="${id}"><title>${esc((m.measures?'mm. '+m.measures+': ':'')+(m.text||''))}</title><circle cx="${m.x}" cy="${m.y}" r="12" fill="transparent"/><path d="M${m.x-6} ${m.y-7}h12v9l-4 4h-8z" fill="${c}" stroke="#fff" stroke-width="1.2"/>${m.measures?`<text x="${m.x+9}" y="${m.y+3}" font-size="7.5" fill="${c}" stroke-width="2.4">mm. ${esc(m.measures)}</text>`:''}</g>`;
+    case'note':return`<g class="mk note${cls}${dimc(m)}" data-id="${id}"><title>${esc(([m.measures&&'mm. '+m.measures,m.ins].filter(Boolean).join(', ')||'Note')+': '+(m.text||''))}</title><circle cx="${m.x}" cy="${m.y}" r="12" fill="transparent"/><path d="M${m.x-6} ${m.y-7}h12v9l-4 4h-8z" fill="${c}" stroke="#fff" stroke-width="1.2"/>${m.measures?`<text x="${m.x+9}" y="${m.y+3}" font-size="7.5" fill="${c}" stroke-width="2.4">mm. ${esc(m.measures)}</text>`:''}</g>`;
   }
   return'';
 }
@@ -1059,23 +1109,27 @@ let inspOn=false;
 const TYPE_NAME={shp:'Shape',hl:'Highlight',pen:'Pen line',box:'Box',sec:'Section mark',rn:'Numeral',txt:'Text',note:'Note'};
 function shapeSVG(m,c,hit){const w=m.w||1.6,x=Math.min(m.x1,m.x2),y=Math.min(m.y1,m.y2),W=Math.abs(m.x2-m.x1),H=Math.abs(m.y2-m.y1),op=m.open||'';let el;
   if(m.kind==='fill')return`<rect class="boxr" x="${x}" y="${y}" width="${r1(W)}" height="${r1(H)}" style="fill:${c}"/>`;
-  if(m.kind==='ellipse'){if(op){const cx=op==='r'?r1(x+W):x;el=a=>`<path ${a} fill="none" d="M${cx} ${y}A${r1(W)} ${r1(H/2)} 0 0 ${op==='r'?0:1} ${cx} ${r1(y+H)}"/>`}
+  if(m.kind==='ellipse'&&op!=='b'){if(op){const cx=op==='r'?r1(x+W):x;el=a=>`<path ${a} fill="none" d="M${cx} ${y}A${r1(W)} ${r1(H/2)} 0 0 ${op==='r'?0:1} ${cx} ${r1(y+H)}"/>`}
     else el=a=>`<ellipse ${a} cx="${r1(x+W/2)}" cy="${r1(y+H/2)}" rx="${r1(W/2)}" ry="${r1(H/2)}"/>`}
   else if(m.kind==='arrow'||m.kind==='line'){const L=Math.hypot(m.x2-m.x1,m.y2-m.y1)||1,ux=(m.x2-m.x1)/L,uy=(m.y2-m.y1)/L,hs=Math.max(5,w*3.6);
     const bx=m.kind==='arrow'?m.x2-ux*hs*.8:m.x2,by=m.kind==='arrow'?m.y2-uy*hs*.8:m.y2;
     const head=m.kind==='arrow'?`<path class="ah" d="M${r1(m.x2)} ${r1(m.y2)}L${r1(m.x2-ux*hs-uy*hs*.5)} ${r1(m.y2-uy*hs+ux*hs*.5)}L${r1(m.x2-ux*hs+uy*hs*.5)} ${r1(m.y2-uy*hs-ux*hs*.5)}Z" fill="${c}"/>`:'';
     el=a=>`<line ${a} x1="${m.x1}" y1="${m.y1}" x2="${r1(bx)}" y2="${r1(by)}"/>`;return(hit?el(`class="hit" stroke-width="${Math.max(10,w+8)}"`):'')+el(`stroke="${c}" stroke-width="${w}"`)+head}
+  else if(m.kind==='bracket'){const x2=r1(x+W),y2=r1(y+H);el=a=>`<path ${a} fill="none" stroke-linejoin="round" d="${op==='l'||op==='b'?`M${x} ${y}`:`M${x} ${y2}V${y}`}H${x2}${op==='r'||op==='b'?'':`V${y2}`}"/>`}
+  else if(op==='b'){const x2=r1(x+W),y2=r1(y+H);el=a=>`<path ${a} fill="none" d="M${x} ${y}H${x2}M${x} ${y2}H${x2}"/>`}
   else if(op){const x2=r1(x+W),y2=r1(y+H);el=a=>`<path ${a} fill="none" stroke-linejoin="round" d="${op==='r'?`M${x2} ${y}H${x}V${y2}H${x2}`:`M${x} ${y}H${x2}V${y2}H${x}`}"/>`}
   else el=a=>`<rect ${a} x="${x}" y="${y}" width="${r1(W)}" height="${r1(H)}" rx="1.5"/>`;
   return(hit?el(`class="hit" stroke-width="${Math.max(10,w+8)}"`):'')+el(`stroke="${c}" stroke-width="${w}"`)}
-function resizeHandles(m){const pts=(m.kind==='arrow'||m.kind==='line')?[['x1','y1'],['x2','y2']]:[['x1','y1'],['x2','y1'],['x1','y2'],['x2','y2']];
-  return pts.map(([a,b])=>`<circle class="handle rs" data-h="${a}${b}" cx="${m[a]}" cy="${m[b]}" r="3.4"/>`).join('')}
-function rszApply(d,p){const m=clone(d.orig);m[d.h.slice(0,2)]=p[0];m[d.h.slice(2)]=p[1];return m}
+const boxHandles=m=>{const x=(m.x1+m.x2)/2,y=(m.y1+m.y2)/2,c=(a,b)=>(a==='x1')===(m.x1<=m.x2)===((b==='y1')===(m.y1<=m.y2))?'':'ne';return[['x1y1',m.x1,m.y1,c('x1','y1')],['x2y1',m.x2,m.y1,c('x2','y1')],['x1y2',m.x1,m.y2,c('x1','y2')],['x2y2',m.x2,m.y2,c('x2','y2')],['x1',m.x1,y,'ew'],['x2',m.x2,y,'ew'],['y1',x,m.y1,'ns'],['y2',x,m.y2,'ns']]};
+function resizeHandles(m){const q=(m.kind==='arrow'||m.kind==='line')?[['x1y1',m.x1,m.y1,''],['x2y2',m.x2,m.y2,'']]:boxHandles(m);
+  return q.map(([h,x,y,k])=>`<circle class="handle rs ${k}" data-h="${h}" cx="${r1(x)}" cy="${r1(y)}" r="3.4"/>`).join('')}
+function rszApply(d,p){const m=clone(d.orig);for(const k of d.h.match(/[xy][12]/g))m[k]=k[0]==='x'?p[0]:p[1];return m}
 function migrateMarks(a){return(a||[]).map(m=>{if(!m)return m;
   if(m.type==='box')return{id:m.id,layer:m.layer,color:m.color,type:'shp',kind:'fill',w:1.6,x1:m.x,y1:m.y,x2:r1(m.x+m.w),y2:r1(m.y+m.h)};
   if(m.type==='sec'&&m.sv!==2)return{...m,level:[0,1,2,4][m.level??1]??1,sv:2};return m})}
 function renderInsp(){
   if(S.tool==='bar'){inspOn=true;return mapBar()}
+  if(S.bsel&&mapped()){inspOn=true;return bselBar()}
   const el=$('#insp');const m=S.sel&&S.score&&findMark(S.sel.i,S.sel.id);
   inspOn=!!m;el.hidden=!m;if(!m){el.innerHTML='';return}
   const p=S.proj;const N=selAll().length;
@@ -1085,21 +1139,24 @@ function renderInsp(){
   const lay=`<select data-ilay>${p.layers.map(l=>`<option value="${esc(l.id)}"${l.id===m.layer?' selected':''}>${esc(l.name)}</option>`).join('')}</select>`;
   let extra='';
   if(m.type==='rn'||m.type==='txt')extra=`<select data-isize>${SIZE_OPTS.map(o=>`<option value="${o.v}"${String(m.size||11)===o.v?' selected':''}>${o.t}</option>`).join('')}</select>`;
-  if(m.type==='sec')extra=`<select data-ilev>${SECL.map(l=>l.n).map((n,k)=>`<option value="${k}"${(m.level??1)===k?' selected':''}>${n}</option>`).join('')}</select>`;
+  if(m.type==='sec')extra=(mapped()&&secSpan(S.score.id,S.sel.i,m)?`<label class="small">mm. <input data-irange class="rgi" value="${esc(spanText(S.score.id,secSpan(S.score.id,S.sel.i,m)))}" aria-label="Measures" data-tip="Measures: type one, or a range such as 41-56"></label>`:'')+`<select data-ilev>${SECL.map(l=>l.n).map((n,k)=>`<option value="${k}"${(m.level??1)===k?' selected':''}>${n}</option>`).join('')}</select>`;
   if(m.type==='hl'||m.type==='pen'){const ws=m.type==='hl'?[[6,'Thin'],[14,'Medium'],[24,'Thick'],[36,'Wide']]:[[.7,'Thin'],[1.4,'Medium'],[2.4,'Thick'],[3.6,'Heavy']];
     extra=`<select data-iw>${ws.map(([v,n])=>`<option value="${v}"${Math.abs(m.w-v)<.01?' selected':''}>${n}</option>`).join('')}${ws.some(([v])=>Math.abs(m.w-v)<.01)?'':`<option selected value="${m.w}">Custom</option>`}</select>`}
   if(m.type==='shp'){const ws=[[.8,'Thin'],[1.6,'Medium'],[2.6,'Thick'],[4,'Heavy']];
-    extra=`<select data-ikind>${[['rect','Box'],['fill','Shaded box'],['ellipse','Circle'],['arrow','Arrow'],['line','Line']].map(([v,n])=>`<option value="${v}"${m.kind===v?' selected':''}>${n}</option>`).join('')}</select><select data-iw>${ws.map(([v,n])=>`<option value="${v}"${Math.abs(m.w-v)<.01?' selected':''}>${n}</option>`).join('')}${ws.some(([v])=>Math.abs(m.w-v)<.01)?'':`<option selected value="${m.w}">Custom</option>`}</select>${m.kind==='rect'||m.kind==='ellipse'?`<select data-iopen>${[['','Closed'],['r','Open right'],['l','Open left']].map(([v,n])=>`<option value="${v}"${(m.open||'')===v?' selected':''}>${n}</option>`).join('')}</select>`:''}`}
+    extra=`<select data-ikind>${[['rect','Box'],['fill','Shaded box'],['ellipse','Circle'],['bracket','Bracket'],['arrow','Arrow'],['line','Line']].map(([v,n])=>`<option value="${v}"${m.kind===v?' selected':''}>${n}</option>`).join('')}</select><select data-iw>${ws.map(([v,n])=>`<option value="${v}"${Math.abs(m.w-v)<.01?' selected':''}>${n}</option>`).join('')}${ws.some(([v])=>Math.abs(m.w-v)<.01)?'':`<option selected value="${m.w}">Custom</option>`}</select>${m.kind==='rect'||m.kind==='ellipse'?`<select data-iopen>${[['','Closed'],['r','Open right'],['l','Open left']].map(([v,n])=>`<option value="${v}"${(m.open||'')===v?' selected':''}>${n}</option>`).join('')}</select>`:''}`}
+  if(mapped()&&['shp','hl','pen','rn','txt'].includes(m.type)){const sid=S.score.id,pg=S.sel.i,v=coverOf(sid,[{page:pg,m}]);if(v){extra=`<span class="small" data-tip="Measures it covers">${mmText(rangeText(sid,v.a,v.b))}</span>`+(Object.keys(v.st).some(r=>rowsOf(sid,+r).length)?insButton(sid,v.st):'')+extra;ensureRows(sid,[pg]).then(ok=>{if(ok&&S.sel&&S.sel.id===m.id)renderInsp()})}}
+  if(AREA[m.type]&&cmpMany(m.color))extra+=`<button data-cmp1="${esc(m.color)}" data-tip="Compare: see every passage in this color, lined up">Compare</button>`;
   const canEdit=['rn','txt','sec','note'].includes(m.type);
   el.innerHTML=`<b>${TYPE_NAME[m.type]||'Mark'}</b>${sw}<label class="small mute" style="margin-left:4px">Layer</label>${lay}${extra}${canEdit?'<button data-iedit>Edit…</button>':''}<button class="del" data-idel>Delete</button><button class="ghost" data-iclose title="Done (Esc)">✕</button>`;
 }
-function inspSet(fn){const g=byPage(selAll());for(const pg in g)mutate(+pg,a=>a.map(x=>g[pg].has(x.id)?fn({...x}):x))}
+function inspSet(fn){const g=byPage(selAll());asOne(()=>{for(const pg in g)mutate(+pg,a=>a.map(x=>g[pg].has(x.id)?fn({...x}):x))})}
 $('#insp').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!S.sel)return;const {i,id}=S.sel;const m=findMark(i,id);if(!m)return;
   if(t.dataset.ic){inspSet(x=>(x.color=t.dataset.ic,x));return}
-  if(t.hasAttribute('data-idel')){const g=byPage(selAll());S.sel=null,S.more=[];for(const pg in g)mutate(+pg,a=>a.filter(x=>!g[pg].has(x.id)));return}
+  if(t.hasAttribute('data-idel')){const g=byPage(selAll());S.sel=null,S.more=[];asOne(()=>{for(const pg in g)mutate(+pg,a=>a.filter(x=>!g[pg].has(x.id)))});return}
   if(t.hasAttribute('data-iclose')){S.sel=null,S.more=[];redrawAll();return}
   if(t.hasAttribute('data-iedit')){if(m.type==='rn')editNumeral(i,m);else if(m.type==='txt')editText(i,m);else if(m.type==='sec')editSection(i,m);else openNote(i,id)}});
 $('#insp').addEventListener('change',e=>{const t=e.target;if(!S.sel)return;
+  if(t.hasAttribute('data-irange')){const {i,id}=S.sel,sid=S.score.id,m=findMark(i,id),v=m&&secSpan(sid,i,m),q=v&&parseSpan(sid,t.value,v.a);if(q)commitSec(sid,i,m,moveSec(sid,i,m,q.a,q.b));renderInsp();return}
   if(t.hasAttribute('data-ilay')&&t.value)inspSet(x=>(x.layer=t.value,x));
   else if(t.hasAttribute('data-isize'))inspSet(x=>(x.size=+t.value,x));
   else if(t.hasAttribute('data-ilev'))inspSet(x=>(x.level=+t.value,x));
@@ -1111,7 +1168,7 @@ function drawPage(i){
   if(S.sel?S.sel.i===i:inspOn)setTimeout(renderInsp,0);
   const svg=el.querySelector('svg');
   if(ghost&&ghost.ownerSVGElement===svg)ghost=null;
-  svg.innerHTML=mapSVG(i)+marksOf(i).filter(m=>visibleLayer(m.layer)).map(markSVG).join('');
+  svg.innerHTML=mapSVG(i)+marksOf(i).filter(m=>visibleLayer(m.layer)).map(markSVG).join('')+(S.bsel?`<g class="bs">${bselSVG(i)}</g>`:'');
   for(const g of svg.querySelectorAll('.rn,.txt'))fitRn(g);
   for(const g of svg.querySelectorAll('.sec'))fitSec(g);
 }
@@ -1127,10 +1184,12 @@ function redrawAll(){if(!S.score||!S.docs[S.score.id])return;for(let i=1;i<=S.do
 
 /* ---------- editing model ---------- */
 function setMarks(sid,i,arr){const mv=a=>JSON.stringify((a||[]).filter(m=>m.type==='sec'&&(m.level??1)===0)),ch=mapOf(sid)&&mv(S.pages[pk(sid,i)])!==mv(arr);S.pages[pk(sid,i)]=arr;if(ch){mapChanged();if(S.score&&S.score.id===sid)redrawAll()}if(S.score&&S.score.id===sid)drawPage(i);savePage(sid,i)}
-function mutate(i,fn){
-  const sid=S.score.id,before=clone(marksOf(i)),after=fn(clone(before));
+let hg=0,hgN=0;const asOne=fn=>{if(hg)return fn();hg=++hgN;try{return fn()}finally{hg=0}};
+const mutate=(i,fn)=>mutateIn(S.score.id,i,fn);
+function mutateIn(sid,i,fn){
+  const before=clone(marksOf(i,sid)),after=fn(clone(before));
   if(JSON.stringify(before)===JSON.stringify(after))return;
-  S.undo.push({sid,i,before,after});if(S.undo.length>200)S.undo.shift();S.redo=[];
+  S.undo.push({sid,i,before,after,...(hg?{g:hg}:{})});if(S.undo.length>200)S.undo.shift();S.redo=[];
   setMarks(sid,i,after);renderSideSoon();
   if(before.some(m=>m.ref)||after.some(m=>m.ref))syncLinks();
 }
@@ -1139,9 +1198,11 @@ function syncLinks(){
   if(JSON.stringify(links)!==JSON.stringify(S.proj.links||[])){S.proj.links=links;saveProject()}
 }
 async function histStep(from,to,key){
-  const h=from.pop();if(!h)return;to.push(h);
+  if(R.tap)return;const h=from.pop();if(!h)return;to.push(h);
+  if(h.rec){const r=recBy(h.rec);if(!r)return;r.taps=clone(h[key]);saveProject();if(!S.score||S.score.id!==h.sid)await openScore(h.sid);R.pass=null;renderRec();return}
+  S.bsel=null;if(h.g)while(from.length&&from[from.length-1].g===h.g){const q=from.pop();to.push(q);setMarks(q.sid,q.i,clone(q[key]))}
   if(!S.score||S.score.id!==h.sid){await openScore(h.sid)}
-  if(h.map)setLines(h.sid,h.i,clone(h[key]));else setMarks(h.sid,h.i,clone(h[key]));S.sel=null,S.more=[];renderSideSoon();
+  if(h.map)setLines(h.sid,h.i,clone(h[key]));else setMarks(h.sid,h.i,clone(h[key]));S.sel=null,S.more=[];drawBsel();renderInsp();renderSideSoon();
   if(Math.abs(S.curPage-h.i)>1)scrollToPage(h.i);
 }
 $('#undo').onclick=()=>histStep(S.undo,S.redo,'before');
@@ -1162,20 +1223,20 @@ function byPage(list){const g={};for(const x of list)(g[x.i]=g[x.i]||new Set()).
 function findMark(i,id){return marksOf(i).find(m=>m.id===id)}
 function markAnchor(m){if(m.pts){let x=1e9,y=1e9;for(const p of m.pts){x=Math.min(x,p[0]);y=Math.min(y,p[1])}return[x,y]}if(m.type==='sec')return[m.x,m.y1];if(m.type==='shp')return[Math.min(m.x1,m.x2),Math.min(m.y1,m.y2)];return[m.x,m.y]}
 function copyMark(cut,quiet){const list=selAll();const ms=list.map(x=>({i:x.i,m:findMark(x.i,x.id)})).filter(x=>x.m);if(!ms.length)return;
-  S.clip={items:ms.map(x=>({i:x.i,m:clone(x.m)})),sid:S.score.id,i:list[0].i};lsSet('sa_clip',JSON.stringify(S.clip));
-  if(cut){const g=byPage(list);S.sel=null,S.more=[];for(const pg in g)mutate(+pg,a=>a.filter(x=>!g[pg].has(x.id)))}else if(!quiet)flashMsg(ms.length>1?`Copied ${ms.length} marks`:'Copied')}
-function pasteMark(dup){const c=S.clip;if(!c||!S.score)return;const items=(c.items||[{i:c.i,m:c.m}]).map(x=>({i:x.i,m:migrateMarks([clone(x.m)])[0]}));
+  S.clip={items:ms.map(x=>{const v=x.m.type==='sec'&&secSpan(S.score.id,x.i,x.m);return{i:x.i,m:clone(x.m),...(v&&v.b!=null?{len:v.b-v.a}:{})}}),sid:S.score.id,i:list[0].i};lsSet('sa_clip',JSON.stringify(S.clip));
+  if(cut){const g=byPage(list);S.sel=null,S.more=[];asOne(()=>{for(const pg in g)mutate(+pg,a=>a.filter(x=>!g[pg].has(x.id)))})}else if(!quiet)flashMsg(ms.length>1?`Copied ${ms.length} marks`:'Copied')}
+function pasteMark(dup){const c=S.clip;if(!c||!S.score)return;if(c.psg)return pastePassage();const items=(c.items||[{i:c.i,m:c.m}]).map(x=>({i:x.i,len:x.len,m:migrateMarks([clone(x.m)])[0]}));
   let ax0=1e9,ay0=1e9;for(const x of items){const a=markAnchor(x.m);ax0=Math.min(ax0,a[0]);ay0=Math.min(ay0,a[1])}
   let i=S.curPage,dx=12,dy=12;
   if(!dup&&hoverPt){i=hoverPt.i;dx=hoverPt.p[0]-ax0;dy=hoverPt.p[1]-ay0}
   else if(!dup&&!(c.sid===S.score.id&&c.i===i)){dx=0;dy=0}
   else if(dup&&S.sel)i=S.sel.i;
-  const add=items.map(x=>{const m=x.m;m.id='m_'+uid();if(!S.proj.layers.some(l=>l.id===m.layer))m.layer=S.layer;moveMark(m,r1(dx),r1(dy));return m});
-  c.items=add.map(m=>({i,m:clone(m)}));c.i=i;c.sid=S.score.id;
+  const add=items.map(x=>{const m=x.m;m.id='m_'+uid();delete m.pid;delete m.to;delete m.bx;delete m.dy;delete m.ak;if(!S.proj.layers.some(l=>l.id===m.layer))m.layer=S.layer;moveMark(m,r1(dx),r1(dy));if(x.len!=null){const v=secSpan(S.score.id,i,m);if(v)m.to=toPoint(S.score.id,Math.min(strips(S.score.id).length-1,v.a+x.len))}return m});
+  c.items=add.map((m,k)=>({i,len:items[k].len,m:clone(m)}));c.i=i;c.sid=S.score.id;
   mutate(i,a=>a.concat(add));if(S.tool!=='sel')setTool('sel');S.sel={i,id:add[0].id};S.more=add.slice(1).map(m=>({i,id:m.id}));drawAllSel()}
 function moveMark(m,dx,dy){
   if(m.pts)m.pts=m.pts.map(p=>[r1(p[0]+dx),r1(p[1]+dy)]);
-  if(m.type==='shp'){m.x1=r1(m.x1+dx);m.x2=r1(m.x2+dx);m.y1=r1(m.y1+dy);m.y2=r1(m.y2+dy)}
+  if(m.type==='shp'){if(m.bx)m.bx=[r1(m.bx[0]+dx),r1(m.bx[1]+dy),r1(m.bx[2]+dx),r1(m.bx[3]+dy)];m.x1=r1(m.x1+dx);m.x2=r1(m.x2+dx);m.y1=r1(m.y1+dy);m.y2=r1(m.y2+dy)}
   else if(m.type==='sec'){m.x=r1(m.x+dx);m.y1=r1(m.y1+dy);m.y2=r1(m.y2+dy)}
   else if('x' in m){m.x=r1(m.x+dx);m.y=r1(m.y+dy)}
 }
@@ -1188,10 +1249,17 @@ $('#pages').addEventListener('pointerdown',e=>{
   if(t==='bar'){e.preventDefault();return barClick(i,p,e,svg)}
   const mk=e.target.closest('.mk');const mid=mk&&mk.dataset.id;
   if(mk&&mk.classList.contains('note')&&t!=='sel'&&t!=='erase'){e.preventDefault();return openNote(i,mid)}
-  if(t==='sel'&&mid&&/^x[12]y[12]$/.test(e.target.dataset.h||'')){e.preventDefault();drag={k:'rsz',i,svg,id:mid,h:e.target.dataset.h,orig:clone(findMark(i,mid))};svg.setPointerCapture(e.pointerId);return}
+  const ph=e.target.closest('[data-ph]');if(ph&&S.bsel&&(t==='sel'||t==='msr')){e.preventDefault();const [id,h]=ph.dataset.ph.split('|');return freeDown(e,svg,h,id)}
+  const bh=e.target.closest('[data-bh]');if(bh&&S.bsel&&(t==='sel'||t==='msr')){e.preventDefault();return barsDown(e,svg,bh.dataset.bh)}
+  if(t==='msr'){e.preventDefault();return barsDown(e,svg)}
+  if(t==='sel'&&mid&&/^(x[12])?(y[12])?$/.test(e.target.dataset.h||'-')){e.preventDefault();drag={k:'rsz',i,svg,id:mid,h:e.target.dataset.h,orig:clone(findMark(i,mid))};svg.setPointerCapture(e.pointerId);return}
   if((t==='rn'||t==='txt')&&mid){const m=findMark(i,mid);if(m&&m.type===t){e.preventDefault();if(IL){commitInline();closeInline()}return editInline(i,m)}}
   if(t==='sel'&&e.target.dataset.h==='ext'&&mid){e.preventDefault();drag={k:'ext',i,svg,id:mid,orig:clone(findMark(i,mid))};svg.setPointerCapture(e.pointerId);return}
   if(t==='sel'){
+    if(S.bsel&&(e.metaKey||e.ctrlKey||e.altKey)){const h=ptStrip(e,.03);if(h){e.preventDefault();return toggleStaff(h)}}
+    const pm=mid&&findMark(i,mid);
+    if(pm&&isPart(pm)&&!e.shiftKey){e.preventDefault();if(S.bsel&&S.bsel.pid===pm.pid&&(e.metaKey||e.ctrlKey||e.altKey)){const h=ptStrip(e,.03);if(h)toggleStaff(h);return}if(passageRange(S.score.id,pm.pid)){const had=!!S.sel;if(!S.bsel||S.bsel.pid!==pm.pid)pickPassage(S.score.id,pm.pid);if(had)redrawAll();if(S.bsel)freeDown(e,svg,null,mid);return}}
+    clearBsel();
     if(!mid){if(S.sel&&!e.shiftKey){S.sel=null,S.more=[];redrawAll()}return}
     e.preventDefault();
     if(e.shiftKey){if(isSel(mid)){const rest=selAll().filter(x=>x.id!==mid);S.sel=rest[0]||null;S.more=rest.slice(1)}else{if(S.sel)S.more=[...selAll()];S.sel={i,id:mid}}drawAllSel();return}
@@ -1235,6 +1303,8 @@ $('#pages').addEventListener('pointermove',e=>{
     if(e.shiftKey){const a=drag.pts[0];const dx=Math.abs(p[0]-a[0]),dy=Math.abs(p[1]-a[1]);drag.pts=[a,dx>=dy?[p[0],a[1]]:[a[0],p[1]]];drag.straight=true}
     else for(const ev of evs)drag.pts.push(svgPt(drag.svg,ev));
     drag.path.setAttribute('d',pathD(drag.pts))}
+  else if(drag.k==='bars')barsMove(e);
+  else if(drag.k==='free')freeMove(e);
   else if(drag.k==='mline'){drag.cur=p;const a=drag.start;drag.tmp.innerHTML=`<rect class="ml q cur" x="${Math.min(a[0],p[0])}" y="${Math.min(a[1],p[1])}" width="${Math.abs(p[0]-a[0])}" height="${Math.abs(p[1]-a[1])}"/>`}
   else if(drag.k==='box'||drag.k==='sec'||drag.k==='rn'){drag.cur=p;updTemp()}
   else if(drag.k==='shp'){let q=p;if(e.shiftKey){const a=drag.start,dx=p[0]-a[0],dy=p[1]-a[1];const k=S.shape||'rect';
@@ -1261,6 +1331,8 @@ async function endDrag(e){
   const d=drag;if(!d)return;drag=null;
   try{d.svg.releasePointerCapture(e.pointerId)}catch(x){}
   if(d.k==='mline')return endLine(d);
+  if(d.k==='bars')return barsUp(d);
+  if(d.k==='free'){if(d.moved)commitFree(S.score.id,d.all[d.id].m.pid,d.cur);return}
   const tk=tcKey();const base={id:'m_'+uid(),layer:layerFor(S.tool,S.tc[tk]),color:S.tc[tk]};
   if(d.k==='stroke'){d.tmp.remove();let pts=d.pts;
     if(!d.straight)pts=simplify(pts,S.tool==='hl'?.8:.35);
@@ -1271,20 +1343,23 @@ async function endDrag(e){
   else if(d.k==='shp'){d.tmp.remove();const a=d.start,b=d.cur;if(Math.hypot(b[0]-a[0],b[1]-a[1])<4)return;
     const kind=S.shape||'rect',op=(kind==='rect'||kind==='ellipse')&&S.shapeOpen?{open:S.shapeOpen}:{};mutate(d.i,arr=>arr.concat({...base,type:'shp',kind,w:S.tw.shp,x1:a[0],y1:a[1],x2:r1(b[0]),y2:r1(b[1]),...op}))}
   else if(d.k==='sec'){let y2=d.cur[1];if(y2-d.start[1]<12)y2=d.start[1]+90;
-    const v=await secDialog('Section mark','',S.secLevel??1,false);
+    const sid=S.score.id,m0={x:d.start[0],y1:d.start[1],y2:r1(y2)},sp=mapped()?secSpan(sid,d.i,m0):null,was=spanText(sid,sp);
+    const v=await secDialog('Section mark','',S.secLevel??1,false,was);
     d.tmp.remove();if(!v)return;S.secLevel=+v.level;
-    mutate(d.i,arr=>arr.concat({...base,type:'sec',sv:2,level:+v.level,x:d.start[0],y1:d.start[1],y2:r1(y2),label:v.label.trim()||'Section'}))}
+    const m={...base,type:'sec',sv:2,level:+v.level,...m0,label:v.label.trim()||'Section'},q=was&&v.mm.trim()!==was?parseSpan(sid,v.mm,sp.a):null,n=q?moveSec(sid,d.i,m,q.a,q.b):{page:d.i,m};
+    mutate(n.page,arr=>arr.concat(n.m));if(n.page!==d.i)scrollToPage(n.page,Math.max(1,n.m.y1-60))}
   else if(d.k==='rn'){d.tmp.remove();const ext=d.cur[0]-d.start[0];openInline(d.i,d.start,ext>10?r1(ext):0,false,{kind:d.kind||'rn'})}
   else if(d.k==='rsz'){const m=rszApply(d,svgPt(d.svg,e));if(Math.abs(m.x2-m.x1)+Math.abs(m.y2-m.y1)<3){drawPage(d.i);return}mutate(d.i,arr=>arr.map(x=>x.id===d.id?m:x))}
   else if(d.k==='ext'){const p=svgPt(d.svg,e);const ext=r1(Math.max(0,p[0]-d.orig.x));mutate(d.i,arr=>arr.map(m=>m.id===d.id?{...m,ext:ext<4?0:ext}:m))}
   else if(d.k==='move'){
     if(!d.moved){drawPage(d.i);const m=findMark(d.i,d.id);if(m&&d.solo&&(m.type==='rn'||m.type==='txt'||(m.type==='sec'&&d.lab)))editInline(d.i,m);return}
     const p=svgPt(d.svg,e),dx=p[0]-d.start[0],dy=p[1]-d.start[1];
-    const ids=new Set((d.grp||[]).map(x=>x.id).concat(d.id));mutate(d.i,arr=>arr.map(m=>{if(ids.has(m.id))moveMark(m,dx,dy);return m}))}
-  else if(d.k==='erase'){if(!d.hit.size)return;const ids=d.hit;mutate(d.i,arr=>arr.filter(m=>!ids.has(m.id)))}
+    const ids=new Set((d.grp||[]).map(x=>x.id).concat(d.id));mutate(d.i,arr=>arr.map(m=>{if(!ids.has(m.id))return m;const o=clone(m);moveMark(m,dx,dy);return fixSec(S.score.id,d.i,o,m)}))}
+  else if(d.k==='erase'){if(!d.hit.size)return;const ids=d.hit,sid=S.score.id,ps=new Set(marksOf(d.i).filter(m=>ids.has(m.id)&&isPart(m)).map(m=>m.pid)),pgs=new Set([d.i]);for(const q of ps)for(const o of passage(sid,q))pgs.add(o.page);
+    asOne(()=>{for(const pg of pgs)mutate(pg,arr=>arr.filter(m=>!ids.has(m.id)&&!(isPart(m)&&ps.has(m.pid))))})}
 }
 $('#pages').addEventListener('pointerup',endDrag);
-$('#pages').addEventListener('pointercancel',e=>{if(drag&&drag.tmp)drag.tmp.remove();if(drag)drawPage(drag.i);drag=null});
+$('#pages').addEventListener('pointercancel',e=>{if(drag&&drag.tmp)drag.tmp.remove();if(drag&&drag.k==='bars'&&drag.was){S.bsel=drag.was;drawBsel()}if(drag&&drag.k==='free'){drag=null;redrawAll();return}if(drag)drawPage(drag.i);drag=null});
 $('#pages').addEventListener('dblclick',e=>{
   const mk=e.target.closest('.mk');const svg=e.target.closest('svg[data-i]');if(!mk||!svg)return;
   const i=+svg.dataset.i,m=findMark(i,mk.dataset.id);if(!m)return;
@@ -1303,7 +1378,7 @@ const SECL=[
  {n:'Idea / sub-phrase',fs:7.2,sw:1.4,s:['Basic idea','Contrasting idea','Cadential idea','Sub-phrase']},
  {n:'Motive / fragment',fs:6.8,sw:1.1,s:['Motive','Fragment','Liquidation']}];
 const LEVEL_FIELD=v=>({id:'level',label:'Level',type:'select',value:String(v),options:SECL.map((l,k)=>({v:String(k),t:l.n}))});
-function secDialog(title,label,level,del){const pr=dialog({title,fields:[{id:'label',label:'Label',value:label||'',ph:'Exposition'},LEVEL_FIELD(level)],ok:del?'Save':'Add',del:del?'Delete':null});
+function secDialog(title,label,level,del,range){const pr=dialog({title,fields:[{id:'label',label:'Label',value:label||'',ph:'Exposition'},LEVEL_FIELD(level),...(range?[{id:'mm',label:'Measures',value:range,ph:'41-56'}]:[])],ok:del?'Save':'Add',del:del?'Delete':null});
   const lab=$('#d_label'),sel=$('#d_level');if(lab&&sel){const box=document.createElement('div');box.className='sugg';
     const fill=()=>{box.innerHTML=SECL[+sel.value].s.map(x=>`<button type="button">${esc(x)}</button>`).join('')};
     box.onclick=e=>{const b=e.target.closest('button');if(b){lab.value=b.textContent;lab.focus()}};sel.after(box);sel.addEventListener('change',fill);fill()}
@@ -1331,9 +1406,10 @@ async function editNumeral(i,m){
   mutate(i,a=>a.map(x=>x.id===m.id?{...x,text:v.text.trim()||x.text,size:+v.size}:x));
 }
 async function editSection(i,m){
-  const v=await secDialog('Section mark',m.label,m.level??1,true);
+  const sid=S.score.id,sp=mapped()?secSpan(sid,i,m):null,was=spanText(sid,sp),v=await secDialog('Section mark',m.label,m.level??1,true,was);
   if(!v)return;if(v._del)return mutate(i,a=>a.filter(x=>x.id!==m.id));
-  mutate(i,a=>a.map(x=>x.id===m.id?{...x,label:v.label.trim()||x.label,level:+v.level}:x));
+  const n={...m,label:v.label.trim()||m.label,level:+v.level},q=was&&v.mm.trim()!==was?parseSpan(sid,v.mm,sp.a):null;
+  commitSec(sid,i,m,q?moveSec(sid,i,n,q.a,q.b):{page:i,m:n});
 }
 
 /* notes and essays */
@@ -1350,14 +1426,15 @@ const locPage=loc=>{const n=parseInt(((loc||'').match(/\d+/)||[])[0],10);return 
 function noteFields(m={}){
   return[{id:'text',label:'Note',type:'textarea',value:m.text||'',ph:''},
    {id:'measures',label:'Measures',value:m.measures||'',ph:'55-62'},
+   {id:'ins',label:'Instruments',value:m.ins||'',ph:'Cello'},
    {id:'essay',label:'Links to',type:'select',value:m.ref?('d:'+m.ref.p+':'+m.ref.s):(m.essayId?'e:'+m.essayId:''),options:linkOptions()},
    {id:'loc',label:'Page or place',value:m.loc||'',ph:'p. 23, or paragraph 4'}]
 }
 async function addNote(i,p){
   const mn=markMeasure(S.score.id,i,{type:'note',x:p[0],y:p[1]});
-  const v=await dialog({title:'New note',fields:noteFields({measures:mn!=null?String(mn):''}),ok:'Add note'});
+  const v=await dialog({title:'New note',fields:noteFields({measures:mn!=null?String(mn):'',ins:(v=>v?insText(S.score.id,v.st):'')(coverOf(S.score.id,[{page:i,m:{type:'note',x:p[0],y:p[1]}}]))}),ok:'Add note'});
   if(!v||!(v.text.trim()||(v.measures.trim()&&v.measures.trim()!==String(mn))))return;
-  mutate(i,a=>a.concat({id:'m_'+uid(),layer:layerFor('note',S.tc.note),color:S.tc.note,type:'note',x:p[0],y:p[1],text:v.text.trim(),measures:v.measures.trim(),...parseLink(v.essay),loc:v.loc.trim()}));
+  mutate(i,a=>a.concat({id:'m_'+uid(),layer:layerFor('note',S.tc.note),color:S.tc.note,type:'note',x:p[0],y:p[1],text:v.text.trim(),measures:v.measures.trim(),ins:v.ins.trim(),...parseLink(v.essay),loc:v.loc.trim()}));
 }
 function essayLinkHTML(e,loc){
   if(!e)return'';const u=safeUrl(e.url);
@@ -1370,13 +1447,13 @@ async function openNote(i,id){
   const e=S.proj.essays.find(x=>x.id===m.essayId);
   const ref=m.ref||(e&&e.docId?{p:S.proj.id,s:e.docId}:null);
   const pg=locPage(m.loc);
-  const v=await dialog({title:m.measures?'Note · mm. '+m.measures:'Note',html:`<p>${esc(m.text||'')}</p>${essayLinkHTML(e,m.loc)}${m.ref?`<p class="mute">Links to ${esc(refName(m.ref))}${m.loc?', '+esc(m.loc):''}</p>`:''}`,ok:'Edit',cancel:'Close',del:'Delete',extra:ref?('Open '+refName(ref).slice(0,40)+', p. '+pg):null});
+  const v=await dialog({title:['Note',m.measures&&'mm. '+m.measures,m.ins].filter(Boolean).join(' · '),html:`<p>${esc(m.text||'')}</p>${essayLinkHTML(e,m.loc)}${m.ref?`<p class="mute">Links to ${esc(refName(m.ref))}${m.loc?', '+esc(m.loc):''}</p>`:''}`,ok:'Edit',cancel:'Close',del:'Delete',extra:ref?('Open '+refName(ref).slice(0,40)+', p. '+pg):null});
   if(!v)return;
   if(v._del)return mutate(i,a=>a.filter(x=>x.id!==id));
   if(v._extra){await followRef(ref,pg);return}
   const w=await dialog({title:'Edit note',fields:noteFields(m)});
   if(!w)return;
-  mutate(i,a=>a.map(x=>x.id===id?{...x,text:w.text.trim(),measures:w.measures.trim(),...parseLink(w.essay),loc:w.loc.trim()}:x));
+  mutate(i,a=>a.map(x=>x.id===id?{...x,text:w.text.trim(),measures:w.measures.trim(),ins:w.ins.trim(),...parseLink(w.essay),loc:w.loc.trim()}:x));
 }
 async function editEssay(e){
   const isNew=!e;e=e||{id:'e_'+uid(),title:'',author:'',url:'',docId:''};
@@ -1420,8 +1497,8 @@ function labelsOrdered(p){const G=p.groups||[];const out=[];const ung=p.labels.f
   for(const g of G){const ls=p.labels.filter(l=>l.group===g.id);if(!ls.length)continue;if(out.length)out.push({sep:g.name});out.push(...ls.map(l=>({l,g:g.name})))}return out}
 const swTip=l=>l.name?l.name+': '+(l.n||l.c):(l.n||l.c);
 const labelOf=c=>{const l=S.proj.labels.find(x=>x.c===c);return l&&l.name||''};
-function applyToolClass(){const t=S.tool;viewer.classList.toggle('t-rn',t==='rn');viewer.classList.toggle('t-txt',t==='txt');viewer.classList.toggle('t-bar',t==='bar');viewer.classList.toggle('drawtool',!['sel','erase'].includes(t));viewer.classList.toggle('seltool',t==='sel');viewer.classList.toggle('erasetool',t==='erase');viewer.classList.toggle('scrolltool',t==='sel')}
-function setTool(t){if(IL){commitInline();closeInline()}const was=S.tool;S.tool=t;hideGhost();if(t!=='sel'&&S.sel){S.sel=null,S.more=[];redrawAll()}renderTools();if((was==='bar')!==(t==='bar')){if(t!=='bar')S.mapCur=null;redrawAll();renderInsp();if(S.side==='meas')renderSide()}}
+function applyToolClass(){const t=S.tool;viewer.classList.toggle('t-rn',t==='rn');viewer.classList.toggle('t-txt',t==='txt');viewer.classList.toggle('t-bar',t==='bar');viewer.classList.toggle('t-msr',t==='msr');viewer.classList.toggle('drawtool',!['sel','erase'].includes(t));viewer.classList.toggle('seltool',t==='sel');viewer.classList.toggle('erasetool',t==='erase');viewer.classList.toggle('scrolltool',t==='sel')}
+function setTool(t){if(IL){commitInline();closeInline()}if(t==='msr'&&S.score&&!mapped()){S.side='meas';openSide();renderSide();flashMsg('Find measures first');t='sel'}if(t!=='msr'&&t!=='sel')clearBsel();if(t==='msr'&&mapped())ensureRows(S.score.id,[S.curPage,S.curPage+1]);const was=S.tool;S.tool=t;hideGhost();if(t!=='sel'&&S.sel){S.sel=null,S.more=[];redrawAll()}renderTools();if((was==='bar')!==(t==='bar')){if(t!=='bar')S.mapCur=null;redrawAll();renderInsp();if(S.side==='meas')renderSide()}}
 function layerFor(tool,color){
   const p=S.proj,ok=id=>id&&p.layers.some(l=>l.id===id);
   const lc=p.labels.find(l=>l.c===color);
@@ -1463,14 +1540,15 @@ addEventListener('keydown',e=>{
   const mod=e.ctrlKey||e.metaKey;
   if(mod&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?$('#redo').click():$('#undo').click();return}
   if(mod&&e.key.toLowerCase()==='y'){e.preventDefault();$('#redo').click();return}
+  if(bselKey(e,mod)){e.preventDefault();return}
   if(mod&&S.sel&&(e.key.toLowerCase()==='c'||e.key.toLowerCase()==='x')){if(String(getSelection()).length)return;e.preventDefault();copyMark(e.key.toLowerCase()==='x');return}
   if(mod&&e.key.toLowerCase()==='a'&&S.score&&S.tool==='sel'){e.preventDefault();const i=S.curPage;const ms=marksOf(i).filter(m=>visibleLayer(m.layer));if(!ms.length)return;S.sel={i,id:ms[0].id};S.more=ms.slice(1).map(m=>({i,id:m.id}));drawAllSel();return}
   if(mod&&e.key.toLowerCase()==='v'&&S.clip&&S.score){e.preventDefault();pasteMark(false);return}
   if(mod&&e.key.toLowerCase()==='d'&&S.sel){e.preventDefault();copyMark(false,true);pasteMark(true);return}
   if(mod)return;
-  if((e.key==='Delete'||e.key==='Backspace')&&S.sel){e.preventDefault();const g=byPage(selAll());S.sel=null,S.more=[];for(const pg in g)mutate(+pg,a=>a.filter(m=>!g[pg].has(m.id)));return}
+  if((e.key==='Delete'||e.key==='Backspace')&&S.sel){e.preventDefault();const g=byPage(selAll());S.sel=null,S.more=[];asOne(()=>{for(const pg in g)mutate(+pg,a=>a.filter(m=>!g[pg].has(m.id)))});return}
   if(S.sel&&e.key.startsWith('Arrow')){e.preventDefault();const st=e.shiftKey?5:1;const dx=e.key==='ArrowLeft'?-st:e.key==='ArrowRight'?st:0,dy=e.key==='ArrowUp'?-st:e.key==='ArrowDown'?st:0;
-    const g=byPage(selAll());for(const pg in g)mutate(+pg,a=>a.map(m=>{if(g[pg].has(m.id))moveMark(m,dx,dy);return m}));return}
+    const g=byPage(selAll());for(const pg in g)mutate(+pg,a=>a.map(m=>{if(!g[pg].has(m.id))return m;const o=clone(m);moveMark(m,dx,dy);return fixSec(S.score.id,+pg,o,m)}));renderInsp();return}
   if(S.tool==='bar'&&S.score){const k=e.key;if(k==='ArrowRight'||k==='ArrowDown'){e.preventDefault();return stepDoubt(1)}if(k==='ArrowLeft'||k==='ArrowUp'){e.preventDefault();return stepDoubt(-1)}
     if(k==='Enter'&&!(tg&&tg.closest&&tg.closest('button,[tabindex]'))){e.preventDefault();return stepDoubt(1,true)}if(k==='Escape'){setTool('sel');return}}
   if(e.key==='Escape'&&S.sel){S.sel=null,S.more=[];redrawAll();return}
@@ -1524,7 +1602,7 @@ function renderSide(){
       for(const o of secs){if(o.sid!==last){last=o.sid;h+=`<h4>${esc(p.scores.find(s=>s.id===o.sid).name)}</h4>`}
         if(o.m.type==='rn'){h+=`<a class="lk" data-j="${esc(o.sid)}|${o.page}|${o.m.y}|${esc(o.m.id)}"><span class="lb">${ax(keyName(lastKey(o.m.text)))}</span><span class="pg">p. ${o.page}</span></a>`;continue}
         const ln=labelOf(o.m.color);const hid=!visibleLayer(o.m.layer);
-        h+=`<a class="l${o.m.level??1}" data-j="${esc(o.sid)}|${o.page}|${o.m.y1}|${esc(o.m.id)}"${hid?' style="opacity:.5" title="On a hidden layer"':''}><span class="bar" style="background:${esc(o.m.color)}"></span><span class="lb">${esc(o.m.label)}${ln?`<span class="mute small"> · ${esc(ln)}</span>`:''}</span><span class="pg">${(n=>n==null?'':'m. '+n+' · ')(markMeasure(o.sid,o.page,o.m))}p. ${o.page}</span></a>`}
+        h+=`<a class="l${o.m.level??1}" data-j="${esc(o.sid)}|${o.page}|${o.m.y1}|${esc(o.m.id)}"${hid?' style="opacity:.5" title="On a hidden layer"':''}><span class="bar" style="background:${esc(o.m.color)}"></span><span class="lb">${esc(o.m.label)}${ln?`<span class="mute small"> · ${esc(ln)}</span>`:''}</span><span class="pg">${(n=>n?n+' · ':'')(secRange(o.sid,o.page,o.m))}p. ${o.page}</span></a>`}
       h+='</div>'}
   }else if(S.side==='meas'){h=sideMeasures();
   }else if(S.side==='layers'){
@@ -1536,9 +1614,9 @@ function renderSide(){
     h+=`<div class="row" style="margin-top:8px"><button id="addlayer">+ Add layer</button><button class="ghost" id="showall">Show all</button><button class="ghost" id="solo" title="Show only the active layer">Solo</button></div>`;
   }else if(S.side==='colors'){
     h='';
-    const cnt={};for(const [k,arr] of Object.entries(S.pages))if(k.startsWith(p.id+'__'))for(const m of arr)cnt[m.color]=(cnt[m.color]||0)+1;
+    const PL=placesAll();
     const lopts=sel=>`<option value="">Any layer</option>`+p.layers.map(l=>`<option value="${esc(l.id)}"${sel===l.id?' selected':''}>→ ${esc(l.name)}</option>`).join('');
-    const blk=(l,k)=>`<div class="lblk" data-lk="${k}"><div class="row"><span class="grip" draggable="true" title="Drag to reorder or move into a group">⠿</span><input type="color" class="cpick" data-lc="${k}" value="${esc(l.c)}" title="Change color"><input type="text" data-lab="${k}" value="${esc(l.name)}" placeholder="${esc(l.n||'Unnamed')}" aria-label="Label for ${esc(l.n||'color')}"><span class="cnt" title="Marks in this color">${cnt[l.c]||''}</span></div><div class="row small" style="padding:0 0 8px 36px;gap:4px"><select class="lsel" data-llay="${k}" title="Layer for this color">${lopts(l.layer)}</select>${(p.groups||[]).length?`<select class="lsel" data-lgrp="${k}" title="Group">${gopts(l.group)}</select>`:''}<button class="ghost small" data-move="${k}" title="Move every mark in this color (and its name) to another color">Move…</button><button class="ghost small" data-shade="${k}" title="Add a lighter shade">Lighter</button><button class="ghost small" data-shade="${k}" data-dark="1" title="Add a darker shade">Darker</button>${p.labels.length>1?`<button class="ghost small" data-cdel="${k}" title="Remove color" aria-label="Remove color">×</button>`:''}</div></div>`;
+    const blk=(l,k)=>`<div class="lblk" data-lk="${k}"><div class="row"><span class="grip" draggable="true" title="Drag to reorder or move into a group">⠿</span><input type="color" class="cpick" data-lc="${k}" value="${esc(l.c)}" title="Change color"><input type="text" data-lab="${k}" value="${esc(l.name)}" placeholder="${esc(l.n||'Unnamed')}" aria-label="Label for ${esc(l.n||'color')}"><span class="cnt">${PL[l.c]?`<button class="cwh" data-cwh="${esc(l.c)}" data-tip="Marks in this color: click to list them">${PL[l.c].length}</button>`:''}</span></div><div class="row small" style="padding:0 0 8px 36px;gap:4px"><select class="lsel" data-llay="${k}" title="Layer for this color">${lopts(l.layer)}</select>${(p.groups||[]).length?`<select class="lsel" data-lgrp="${k}" title="Group">${gopts(l.group)}</select>`:''}<button class="ghost small" data-move="${k}" title="Move every mark in this color (and its name) to another color">Move…</button><button class="ghost small" data-shade="${k}" title="Add a lighter shade">Lighter</button><button class="ghost small" data-shade="${k}" data-dark="1" title="Add a darker shade">Darker</button>${p.labels.length>1?`<button class="ghost small" data-cdel="${k}" title="Remove color" aria-label="Remove color">×</button>`:''}</div>${S.cwhere===l.c?`<div class="cwl">${colorPlaces(l.c,PL[l.c])}</div>`:''}</div>`;
     const gopts=sel=>`<option value="">No group</option>`+(p.groups||[]).map(g=>`<option value="${esc(g.id)}"${sel===g.id?' selected':''}>${esc(g.name)}</option>`).join('');
     const G=p.groups||[];const ung=p.labels.map((l,k)=>[l,k]).filter(([l])=>!l.group||!G.some(g=>g.id===l.group));
     if(G.length)h+=`<div class="ghd" data-gid=""><span class="gname mute">Ungrouped</span></div>`;
@@ -1554,7 +1632,7 @@ function renderSide(){
     if(!ns.length)h='<p class="empty-side">No notes yet.</p>';
     else{let last='';for(const o of ns){if(o.sid!==last){last=o.sid;h+=`<h4>${esc(p.scores.find(s=>s.id===o.sid).name)}</h4>`}
       const e=p.essays.find(x=>x.id===o.m.essayId);
-      h+=`<div class="nl" data-j="${esc(o.sid)}|${o.page}|${o.m.y}|${esc(o.m.id)}" tabindex="0"><div class="h"><i style="background:${esc(o.m.color)}"></i><b>${o.m.measures?'mm. '+esc(o.m.measures):'Note'}</b><span class="pg">p. ${o.page}</span></div><div class="t">${esc(o.m.text)}</div>${e?`<div class="small mute">Cites ${esc(e.title)}${o.m.loc?', '+esc(o.m.loc):''}</div>`:''}</div>`}}
+      h+=`<div class="nl" data-j="${esc(o.sid)}|${o.page}|${o.m.y}|${esc(o.m.id)}" tabindex="0"><div class="h"><i style="background:${esc(o.m.color)}"></i><b>${esc([o.m.measures&&'mm. '+o.m.measures,o.m.ins].filter(Boolean).join(' · ')||'Note')}</b><span class="pg">p. ${o.page}</span></div><div class="t">${esc(o.m.text)}</div>${e?`<div class="small mute">Cites ${esc(e.title)}${o.m.loc?', '+esc(o.m.loc):''}</div>`:''}</div>`}}
   }else if(S.side==='essays'){
     const ns=allMarks('note');
     h='<h4>Web essays</h4>'+(p.essays.map(e=>{const u=safeUrl(e.url);const doc=p.scores.find(s=>s.id===e.docId);const cites=ns.filter(o=>o.m.essayId===e.id);
@@ -1572,6 +1650,8 @@ const countLayer=id=>{let n=0;for(const [k,arr] of Object.entries(S.pages))if(k.
 $('#sidebody').addEventListener('click',async e=>{
   const p=S.proj;const t=e.target;
   const j=t.closest('[data-j]');if(j){e.preventDefault();const [sid,pg,y,mid]=j.dataset.j.split('|');if(innerWidth<=820)setSide(false);return jumpTo(sid,+pg,+y,mid)}
+  const cq=t.closest('[data-cmp]');if(cq)return openCompare(cq.dataset.cmp);
+  const cw=t.closest('[data-cwh]');if(cw){S.cwhere=S.cwhere===cw.dataset.cwh?null:cw.dataset.cwh;renderSide();return}
   if(t.closest('a[href^="https"]'))return;
   const rf=t.closest('[data-ref]');if(rf){const [pp,ss,pg,mid,y]=rf.dataset.ref.split('|');return followRef({p:pp,s:ss},+pg,+(y||0),mid)}
   const ess=t.closest('[data-ess]');if(ess)return editEssay(p.essays.find(x=>x.id===ess.dataset.ess));
@@ -1647,6 +1727,7 @@ S.maps={};S.finding=null;S.mapCur=null;let mapVer=0,numCache={};
 const WHY={wide:'a measure looks too wide',narrow:'a measure looks too narrow',skipped:'a possible barline was not counted',weak:'a barline may be a note stem',staff:'only one staff found',end:'check the end of the line',twice:'a second look counted differently',print:'the count does not match the printed number'};
 const mapKey=sid=>S.proj.id+'__'+sid+'__map';
 const mapOf=sid=>S.maps[sid]||null;
+const sizesOf=sid=>S.docs[sid]?S.docs[sid].sizes:mapOf(sid)&&mapOf(sid).sizes;
 const mapChanged=()=>{mapVer++};
 const linesOf=(sid,i)=>{const m=mapOf(sid),g=m&&m.map.find(x=>x.page===i);return g?g.lines:[]};
 const lineCount=l=>Math.max(0,l.bars.length+(l.tail?1:0)+(l.adj||0));
@@ -1657,9 +1738,9 @@ function saveMap(sid){mapChanged();const key=mapKey(sid),pid=S.proj.id,maps=S.ma
 function numbering(sid){
   const c=numCache[sid];if(c&&c.v===mapVer&&c.p===S.proj.id)return c;
   const m=mapOf(sid),out={v:mapVer,p:S.proj.id,lines:[],by:{}};if(!m){numCache[sid]=out;return out}
-  const d=S.docs[sid];let run=1,seg=0,first=true,open=null;
+  const sz=sizesOf(sid);let run=1,seg=0,first=true,open=null;
   for(const g of m.map){
-    const mv={};if(d&&d.sizes[g.page-1]){const [W,H]=d.sizes[g.page-1];
+    const mv={};if(sz&&sz[g.page-1]){const [W,H]=sz[g.page-1];
       for(const k of S.pages[pk(sid,g.page)]||[])if(k.type==='sec'&&(k.level??1)===0){const at=lineAt(g.lines,k.x/W,(k.y1+Math.min(k.y2,k.y1+20))/2/H,true);if(at)mv[at.l+':'+(at.r+1)]=1}}
     g.lines.forEach((l,x)=>{
       const n=lineCount(l),nums=[],segs=[],e={page:g.page,l:x,line:l,nums,segs,state:''};
@@ -1674,10 +1755,10 @@ function numbering(sid){
 /* line and stretch between barlines at a point; fwd: a point just before a barline belongs to the next measure */
 function lineAt(lines,x,y,fwd){
   let b=-1,bd=1e9;lines.forEach((l,k)=>{const t=l.left[1],u=l.left[3],d=y<t?t-y:y>u?y-u:0;if(d<bd-1e-9){bd=d;b=k}});if(b<0)return null;
-  const l=lines[b],n=l.bars.length+(l.tail?1:0);let r=0;while(r<n-1&&x>(l.bars[r][0]+l.bars[r][2])/2-(fwd?.02:0))r++;return{l:b,r,d:bd}}
+  const l=lines[b],n=l.bars.length+(l.tail?1:0);let r=0;while(r<n-1&&x>(l.bars[r][0]+l.bars[r][2])/2-(fwd?.01:0))r++;return{l:b,r,d:bd}}
 function measureAt(sid,i,x,y,fwd){const e=(numbering(sid).by[i]||[]);if(!e.length)return null;const at=lineAt(e.map(q=>q.line),x,y,fwd);if(!at)return null;
   const q=e[at.l],k=at.r+Math.min(0,q.line.adj||0);return q.nums.length?(k<0?q.nums[0]-1:q.nums[Math.min(k,q.nums.length-1)]):null}
-function markMeasure(sid,i,m){const d=S.docs[sid];if(!d||!d.sizes[i-1]||!mapOf(sid))return null;const [W,H]=d.sizes[i-1];const y=m.type==='sec'?(m.y1+Math.min(m.y2,m.y1+20))/2:m.y;return measureAt(sid,i,m.x/W,y/H,m.type==='sec')}
+function markMeasure(sid,i,m){const sz=sizesOf(sid);if(!sz||!sz[i-1]||!mapOf(sid))return null;const [W,H]=sz[i-1];const y=m.type==='sec'?(m.y1+Math.min(m.y2,m.y1+20))/2:m.y;return measureAt(sid,i,m.x/W,y/H,m.type==='sec')}
 const doubts=sid=>numbering(sid).lines.filter(e=>!e.line.ok&&(e.state==='bad'||e.state!=='good'&&!e.line.fixed&&(e.line.flags||[]).length));
 const whyText=e=>{const w=e.line.fixed?[]:(e.line.flags||[]).map(f=>WHY[f]||f);if(e.state==='bad')w.unshift(WHY.print);const t=[...new Set(w)].join('; ');return t?t[0].toUpperCase()+t.slice(1):''};
 
@@ -1734,8 +1815,8 @@ async function findMeasures(sid){
   renderSide();
   const work=async()=>{while(i<=n&&!F.stop&&S.proj===p){const k=i++;const kept=old&&old.map.find(g=>g.page===k);
     if(kept&&kept.lines.some(l=>l.fixed||l.ok)||old&&old.gone&&old.gone.includes(k))out[k]=kept?kept.lines:[];
-    else try{const r=await lookTwice(P,d,k),pr=await printedOn(d,k,r);
-      out[k]=r.map((l,q)=>({staves:l.staves,left:l.left,right:l.right,bars:l.bars,tail:l.count>l.bars.length,...(l.flags.length?{flags:l.flags}:{}),...(l.maybe.length?{maybe:l.maybe}:{}),...(pr[q].length?{cand:pr[q]}:{})}))}
+    else try{const r=await lookTwice(P,d,k),pr=await printedOn(d,k,r),nm=await printedNames(d,k,r);
+      out[k]=r.map((l,q)=>({staves:l.staves,left:l.left,right:l.right,bars:l.bars,rows:l.rows,...(nm[q]?{names:nm[q]}:{}),tail:l.count>l.bars.length,...(l.flags.length?{flags:l.flags}:{}),...(l.maybe.length?{maybe:l.maybe}:{}),...(pr[q].length?{cand:pr[q]}:{})}))}
     catch(e){bad++;out[k]=[]}
     F.done++;const el=$('#mprog');if(el)el.textContent=`Page ${F.done} of ${n}`;await sleep(0)}};
   await Promise.all(Array.from({length:P.n+1},work));
@@ -1743,10 +1824,11 @@ async function findMeasures(sid){
   if(!p.scores.includes(s))return;
   const map=out.map((lines,page)=>({page,lines:lines||[]})).filter(g=>g&&g.page&&g.lines.length);
   if(!(old&&old.map.some(g=>g.lines.some(l=>l.print))))usePrinted(map);else for(const g of map)for(const l of g.lines)delete l.cand;
-  S.maps[sid]={pages:n,show:old?old.show:'',map,...(old&&old.gone?{gone:old.gone}:{})};saveMap(sid);
+  if(!(old&&old.map.some(g=>g.lines.some(l=>l.names))))tidyNames(map);
+  S.maps[sid]={pages:n,sizes:d.sizes,show:old?old.show:'',map,...(old&&old.gone?{gone:old.gone}:{})};saveMap(sid);
   const N=numbering(sid).lines.reduce((a,e)=>a+e.nums.length,0),q=doubts(sid).length;
   refreshMap();flashMsg(N?`${N} measures. ${q?q+(q===1?' line':' lines')+' to check':'Nothing to check'}${bad?`. ${bad} pages could not be read`:''}`:'No measures found')}
-function refreshMap(){mapChanged();if(!S.proj)return;redrawAll();renderSide();renderInsp();$('#mgrp').hidden=!(S.score&&mapOf(S.score.id));S.curPage=S.curPage||1;updatePageNum()}
+function refreshMap(){S.bsel=null;mapChanged();if(!S.proj)return;redrawAll();renderSide();renderInsp();$('#mgrp').hidden=!(S.score&&mapOf(S.score.id));S.curPage=S.curPage||1;updatePageNum()}
 
 /* drawing */
 function mapSVG(i){
@@ -1764,7 +1846,7 @@ function mapSVG(i){
   return`<g class="mm${ed?' ed':''}">${h}</g>`}
 
 /* editing */
-function setLines(sid,i,lines){const m=mapOf(sid);if(!m)return;m.map=m.map.filter(g=>g.page!==i);if(lines.length){m.map.push({page:i,lines});m.map.sort((a,b)=>a.page-b.page)}
+function setLines(sid,i,lines){S.bsel=null;const m=mapOf(sid);if(!m)return;m.map=m.map.filter(g=>g.page!==i);if(lines.length){m.map.push({page:i,lines});m.map.sort((a,b)=>a.page-b.page)}
   m.gone=(m.gone||[]).filter(x=>x!==i);if(!lines.length)m.gone.push(i);if(!m.gone.length)delete m.gone;saveMap(sid);if(S.score&&S.score.id===sid)redrawAll();renderInsp();renderSideSoon()}
 function editMap(i,fn){const sid=S.score.id,before=clone(linesOf(sid,i)),after=fn(clone(before));if(!after||JSON.stringify(before)===JSON.stringify(after))return;
   S.undo.push({map:1,sid,i,before,after});if(S.undo.length>200)S.undo.shift();S.redo=[];setLines(sid,i,after)}
@@ -1833,6 +1915,7 @@ function readMapFile(j,pages){
   for(const g of j.map){const page=+g.page;if(!(page>=1&&page<=pages)||!Array.isArray(g.lines))throw new Error('the map is damaged');const lines=[];
     for(const l of g.lines){if(!q(l.left)||!q(l.right)||!Array.isArray(l.bars)||!l.bars.every(q))throw new Error('the map is damaged');
       const c=Number.isFinite(l.count)?l.count:null,o={staves:+l.staves||0,left:l.left,right:l.right,bars:l.bars,tail:'tail' in l?!!l.tail:c!=null&&c>l.bars.length};
+      if(Array.isArray(l.rows)&&l.rows.every(q)){o.rows=l.rows;if(Array.isArray(l.names)&&l.names.length===l.rows.length)o.names=l.names.map(t=>String(t??'').slice(0,60))}
       if(c!=null){const a=c-o.bars.length-(o.tail?1:0);if(a)o.adj=a}else if(Number.isFinite(l.adj)&&l.adj)o.adj=l.adj;
       const sets={};if(l.sets&&typeof l.sets==='object')for(const [k,v] of Object.entries(l.sets))if(+k>=1&&Number.isFinite(v))sets[+k]=v;
       if(Number.isFinite(l.print))o.print=l.print;
@@ -1846,7 +1929,7 @@ function readMapFile(j,pages){
 $('#mapfile').onchange=async e=>{const f=e.target.files&&e.target.files[0],s=S.score,d=s&&S.docs[s.id];if(!f||!d)return;
   try{const m=readMapFile(JSON.parse(await f.text()),d.sizes.length),old=mapOf(s.id);
     if(old&&!await confirmDlg('Replace the measure map?','The barlines and numbers here now will be replaced by the file.','Replace'))return;
-    if(old)m.show=old.show;S.maps[s.id]=m;S.undo=S.undo.filter(h=>!(h.map&&h.sid===s.id));S.redo=S.redo.filter(h=>!(h.map&&h.sid===s.id));S.mapCur=null;saveMap(s.id);refreshMap();
+    if(old)m.show=old.show;m.sizes=d.sizes;S.maps[s.id]=m;S.undo=S.undo.filter(h=>!(h.map&&h.sid===s.id));S.redo=S.redo.filter(h=>!(h.map&&h.sid===s.id));S.mapCur=null;saveMap(s.id);refreshMap();
     flashMsg(`${numbering(s.id).lines.reduce((a,x)=>a+x.nums.length,0)} measures`)}
   catch(x){flashMsg('Could not open: '+(x instanceof SyntaxError?'this is not a measure map':x&&x.message||x))}};
 
@@ -1860,9 +1943,12 @@ function sideMeasures(){
   h+=`<div class="rule"><span>Numbers</span><select data-mshow><option value="">Hidden</option><option value="line"${m.show==='line'?' selected':''}>Each line</option><option value="all"${m.show==='all'?' selected':''}>Every measure</option></select></div>`;
   h+=`<div class="row"><button data-mm="edit" class="${S.tool==='bar'?'pri':''}" data-tip="Edit barlines: click to add or remove a barline. Click a number to change it. Drag across a line the finder missed.">${S.tool==='bar'?'Done':'Edit barlines'}</button></div>`;
   h+=`<h4>To check</h4>`+(q.length?q.map(e=>`<div class="nl" data-ml="${e.page}|${e.l}" tabindex="0"><div class="h"><b>Page ${e.page}, line ${e.l+1}</b><span class="pg">${e.nums.length?'m. '+e.nums[0]:''}</span></div><div class="t small mute">${esc(whyText(e))}</div></div>`).join(''):'<p class="empty-side small">Nothing left to check.</p>');
+  const seen={},IL=[];N.lines.forEach((e,row)=>{const n=(e.line.rows||[]).length;if(!n)return;const nm=namesFor(s.id,row);if(e.line.names||!nm&&!seen[n])IL.push({e,row,n,nm:e.line.names});seen[n]=1});
+  h+='<h4>Instruments</h4>'+(IL.length?IL.map(q=>`<div class="nl" data-mnm="${q.row}" tabindex="0"><div class="h"><b>${q.n} ${q.n===1?'staff':'staves'}</b><span class="pg">p. ${q.e.page}, line ${q.e.l+1}</span></div><div class="t small mute">${q.nm?esc(short([...new Set(q.nm.filter(Boolean))].join(', '),90)):'Not named'}</div></div>`).join(''):`<div class="row"><button data-mnm="${Math.max(0,N.lines.findIndex(e=>e.page>=S.curPage))}">Name staves</button></div>`);
   const o=S.proj.scores.filter(x=>x.id!==s.id&&mapOf(x.id));if(o.length)h+='<h4>Same measure in</h4>'+o.map(x=>`<div class="row"><button data-msame="${esc(x.id)}">${esc(x.name)}</button></div>`).join('');
   return h+'<h4>Map</h4><div class="row" style="flex-wrap:wrap"><button data-mm="save">Save measure map</button><button data-mm="open">Open measure map</button><button data-mm="find" data-tip="Find again: pages you fixed are kept as they are">Find again</button><button class="ghost" data-mm="del">Remove</button></div>'}
 $('#sidebody').addEventListener('click',async e=>{
+  const nm=e.target.closest('[data-mnm]');if(nm&&S.score)return nameStaves(+nm.dataset.mnm);
   const s=S.score,sm=e.target.closest('[data-msame]');if(sm){if(innerWidth<=820)setSide(false);return sameMeasure(sm.dataset.msame)}
   const ml=e.target.closest('[data-ml]');if(ml&&s){const [pg,l]=ml.dataset.ml.split('|').map(Number),t=(numbering(s.id).by[pg]||[])[l];if(!t)return;if(innerWidth<=820)setSide(false);if(S.tool!=='bar')setTool('bar');return goLine(t)}
   const b=e.target.closest('[data-mm]');if(!b||!s)return;const k=b.dataset.mm;
@@ -1874,6 +1960,523 @@ $('#sidebody').addEventListener('click',async e=>{
   if(k==='del'){if(!await confirmDlg('Remove the measure map?','The barlines, numbers and fixes for this PDF will be removed.','Remove'))return;
     delete S.maps[s.id];S.undo=S.undo.filter(h=>!(h.map&&h.sid===s.id));S.redo=S.redo.filter(h=>!(h.map&&h.sid===s.id));S.mapCur=null;saveMap(s.id);if(S.tool==='bar')setTool('sel');refreshMap()}});
 $('#sidebody').addEventListener('change',e=>{if(e.target.hasAttribute('data-mshow')&&S.score){const m=mapOf(S.score.id);if(m){m.show=e.target.value;saveMap(S.score.id);redrawAll()}}});
+
+/* ---------- select measures, then mark ---------- */
+/* S.bsel={a,b,pid}: first and last measure, counted through the whole PDF, and the passage they belong to.
+   A passage is every mark that shares a pid: one shaded box per line of music, plus a section mark (with `to`, a point in its
+   last measure) and a note when it has them. */
+S.bsel=null;
+const mapped=()=>S.score&&S.docs[S.score.id]&&mapOf(S.score.id);
+function strips(sid){const N=numbering(sid);if(N.strips)return N.strips;const out=[];
+  N.lines.forEach((e,row)=>{const l=e.line,xs=[l.left,...l.bars,...(l.tail?[l.right]:[])],neg=Math.min(0,l.adj||0),top=Math.min(l.left[1],l.right[1]),bot=Math.max(l.left[3],l.right[3]),n=e.nums;if(!n.length)return;
+    for(let r=0;r<xs.length-1;r++){const k=r+neg,q=Math.max(0,Math.min(k,n.length-1));out.push({page:e.page,row,x0:(xs[r][0]+xs[r][2])/2,x1:(xs[r+1][0]+xs[r+1][2])/2,top,bot,num:k<0?n[0]+k:n[q],seg:e.segs[q]})}});
+  return N.strips=out}
+/* measure under a point (shares of the page); near: how far above or below a line still counts */
+function stripAt(sid,page,x,y,near=1){const Z=strips(sid);let row=-1,bd=near;
+  for(const s of Z)if(s.page===page&&s.row!==row){const d=y<s.top?s.top-y:y>s.bot?y-s.bot:0;if(d<bd){bd=d;row=s.row}}
+  if(row<0)return-1;let at=-1;for(let k=0;k<Z.length;k++)if(Z[k].row===row&&(at<0||x>=Z[k].x0))at=k;return at}
+const rangeText=(sid,a,b)=>{const Z=strips(sid);return Z[a].num===Z[b].num?String(Z[a].num):Z[a].num+'-'+Z[b].num};
+const mmText=t=>(/-/.test(t)?'mm. ':'m. ')+t;
+/* ---- staves: st={row:[staff numbers from the top]} for some lines, or null for every staff ---- */
+const rowsOf=(sid,row)=>{const e=numbering(sid).lines[row];return e&&e.line.rows||[]};
+function staffY(l,k,x){const q=l.rows[k],f=Math.max(0,Math.min(1,(x-l.left[0])/((l.right[0]-l.left[0])||1)));return[q[0]+(q[2]-q[0])*f,q[1]+(q[3]-q[1])*f]}
+function staffAt(l,x,y){let b=-1,bd=9;(l.rows||[]).forEach((_,k)=>{const [t,u]=staffY(l,k,x),d=y<t?t-y:y>u?y-u:0;if(d<bd){bd=d;b=k}});return b}
+/* staves for one line; a line with another number of staves is a guess, counted from the nearer end of the page */
+function stFor(sid,st,row){const n=rowsOf(sid,row).length;if(!st||!n)return{ix:null};if(st[row])return{ix:st[row].length===n?null:st[row]};
+  const K=Object.keys(st).map(Number).sort((a,b)=>Math.abs(a-row)-Math.abs(b-row)||a-b),same=K.find(k=>rowsOf(sid,k).length===n);
+  if(same!=null)return{ix:st[same].length===n?null:st[same]};if(!K.length)return{ix:null};
+  const m=rowsOf(sid,K[0]).length,q=st[K[0]];if(q.length===m)return{ix:null};const low=q.reduce((a,b)=>a+b,0)/q.length>=(m-1)/2,ix=q.map(k=>low?k+n-m:k).filter(k=>k>=0&&k<n);
+  return{ix:ix.length?ix:null,guess:true}}
+/* work out the staves on pages whose map has none yet */
+const rowJobs={};
+function ensureRows(sid,pages){const d=S.docs[sid],m=mapOf(sid);if(!d||!m)return Promise.resolve(false);
+  return Promise.all([...new Set(pages)].map(pg=>{const g=m.map.find(x=>x.page===pg);if(!g||g.lines.every(l=>l.rows))return false;const key=sid+'|'+pg;
+    return rowJobs[key]=rowJobs[key]||(async()=>{try{const {g:px,W,H}=await pageGray(d,pg),r=await finders().run(px,W,H),all=r.flatMap(l=>l.rows);
+      const now=mapOf(sid),q=now&&now.map.find(x=>x.page===pg);if(!q)return false;for(const l of q.lines)if(!l.rows)l.rows=all.filter(v=>{const c=(v[0]+v[1])/2;return c>l.left[1]-.004&&c<l.left[3]+.004});saveMap(sid);return true}catch(e){return false}finally{delete rowJobs[key]}})()})).then(a=>a.some(Boolean))}
+const pagesOf=(sid,a,b)=>{const Z=strips(sid),o=[];for(let i=Z[a].page;i<=Z[b].page;i++)o.push(i);return o};
+/* one box per line, or one per group of neighboring staves, in page points */
+function rangeBoxes(sid,a,b,st=null){const Z=strips(sid),sz=sizesOf(sid),L=[],out=[];
+  for(let k=a;k<=b;k++){const s=Z[k],l=L[L.length-1];if(l&&l.row===s.row){l.x2=s.x1;continue}L.push({row:s.row,page:s.page,x1:s.x0,x2:s.x1,y1:s.top,y2:s.bot})}
+  L.forEach((o,q)=>{const [W,H]=sz[o.page-1],p=W*.008,open=(q?'l':'')+(q<L.length-1?'r':''),{ix,guess}=stFor(sid,st,o.row),put=(t,u)=>out.push({row:o.row,page:o.page,x1:r1(o.x1*W),x2:r1(o.x2*W),y1:r1(t),y2:r1(u),open:open==='lr'?'b':open,last:q===L.length-1,guess:!!guess});
+    if(!ix)return put(o.y1*H-p,o.y2*H+p);
+    const l=numbering(sid).lines[o.row].line,x=(o.x1+o.x2)/2,n=l.rows.length,Y=k=>staffY(l,k,x).map(v=>v*H);
+    for(let i=0;i<ix.length;i++){let j=i;while(j+1<ix.length&&ix[j+1]===ix[j]+1)j++;const [t,h]=Y(ix[i]),u=Y(ix[j])[1],pad=(h-t)*.45;
+      put(t-(ix[i]?Math.min(pad,(t-Y(ix[i]-1)[1])*.42):pad),u+(ix[j]<n-1?Math.min(pad,(Y(ix[j]+1)[0]-u)*.42):pad));i=j}});
+  return out}
+function passage(sid,pid){const pre=pk(sid,''),out=[];for(const [k,arr] of Object.entries(S.pages))if(k.startsWith(pre))for(const m of arr)if(m.pid===pid)out.push({page:+k.slice(pre.length),m});
+  const y=m=>m.bx?m.bx[1]:m.y1??m.y;return out.sort((p,q)=>p.page-q.page||y(p.m)-y(q.m))}
+const isPart=m=>!!m.pid&&m.type==='shp';
+/* the measures a mark covers: bx when the mark itself sits above them */
+const partBox=m=>m.bx||[m.x1,m.y1,m.x2,m.y2];
+/* measures and staves under a box in page points: {a,b,st:{row:[staff numbers]}} */
+function coverBox(sid,page,q){const sz=sizesOf(sid),m=mapOf(sid);if(!m||!sz||!sz[page-1])return null;const [W,H]=sz[page-1],x1=Math.min(q[0],q[2])/W,x2=Math.max(q[0],q[2])/W,y1=Math.min(q[1],q[3])/H,y2=Math.max(q[1],q[3])/H,cx=(x1+x2)/2,cy=(y1+y2)/2,L=numbering(sid).lines,st={};let near=null,nd=.05;
+  L.forEach((e,row)=>{if(e.page!==page||!e.nums.length)return;const l=e.line,t=Math.min(l.left[1],l.right[1]),u=Math.max(l.left[3],l.right[3]);
+    if(l.rows&&l.rows.length)l.rows.forEach((_,k)=>{const [a,b]=staffY(l,k,cx),c=(a+b)/2,d=cy<a?a-cy:cy>b?cy-b:0;if(c>y1&&c<y2)(st[row]=st[row]||[]).push(k);if(d<nd){nd=d;near=[row,k]}});
+    else{const d=cy<t?t-cy:cy>u?cy-u:0;if((t+u)/2>y1&&(t+u)/2<y2)st[row]=[];if(d<nd){nd=d;near=[row]}}});
+  let R=Object.keys(st).map(Number);if(!R.length){if(!near)return null;st[near[0]]=near.length>1?[near[1]]:[];R=[near[0]]}
+  let a=1e9,b=-1;strips(sid).forEach((z,k)=>{if(!R.includes(z.row))return;const o=Math.min(x2,z.x1)-Math.max(x1,z.x0);if(o>0&&o>=Math.min(.3*(z.x1-z.x0),.5*(x2-x1))||cx>=z.x0&&cx<z.x1){a=Math.min(a,k);b=Math.max(b,k)}});
+  return b<0?null:{a,b,st}}
+function markBox(m){if(m.type==='shp')return partBox(m);if(m.pts){let a=1e9,b=1e9,c=-1e9,d=-1e9;const w=m.type==='hl'?m.w/2:0;for(const [x,y] of m.pts){a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)}return[a,b-w,c,d+w]}
+  if(m.type==='rn'||m.type==='txt')return[m.x,m.y-4,m.x+Math.max(m.ext||0,2),m.y-3];if(m.type==='note')return[m.x,m.y,m.x+1,m.y+1];return null}
+function coverOf(sid,list){let o=null;for(const {page,m} of list){const q=markBox(m),c=q&&coverBox(sid,page,q);if(!c)continue;if(!o){o=c;continue}o.a=Math.min(o.a,c.a);o.b=Math.max(o.b,c.b);for(const r in c.st)o.st[r]=[...new Set([...(o.st[r]||[]),...c.st[r]])].sort((a,b)=>a-b)}return o}
+/* ---- instruments: a line keeps `names`, one for each staff; lines without use the closest earlier line with as many staves ---- */
+function namesFor(sid,row){const N=numbering(sid),c=N.nm=N.nm||{};if(row in c)return c[row];const n=rowsOf(sid,row).length,has=r=>{const l=N.lines[r].line;return n&&l.names&&l.rows&&l.rows.length===n};let r=row;while(r>=0&&!has(r))r--;if(r<0){r=row;while(r<N.lines.length&&!has(r))r++}
+  return c[row]=r>=0&&r<N.lines.length?N.lines[r].line.names:null}
+function insText(sid,st){const out=[];let all=true,big=false,any=false;for(const r in st||{}){const q=namesFor(sid,+r),n=rowsOf(sid,+r).length;if(!n)continue;any=true;if(st[r].length<n)all=false;if(n>4)big=true;if(q)for(const k of st[r])if(q[k]&&!out.includes(q[k]))out.push(q[k])}
+  return any&&all&&big&&out.length?'All staves':out.join(', ')}
+const allRows=(sid,a,b)=>{const Z=strips(sid),o={};for(let k=a;k<=b;k++)o[Z[k].row]=1;return Object.keys(o).map(Number)};
+const selSt=(sid,v)=>{const o={};for(const r of allRows(sid,v.a,v.b))o[r]=stFor(sid,v.st,r).ix||rowsOf(sid,r).map((_,k)=>k);return o};
+const short=(t,n=44)=>t.length>n?t.slice(0,n-1)+'…':t;
+function passageCover(sid,pid){return coverOf(sid,passage(sid,pid).filter(o=>isPart(o.m)))}
+function passageRange(sid,pid){if(!mapOf(sid)||!sizesOf(sid)||!strips(sid).length)return null;const P=passage(sid,pid);if(P.some(o=>isPart(o.m))){const c=passageCover(sid,pid);return c&&{a:c.a,b:c.b}}
+  const s=P.find(o=>o.m.type==='sec'&&o.m.to),v=s&&secSpan(sid,s.page,s.m);return!v||v.b==null?null:{a:v.a,b:v.b}}
+function passageSt(sid,pid){const c=passageCover(sid,pid);if(!c)return null;const st={};let some=false;for(const r in c.st)if(c.st[r].length){st[r]=c.st[r];if(st[r].length<rowsOf(sid,+r).length)some=true}return some?st:null}
+/* names printed beside the staves of a typeset PDF */
+async function printedNames(d,page,lines){try{const pg=await d.pdf.getPage(page),tc=await pg.getTextContent(),vp=pg.getViewport({scale:1}),W=vp.width,H=vp.height,T=[];
+    for(const t of tc.items){const q=t.str.trim();if(!q||!/^[\p{Script=Latin}\d.,()&♭♯'’\/ -]+$/u.test(q)||/^\d+$/.test(q)||/^[œŒæÆ˙]/.test(q))continue;const [x,y]=vp.convertToViewportPoint(t.transform[4],t.transform[5]),h=Math.hypot(t.transform[2],t.transform[3])||8;T.push({q,h:h/H,x:x/W,x2:(x+t.width)/W,y:(y-h*.35)/H})}
+    return lines.map(l=>{if(!l.rows||!l.rows.length)return null;const n=l.rows.length,G=[],mid=l.rows.map(r=>(r[0]+r[1])/2);
+      for(const t of T.filter(t=>t.x2<=l.left[0]+.006&&t.x>l.left[0]-.25&&t.y>mid[0]-.03&&t.y<mid[n-1]+.03).sort((a,b)=>a.y-b.y||a.x-b.x)){const g=G.find(g=>t.y-g.y2<t.h*1.35);if(g){g.t.push(t);g.y2=t.y}else G.push({t:[t],y1:t.y,y2:t.y})}
+      const out=l.rows.map(()=>''),half=[];
+      for(const g of G){const rows=[];for(const t of g.t){const r=rows.find(r=>Math.abs(r[0].y-t.y)<t.h*.5);if(r)r.push(t);else rows.push([t])}
+        const q=rows.map(r=>r.sort((a,b)=>a.x-b.x).map(t=>t.q).join(' ')).join(' ').replace(/\s+/g,' ').replace(/\b([A-G]) ?[b♭](?=\s|$)/g,'$1♭').trim().slice(0,40);if(!/\p{L}{2}/u.test(q))continue;
+        const y=(g.y1+g.y2)/2,D=mid.map((m,k)=>[Math.abs(m-y),k]).sort((a,b)=>a[0]-b[0]);if(n>1&&D[0][0]>D[1][0]*.5)half.push([q,D[0][1],D[1][1]]);else out[D[0][1]]=out[D[0][1]]||q}
+      for(const [q,a,b] of half){if(!out[a])out[a]=q;if(!out[b])out[b]=q}
+      return out.filter(Boolean).length>=n/2?out:null})}catch(e){return lines.map(()=>null)}}
+/* "Fl." on later lines means the "Flute" of the first */
+function tidyNames(map){const seen={},full={},key=t=>t.replace(/[^\p{L}]/gu,'').slice(0,1).toLowerCase();for(const g of map)for(const l of g.lines){if(!l.names)continue;const n=l.names.length,p=seen[n];
+    if(p&&p.every((t,k)=>!l.names[k]||key(t)===key(l.names[k]))){l.names.forEach((t,k)=>{if(t&&!full[t])full[t]=p[k]});delete l.names;continue}seen[n]=l.names}
+  for(const g of map)for(const l of g.lines)if(l.names)l.names=l.names.map(t=>full[t]||t)}
+const INSTR='Piccolo,Flute 1,Flute 2,Flute,Oboe 1,Oboe 2,Oboe,English horn,Clarinet 1,Clarinet 2,Clarinet,Bass clarinet,Bassoon 1,Bassoon 2,Bassoon,Contrabassoon,Horn 1,Horn 2,Horn 3,Horn 4,Horn,Trumpet 1,Trumpet 2,Trumpet,Trombone 1,Trombone 2,Trombone,Bass trombone,Tuba,Timpani,Percussion,Harp,Celesta,Piano,Voice,Soprano,Alto,Tenor,Baritone,Bass,Violin 1,Violin 2,Violin,Viola,Cello,Double bass'.split(',');
+async function nameStaves(row){const sid=S.score.id,e=numbering(sid).lines[row];if(!e)return;if(!e.line.rows){loading('Finding the staves…');await ensureRows(sid,[e.page]);loading(null)}
+  const l=numbering(sid).lines[row]&&numbering(sid).lines[row].line,n=l&&l.rows?l.rows.length:0;if(!n)return flashMsg('No staves found on this line');
+  const now=namesFor(sid,row)||(await printedNames(S.docs[sid],e.page,[l]))[0]||[],used=[...new Set(mapOf(sid).map.flatMap(g=>g.lines.flatMap(q=>q.names||[])).filter(Boolean))];
+  const pr=dialog({title:'Instruments',html:`<p class="small mute" style="margin:0">Page ${e.page}, line ${e.l+1}, top to bottom. Later lines with ${n} ${n===1?'staff':'staves'} use the same names.</p>`,fields:l.rows.map((_,k)=>({id:'n'+k,label:String(k+1),value:now[k]||''}))}),f=$('#dlgf');
+  f.classList.add('nmd');f.insertAdjacentHTML('beforeend',`<datalist id="inlist">${[...new Set([...used,...INSTR])].map(t=>`<option value="${esc(t)}">`).join('')}</datalist>`);const I=[...f.querySelectorAll('input')];
+  I.forEach((x,k)=>{x.setAttribute('list','inlist');x.onkeydown=ev=>{if(ev.key==='Enter'&&k<I.length-1){ev.preventDefault();I[k+1].focus();I[k+1].select()}};
+    x.onpaste=ev=>{const raw=ev.clipboardData.getData('text').trim(),q=(/\n/.test(raw)?raw.split(/\r?\n/):raw.split(/,|\t/)).map(t=>t.trim()).filter(Boolean);if(q.length>1){ev.preventDefault();q.forEach((t,j)=>{if(I[k+j])I[k+j].value=t})}}});
+  nameCrops(f,S.docs[sid],e.page,l);
+  const v=await pr;if(!v||!S.score||S.score.id!==sid)return;const names=l.rows.map((_,k)=>v['n'+k].trim()),keep=S.bsel;if(JSON.stringify(names)===JSON.stringify(namesFor(sid,row)||[]))return;
+  editMap(e.page,a=>{if(names.some(Boolean))a[e.l].names=names;else delete a[e.l].names;return a});if(keep)setBsel(keep);renderInsp();renderSideSoon()}
+/* the printed label beside each field */
+async function nameCrops(f,d,page,l){try{const pg=await d.pdf.getPage(page),v0=pg.getViewport({scale:1}),fr=Math.min(.13,l.left[0]),cw=100,px=cw*2/fr,vp=pg.getViewport({scale:px/v0.width}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:g,viewport:vp}).promise;
+    const mid=l.rows.map(r=>(r[0]+r[1])/2);f.querySelectorAll('label').forEach((b,k)=>{const h=68,y=mid[k]*c.height,q=document.createElement('canvas');q.width=cw*2;q.height=h;q.getContext('2d').drawImage(c,(l.left[0]+.012-fr)*c.width,y-h*.62,cw*2,h*1.24,0,0,cw*2,h);b.textContent='';b.title='Staff '+(k+1);b.append(q)});f.classList.add('crops')}catch(e){}}
+/* first line in a selection that still needs names, or its first line */
+const rowToName=(sid,st)=>{const R=Object.keys(st).map(Number);return R.find(r=>!namesFor(sid,r))??R[0]};
+const insButton=(sid,st)=>{const t=insText(sid,st);return`<button data-inames="${rowToName(sid,st)}" data-tip="Instruments: ${esc(t||'name the staves on this line')}">${t?esc(short(t)):'Name staves'}</button>`};
+/* where each color is used: {color:[{sid,key,list,v,area}]}, one entry for each passage. Freehand marks over the same measures count as one */
+const AREA={shp:1,hl:1,pen:1,box:1};
+function placesAll(only){const out={},ord=Object.fromEntries(S.proj.scores.map((s,k)=>[s.id,k])),G=new Map(),pre=S.proj.id+'__';
+  for(const [k,arr] of Object.entries(S.pages)){if(!k.startsWith(pre))continue;const [,sid,pg]=k.split('__');if(!(sid in ord))continue;for(const m of arr){if(only&&m.color!==only)continue;const q=m.color+'|'+sid+'|'+(m.pid||m.id);if(!G.has(q))G.set(q,{sid,key:m.pid||m.id,c:m.color,list:[]});G.get(q).list.push({sid,page:+pg,m})}}
+  for(const g of G.values()){g.list.sort((a,b)=>a.page-b.page);const q=g.list.filter(o=>AREA[o.m.type]),o=g.list[0];g.area=q.length>0;if(q.length)g.list=q;g.page=g.list[0].page;
+    const z=!q.length&&o.m.type==='sec'&&mapOf(g.sid)?secSpan(g.sid,o.page,o.m):null;g.v=!mapOf(g.sid)?null:z?{a:z.a,b:z.b??z.a,st:{}}:coverOf(g.sid,g.list);g.y=markBox(g.list[0].m)?.[1]??g.list[0].m.y1??0;(out[g.c]=out[g.c]||[]).push(g)}
+  for(const c in out){const L=out[c].sort((a,b)=>ord[a.sid]-ord[b.sid]||(a.v&&b.v?a.v.a-b.v.a||a.v.b-b.v.b:0)||a.page-b.page||a.y-b.y),R=[];
+    for(const g of L){const free=g.area&&g.v&&!g.list[0].m.pid,h=free&&R.find(h=>{if(h.sid!==g.sid||!h.free)return false;const o=Math.min(g.v.b,h.v.b)-Math.max(g.v.a,h.v.a)+1;if(o>=.5*Math.min(g.v.b-g.v.a+1,h.v.b-h.v.a+1))return true;const Z=strips(g.sid);return g.v.a===h.v.b+1&&Z[g.v.a].row!==Z[h.v.b].row});
+      if(h){h.list.push(...g.list);h.v=coverOf(h.sid,h.list)}else{g.free=free;R.push(g)}}
+    out[c]=R}
+  return out}
+const placeName=g=>g.v?mmText(rangeText(g.sid,g.v.a,g.v.b)):TYPE_NAME[g.list[0].m.type];
+function colorPlaces(c,L=[]){let last='',h=L.filter(g=>g.area).length>1?`<button class="small" data-cmp="${esc(c)}" data-tip="Compare: see these passages lined up, measure by measure">Compare</button>`:'';
+  for(const g of L.slice(0,300)){const o=g.list[0];if(g.sid!==last){last=g.sid;if(S.proj.scores.length>1)h+=`<p class="small mute" style="margin:6px 0 2px">${esc(S.proj.scores.find(s=>s.id===g.sid).name)}</p>`}
+    const ins=g.v?insText(g.sid,g.v.st):'';h+=`<div class="nl" data-j="${esc(g.sid)}|${o.page}|${r1(g.y)}|${esc(o.m.id)}" tabindex="0"><div class="h"><b>${placeName(g)}</b><span class="pg">p. ${o.page}</span></div>${ins?`<div class="t small mute">${esc(ins)}</div>`:''}</div>`}
+  return h||'<p class="empty-side small">Not used yet.</p>'}
+/* ---------- compare: every passage in a color, cut out of the scores and lined up measure by measure ---------- */
+let C=null;/* {c,sid,all,line,marks,only,z,pick:Set,shift:{key:n},L} */
+/* is there anything to compare with? */
+const cmpMany=c=>{const pre=S.proj.id+'__',K=new Set();for(const k in S.pages)if(k.startsWith(pre))for(const m of S.pages[k])if(m.color===c&&AREA[m.type]){K.add(k.split('__')[1]+(m.pid||m.id));if(K.size>1)return true}return false};
+const cmpOpen=()=>!$('#cmp').hidden;
+try{S.cmpPref=JSON.parse(localStorage.getItem('sa_cmp')||'{}')}catch(e){S.cmpPref={}}
+async function openCompare(c,pick){if(!C||C.c!==c||C.p!==S.proj.id)C={p:S.proj.id,c,sid:'',only:false,pick:new Set(),shift:{},all:false,line:true,marks:true,z:1,...S.cmpPref};if(pick)C.pick.add(pick);
+  $('#cmpback').hidden=true;S.sel=null;S.more=[];$('#cmp').hidden=false;$('#cmpb').scrollTo(0,0);cmpHead();$('#cmpb').innerHTML='<p class="mute" style="padding:0 18px">Opening…</p>';
+  const me=C,proj=S.proj,ids=new Set((placesAll(c)[c]||[]).filter(g=>g.area).map(g=>g.sid));for(const id of ids){try{await loadDoc(proj.scores.find(s=>s.id===id))}catch(e){loading(null)}if(C!==me||!cmpOpen())return}
+  const pages={};for(const g of (placesAll(c)[c]||[]))if(g.area&&g.v)(pages[g.sid]=pages[g.sid]||[]).push(...pagesOf(g.sid,g.v.a,g.v.b));
+  await Promise.all(Object.keys(pages).map(id=>ensureRows(id,pages[id])));if(C===me&&cmpOpen()&&S.proj===proj)drawCompare()}
+function closeCompare(back){$('#cmp').hidden=true;$('#cmpb').innerHTML='';if(cmpIO)cmpIO.disconnect();cmpSeq++;const b=$('#cmpback');b.hidden=!back;if(back)b.firstElementChild.textContent='‹ Compare '+cmpName();else redrawAll()}
+const cmpName=()=>{const l=S.proj.labels.find(l=>l.c===C.c);return l?l.name||l.n||'color':'color'};
+function cmpHead(){const P=placesAll(),n=c=>(P[c]||[]).filter(g=>g.area).length,L=C.L=(P[C.c]||[]).filter(g=>g.area),ids=[...new Set(L.map(g=>g.sid))];if(C.sid&&!ids.includes(C.sid))C.sid='';for(const k of C.pick)if(!L.some(g=>g.key===k))C.pick.delete(k);if(!C.pick.size)C.only=false;
+  const on=(k,t,tip)=>`<label class="ck" data-tip="${tip}"><input type="checkbox" data-cset="${k}"${C[k]?' checked':''}>${t}</label>`;
+  $('#cmph').innerHTML=`<b>${esc(cmpName())}</b><span class="cs">${labelsOrdered(S.proj).filter(x=>x.l&&n(x.l.c)).map(({l})=>`<button class="sw${l.c===C.c?' on':''}" data-cmpc="${esc(l.c)}" style="background:${esc(l.c)}" data-tip="${esc((l.name||l.n||'Color').replace(/:/g,''))}: ${n(l.c)} ${n(l.c)===1?'passage':'passages'}" aria-label="${esc(l.name||l.n||l.c)}"></button>`).join('')}</span>`
+    +(ids.length>1?`<select data-csid aria-label="PDF"><option value="">All PDFs</option>${ids.map(i=>`<option value="${esc(i)}"${C.sid===i?' selected':''}>${esc(S.proj.scores.find(s=>s.id===i).name)}</option>`).join('')}</select>`:'')
+    +`<select data-call aria-label="Staves"><option value="">Marked staves</option><option value="1"${C.all?' selected':''}>All staves</option></select>`
+    +on('line','Line up','Line up: start each measure at the same place in every passage')+on('marks','Marks','Marks: show your marks on the music')
+    +`<button class="tb" data-cz="-1" aria-label="Smaller">−</button><button class="tb" data-cz="1" aria-label="Larger">+</button>`
+    +(C.pick.size?`<button data-conly>${C.only?'Show all '+L.length:'Show ticked ('+C.pick.size+')'}</button>`:'')+`<button class="ghost" data-cx data-tip="Close" data-key="Esc" aria-label="Close">✕</button>`}
+/* the key and the section a measure falls in, from numerals and section marks */
+function cmpPlaces(sid){const K=[],Q=[];if(!mapOf(sid))return{K,Q};const pre=pk(sid,'');for(const [k,arr] of Object.entries(S.pages))if(k.startsWith(pre))for(const m of arr){const pg=+k.slice(pre.length);if(m.type==='rn'&&lastKey(m.text)){const v=coverOf(sid,[{page:pg,m}]);if(v)K.push({a:v.a,x:m.x,t:keyName(lastKey(m.text))})}else if(m.type==='sec'&&m.label){const v=secSpan(sid,pg,m);if(v)Q.push({a:v.a,b:v.b,lv:m.level??1,t:m.label})}}
+  K.sort((a,b)=>a.a-b.a||a.x-b.x);Q.sort((a,b)=>a.a-b.a||a.lv-b.lv);return{K,Q}}
+function cmpContext(I,a,b){const k=I.K.filter(k=>k.a<=a).pop()||I.K.find(k=>k.a<=b),q=I.Q.filter(q=>q.a<=a&&(q.b==null?!I.Q.some(o=>o.a>q.a&&o.a<=a&&o.lv<=q.lv):q.b>=a)).pop();return[q&&q.t,k&&k.t]}
+/* pieces of the page for one passage: cells {page,num,seg,bands:[[y1,y2]],x1,x2,s} in page points, s = page points to px */
+function cmpCells(g){const sz=sizesOf(g.sid),px=30*C.z;
+  if(!g.v)return g.list.map(o=>{const [W,H]=sz[o.page-1],q=markBox(o.m),x=[q[0],q[2]].sort((a,b)=>a-b),y=[q[1],q[3]].sort((a,b)=>a-b);return{page:o.page,seg:o.page+'|'+o.m.id,x1:Math.max(0,x[0]-12),x2:Math.min(W,x[1]+12),bands:[[Math.max(0,y[0]-14),Math.min(H,y[1]+14)]],s:px/20}});
+  const Z=strips(g.sid),N=numbering(g.sid),out=[];for(let k=g.v.a;k<=g.v.b;k++){const z=Z[k],[W,H]=sz[z.page-1],l=N.lines[z.row].line,R=l.rows||[],xm=(z.x0+z.x1)/2,Y=R.map((_,i)=>staffY(l,i,xm).map(v=>v*H)),hs=Y.map(y=>y[1]-y[0]).sort((a,b)=>a-b),sh=Math.max(4,hs.length?hs[hs.length>>1]:20),pad=sh*1.5,bands=[];
+    const ix=C.all||!R.length?null:stFor(g.sid,g.v.st,z.row).ix;
+    if(!Y.length)bands.push([z.top*H-pad,z.bot*H+pad]);else if(!ix)bands.push([Y[0][0]-pad,Y[Y.length-1][1]+pad]);else for(let i=0;i<ix.length;i++){let j=i;while(j+1<ix.length&&ix[j+1]===ix[j]+1)j++;bands.push([Y[ix[i]][0]-pad,Y[ix[j]][1]+pad]);i=j}
+    out.push({k,num:z.num,page:z.page,seg:z.row,x1:z.x0*W,x2:Math.min(W,z.x1*W+1),bands:bands.map(([a,b])=>[Math.max(0,a),Math.min(H,b)]),s:px/sh})}
+  return out}
+let cmpIO=null,cmpSeq=0,cmpQ=Promise.resolve();
+function drawCompare(){cmpHead();const seq=++cmpSeq,box=$('#cmpb'),L=C.L.filter(g=>(!C.sid||g.sid===C.sid)&&(!C.only||C.pick.has(g.key))),info={},many=new Set(C.L.map(g=>g.sid)).size>1;if(cmpIO)cmpIO.disconnect();
+  if(!L.length){box.innerHTML='<p class="mute" style="padding:0 18px">Nothing in this color yet.</p>';return}
+  const rows=L.map(g=>({g,cells:S.docs[g.sid]?cmpCells(g):[],sh:C.shift[g.key]||0})),al=rows.filter(r=>r.g.v&&r.cells.length),lo=Math.min(0,...al.map(r=>r.sh)),cols=[];
+  if(C.line)for(const r of al)r.cells.forEach((c,k)=>{const q=k+r.sh-lo;cols[q]=Math.max(cols[q]||0,Math.ceil((c.x2-c.x1)*c.s))});for(let k=0;k<cols.length;k++)cols[k]=cols[k]||40;
+  box.innerHTML=rows.map((r,i)=>{const g=r.g,o=g.list[0],[sec,key]=g.v?cmpContext(info[g.sid]=info[g.sid]||cmpPlaces(g.sid),g.v.a,g.v.b):[],ins=g.v?insText(g.sid,g.v.st):'',mv=C.line&&g.v&&r.cells.length;
+    const meta=[many&&S.proj.scores.find(s=>s.id===g.sid).name,sec,key,ins,'p. '+o.page].filter(Boolean).map(esc).join(' · '),grid=C.line&&g.v;
+    return`<section class="cr"><div class="ch"><input type="checkbox" data-cpick="${esc(g.key)}"${C.pick.has(g.key)?' checked':''} aria-label="Tick ${placeName(g)}"><button class="ghost" data-cj="${esc(g.sid)}|${o.page}|${r1(g.y)}|${esc(o.m.id)}" data-tip="Go to it in the score">${placeName(g)}</button><span class="small mute">${meta}</span>${mv?`<span class="cm"><button class="tb" data-csh="${esc(g.key)}|-1" data-tip="Move one measure left" aria-label="Move one measure left">‹</button><button class="tb" data-csh="${esc(g.key)}|1" data-tip="Move one measure right" aria-label="Move one measure right">›</button></span>`:''}</div>`
+      +(r.cells.length?`<div class="cg${grid?' al':''}"${grid?` style="grid-template-columns:${cols.map(w=>w+'px').join(' ')}"`:''}>${r.cells.map((c,k)=>`<div class="cc" data-r="${i}" data-k="${k}"${grid?` style="grid-column:${k+r.sh-lo+1}"`:''}>${c.num!=null?`<span class="cn">${c.num}</span>`:''}${c.bands.map(([a,b])=>`<div class="cb" style="width:${Math.round((c.x2-c.x1)*c.s)}px;height:${Math.round((b-a)*c.s)}px"><canvas></canvas><svg viewBox="${r1(c.x1)} ${r1(a)} ${r1(c.x2-c.x1)} ${r1(b-a)}"></svg></div>`).join('')}</div>`).join('')}</div>`:`<p class="mute small" style="margin:0 18px">This PDF is not on this device.</p>`)+'</section>'}).join('');
+  const done={};cmpIO=new IntersectionObserver(E=>{for(const e of E){if(!e.isIntersecting)continue;const r=+e.target.dataset.r,sg=rows[r].cells[+e.target.dataset.k].seg,id=r+'|'+sg;if(done[id])continue;done[id]=1;cmpQ=cmpQ.then(()=>seq===cmpSeq?cmpPaint(rows[r],r,sg,seq):0).catch(()=>{})}},{root:box,rootMargin:'500px'});
+  box.querySelectorAll('.cc').forEach(e=>cmpIO.observe(e))}
+/* draw one line of a passage once, then cut it into its measures */
+async function cmpPaint(r,i,sg,seq){const cs=r.cells.map((c,k)=>({c,k})).filter(o=>o.c.seg===sg),d=S.docs[r.g.sid];if(!d||!cs.length)return;const c0=cs[0].c,x1=Math.min(...cs.map(o=>o.c.x1)),x2=Math.max(...cs.map(o=>o.c.x2)),y1=Math.min(...cs.flatMap(o=>o.c.bands.map(b=>b[0]))),y2=Math.max(...cs.flatMap(o=>o.c.bands.map(b=>b[1])));
+  const f=Math.min(c0.s*Math.min(devicePixelRatio||1,2),6000/(x2-x1),6000/(y2-y1)),pg=await d.pdf.getPage(c0.page);if(seq!==cmpSeq)return;const off=document.createElement('canvas');off.width=Math.ceil((x2-x1)*f);off.height=Math.ceil((y2-y1)*f);const g=off.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,off.width,off.height);
+  await pg.render({canvasContext:g,viewport:pg.getViewport({scale:f,offsetX:-x1*f,offsetY:-y1*f})}).promise;if(seq!==cmpSeq)return;
+  const own=new Set(r.g.list.map(o=>o.m.id)),M=C.marks?(S.pages[pk(r.g.sid,c0.page)]||[]).filter(m=>visibleLayer(m.layer)||own.has(m.id)):[],html=M.map(markSVG).join('');
+  for(const {c,k} of cs){const el=$('#cmpb').querySelector(`.cc[data-r="${i}"][data-k="${k}"]`);if(!el)continue;el.querySelectorAll('.cb').forEach((b,q)=>{const [a,z]=c.bands[q],cv=b.firstElementChild,sv=b.lastElementChild;cv.width=Math.max(1,Math.round((c.x2-c.x1)*f));cv.height=Math.max(1,Math.round((z-a)*f));cv.getContext('2d').drawImage(off,(c.x1-x1)*f,(a-y1)*f,cv.width,cv.height,0,0,cv.width,cv.height);
+      sv.innerHTML=html;sv.querySelectorAll('.hit,.handle').forEach(e=>e.remove());sv.querySelectorAll('.rn,.txt').forEach(fitRn);sv.querySelectorAll('.sec').forEach(fitSec)})}}
+$('#cmp').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!C)return;const d=t.dataset;
+  if('cx'in d)closeCompare();else if(d.cmpc)openCompare(d.cmpc);else if('conly'in d){C.only=!C.only;drawCompare()}
+  else if(d.cz){C.z=Math.max(.5,Math.min(3,C.z*(d.cz>0?1.2:1/1.2)));cmpSave();drawCompare()}
+  else if(d.csh){const k=d.csh.lastIndexOf('|'),q=d.csh.slice(0,k);C.shift[q]=(C.shift[q]||0)+ +d.csh.slice(k+1);cmpKeep(drawCompare)}
+  else if(d.cj){const [sid,pg,y,id]=d.cj.split('|');closeCompare(true);if(innerWidth<=820)setSide(false);jumpTo(sid,+pg,+y,id)}});
+const cmpKeep=fn=>{const b=$('#cmpb'),x=b.scrollLeft,y=b.scrollTop;fn();b.scrollLeft=x;b.scrollTop=y};
+const cmpSave=()=>{S.cmpPref={all:C.all,line:C.line,marks:C.marks,z:C.z};try{localStorage.setItem('sa_cmp',JSON.stringify(S.cmpPref))}catch(e){}};
+$('#cmp').addEventListener('change',e=>{const t=e.target,d=t.dataset;if(!C)return;
+  if(d.cset){C[d.cset]=t.checked;cmpSave();cmpKeep(drawCompare)}else if('call'in d){C.all=!!t.value;cmpSave();drawCompare()}else if('csid'in d){C.sid=t.value;drawCompare()}
+  else if(d.cpick){t.checked?C.pick.add(d.cpick):C.pick.delete(d.cpick);if(C.only)cmpKeep(drawCompare);else cmpHead()}});
+$('#cmpback').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b===$('#cmpback').firstElementChild&&C&&S.proj&&C.p===S.proj.id)openCompare(C.c);else $('#cmpback').hidden=true});
+addEventListener('keydown',e=>{if(!cmpOpen())return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();return closeCompare()}if(!/^(INPUT|SELECT)$/.test(e.target.tagName)||e.target.type==='checkbox'){if((e.ctrlKey||e.metaKey)&&'zydcxva'.includes(e.key.toLowerCase()))e.preventDefault();e.stopImmediatePropagation()}},true);
+/* ---- section marks: a start anywhere in a measure, and an optional last measure ---- */
+const toPoint=(sid,b)=>{const z=strips(sid)[b];return{page:z.page,x:(z.x0+z.x1)/2,y:(z.top+z.bot)/2}};
+function secSpan(sid,page,m){const sz=sizesOf(sid);if(!sz||!sz[page-1]||!mapOf(sid))return null;const [W,H]=sz[page-1],a=stripAt(sid,page,m.x/W+.01,(m.y1+Math.min(m.y2,m.y1+20))/2/H);if(a<0)return null;
+  const b=m.to?stripAt(sid,m.to.page,m.to.x,m.to.y):-1;return{a,b:b>=a?b:null}}
+const spanText=(sid,v)=>v?rangeText(sid,v.a,v.b??v.a):'';
+const secRange=(sid,page,m)=>{const v=secSpan(sid,page,m);return v?mmText(spanText(sid,v)):''};
+function moveSec(sid,page,m,a,b){const v=secSpan(sid,page,m),n={...m};let pg=page;if(!v||v.a!==a){const o=rangeBoxes(sid,a,a)[0];pg=o.page;n.x=o.x1;n.y1=o.y1;n.y2=o.y2}if(b==null)delete n.to;else n.to=toPoint(sid,b);return{page:pg,m:n}}
+/* dragged past its last measure: keep its length */
+function fixSec(sid,page,o,m){if(m.type!=='sec'||!m.to)return m;const v=secSpan(sid,page,o),w=secSpan(sid,page,m);if(v&&v.b!=null&&w&&w.a>v.b)m.to=toPoint(sid,Math.min(strips(sid).length-1,w.a+v.b-v.a));return m}
+function parseSpan(sid,t,cur){const q=String(t).match(/^\D*(\d+)(?:\D+(\d+))?\D*$/);if(!q)return null;const Z=strips(sid),n=+q[1],a=cur!=null&&Z[cur].num===n?cur:findNum(sid,n,cur!=null?Z[cur].seg:0);let b=null;
+  if(a<0){flashMsg('No measure '+n);return null}
+  if(q[2]&&+q[2]!==n){b=-1;for(let k=a;k<Z.length;k++)if(Z[k].num===+q[2]){b=k;break}if(b<0){flashMsg(`No measure ${q[2]} after ${n}`);return null}}
+  return{a,b}}
+/* new section mark in place of an old one; a color on the same measures follows */
+function commitSec(sid,page,m,next){const pr=m.pid&&passage(sid,m.pid).some(o=>isPart(o.m))&&passageRange(sid,m.pid),o=secSpan(sid,page,m),n=secSpan(sid,next.page,next.m),st=pr?passageSt(sid,m.pid):null;
+  asOne(()=>{if(next.page===page)mutateIn(sid,page,a=>a.map(x=>x.id===m.id?next.m:x));else{mutateIn(sid,page,a=>a.filter(x=>x.id!==m.id));mutateIn(sid,next.page,a=>a.concat(next.m))}
+    if(pr&&o&&n&&pr.a===o.a&&pr.b===(o.b??o.a)&&(n.a!==o.a||n.b!==o.b))resizePassage(sid,m.pid,n.a,n.b??n.a,st)});
+  if(S.bsel&&S.bsel.pid===m.pid&&m.pid){const r=passageRange(sid,m.pid);if(r)setBsel({...S.bsel,...r})}else if(S.sel&&S.sel.id===m.id){S.sel={i:next.page,id:m.id};redrawAll();renderInsp()}
+  if(next.page!==page)scrollToPage(next.page,Math.max(1,next.m.y1-60))}
+/* swap a passage's marks for new ones, as one undo step */
+function putPassage(sid,pid,next){const pages=new Set([...passage(sid,pid).map(o=>o.page),...next.map(o=>o.page)]);
+  asOne(()=>{for(const pg of [...pages].sort((a,b)=>a-b))mutateIn(sid,pg,a=>a.filter(m=>m.pid!==pid).concat(next.filter(o=>o.page===pg).map(o=>o.m)))})}
+const OVER={line:1,arrow:1,bracket:1};
+function partsFor(sid,a,b,pid,look,st,free){return rangeBoxes(sid,a,b,st).map(q=>{const o={...q};for(const f of free||[])if(f.row===o.row)for(const k of['x1','y1','x2','y2'])if(Math.abs(f.s[k]-q[k])<.2)o[k]=r1(q[k]+f.d[k]);
+  const m={id:'m_'+uid(),layer:look.layer,color:look.color,type:'shp',kind:look.kind||'fill',w:look.w||1.6,x1:o.x1,y1:o.y1,x2:o.x2,y2:o.y2,pid},dy=look.dy||0;
+  if(OVER[m.kind]){m.bx=[o.x1,o.y1,o.x2,o.y2];const y=r1(o.y1-3+dy);m.y1=y;m.y2=m.kind==='bracket'?r1(y+6):y;m.x1=r1(o.x1+2);m.x2=r1(o.x2-2);if(m.kind==='arrow'&&!o.last)m.kind='line',m.ak=1;if(dy)m.dy=dy}
+  if(o.open&&m.kind!=='fill'&&m.kind!=='line'&&m.kind!=='arrow')m.open=o.open;return{page:o.page,m}})}
+/* how far each box was pulled away from its measures by hand */
+function freeOf(sid,pid){const r=passageRange(sid,pid),B=passage(sid,pid).filter(o=>isPart(o.m));if(!r||!B.length)return null;const Q=rangeBoxes(sid,r.a,r.b,passageSt(sid,pid));if(Q.length!==B.length)return null;
+  return Q.map((s,k)=>{const q=partBox(B[k].m);return{row:s.row,s,d:{x1:q[0]-s.x1,y1:q[1]-s.y1,x2:q[2]-s.x2,y2:q[3]-s.y2}}})}
+const lookOf=m=>({color:m.color,layer:m.layer,kind:m.ak?'arrow':m.kind,w:m.w,dy:m.dy||0});
+const partLook=P=>{const o=P.find(o=>isPart(o.m));return o&&lookOf(o.m)};
+const placeSec=(sid,a,b,m)=>{const o=rangeBoxes(sid,a,a)[0];return{page:o.page,m:{...m,x:o.x1,y1:o.y1,y2:o.y2,to:toPoint(sid,b)}}};
+function placeNote(sid,a,b,m,st){const o=rangeBoxes(sid,a,b,st)[0],W=sizesOf(sid)[o.page-1][0];return{page:o.page,m:{...m,x:r1(Math.max(o.x1+8,Math.min(o.x2-8,W-60))),y:r1(Math.max(10,o.y1-10))}}}
+function resizePassage(sid,pid,a,b,st){const look=partLook(passage(sid,pid));syncPassage(sid,pid,look?partsFor(sid,a,b,pid,look,st,freeOf(sid,pid)):[],a,b,st)}
+/* new boxes for a passage; its section and note follow when they were on the same measures */
+function syncPassage(sid,pid,next,a,b,st){const old=passageRange(sid,pid),P=passage(sid,pid),was=old?rangeText(sid,old.a,old.b):null,same=old&&old.a===a&&old.b===b,wi=old?insText(sid,selSt(sid,{...old,st:passageSt(sid,pid)})):'',ni=insText(sid,selSt(sid,{a,b,st}));next=[...next];
+  for(const o of P){if(isPart(o.m))continue;const fix=m=>m.ins&&m.ins===wi?{...m,ins:ni}:m;
+    if(same)next.push({page:o.page,m:o.m.type==='note'?fix(o.m):o.m});
+    else if(o.m.type==='sec'){const v=secSpan(sid,o.page,o.m);next.push(!v||!old?o:moveSec(sid,o.page,o.m,v.a===old.a?a:v.a,v.b==null?null:v.b===old.b?b:v.b))}
+    else if(o.m.type==='note'){const m=fix(o.m.measures===was?{...o.m,measures:rangeText(sid,a,b)}:o.m);next.push(old&&old.a===a?{page:o.page,m}:placeNote(sid,a,b,m,st))}else next.push(o)}
+  putPassage(sid,pid,next)}
+/* boxes moved or resized by hand, like any other shape */
+function commitFree(sid,pid,cur){const parts=passage(sid,pid).filter(o=>isPart(o.m)).map(o=>{const m={...(cur[o.m.id]||o.m)};if(m.x2<m.x1&&!OVER[m.kind])[m.x1,m.x2]=[m.x2,m.x1];if(m.y2<m.y1&&!OVER[m.kind])[m.y1,m.y2]=[m.y2,m.y1];return{page:o.page,m}}),c=coverOf(sid,parts);
+  if(!c){putPassage(sid,pid,parts.concat(passage(sid,pid).filter(o=>!isPart(o.m))));return clearBsel()}
+  syncPassage(sid,pid,parts,c.a,c.b,Object.keys(c.st).some(r=>c.st[r].length)?c.st:null);const r=passageRange(sid,pid);if(r)setBsel({...S.bsel,...r,pid,st:passageSt(sid,pid)})}
+function freeShift(m,dx,dy){const n=clone(m);moveMark(n,dx,dy);if(OVER[m.kind]&&m.bx&&Math.abs(dy)<20){n.bx[1]=m.bx[1];n.bx[3]=m.bx[3];n.dy=r1((m.dy||0)+dy);if(!n.dy)delete n.dy}return n}
+function freePull(sid,page,m,h,p){const n=clone(m);let [x,y]=p;const W=sizesOf(sid)[page-1][0];
+  if(/x/.test(h))for(const z of strips(sid))if(z.page===page)for(const v of[z.x0,z.x1])if(Math.abs(v*W-x)<2.5)x=r1(v*W);
+  for(const k of h.match(/[xy][12]/g)){if(OVER[m.kind]){if(k[0]!=='x')continue;n.bx[k==='x1'?0:2]=r1(n.bx[k==='x1'?0:2]+x-m[k]);n[k]=x}else n[k]=k[0]==='x'?x:y}
+  return Math.abs(n.x2-n.x1)<3||!OVER[m.kind]&&Math.abs(n.y2-n.y1)<3?m:n}
+function freeDown(e,svg,h,id){const sid=S.score.id,i=+svg.dataset.i,all={};for(const o of passage(sid,S.bsel?S.bsel.pid:findMark(i,id).pid))if(isPart(o.m))all[o.m.id]=o;drag={k:'free',svg,i,h,id,start:svgPt(svg,e),all,cur:{},moved:false};svg.setPointerCapture(e.pointerId)}
+function freeMove(e){const d=drag,p=svgPt(d.svg,e),dx=r1(p[0]-d.start[0]),dy=r1(p[1]-d.start[1]);if(!d.moved&&Math.abs(dx)+Math.abs(dy)<1.5)return;d.moved=true;
+  if(d.h)d.cur={[d.id]:freePull(S.score.id,d.i,d.all[d.id].m,d.h,p)};else for(const k in d.all)d.cur[k]=freeShift(d.all[k].m,dx,dy);
+  for(const k in d.cur){const g=document.querySelector(`.pgw[data-i="${d.all[k].page}"] [data-id="${CSS.escape(k)}"]`);if(g)g.outerHTML=markSVG(d.cur[k])}drawBsel()}
+function setBsel(v){S.bsel=v;if(v){S.sel=null;S.more=[]}drawBsel();renderInsp()}
+function clearBsel(){if(S.bsel){S.bsel=null;drawBsel();renderInsp()}}
+function changeSel(x){const v={...S.bsel,...x},sid=S.score.id;if(v.pid)resizePassage(sid,v.pid,v.a,v.b,v.st);setBsel(v)}
+const changeRange=(a,b)=>{changeSel({a,b});ensureSel()};
+/* staves for lines that were not looked at yet */
+async function ensureSel(){const v=S.bsel,sid=S.score&&S.score.id;if(!v)return;if(await ensureRows(sid,pagesOf(sid,v.a,v.b))&&S.bsel===v&&S.score&&S.score.id===sid){if(v.pid&&v.st)resizePassage(sid,v.pid,v.a,v.b,v.st);drawBsel();renderInsp()}}
+async function pickPassage(sid,pid){let r=passageRange(sid,pid);if(!r)return;setBsel({...r,pid,st:passageSt(sid,pid)});const v=S.bsel;if(await ensureRows(sid,pagesOf(sid,r.a,r.b))&&S.bsel===v&&S.score.id===sid){if(drag&&drag.k==='free')return;setBsel({...v,st:passageSt(sid,pid)})}}
+function bselSVG(i){const v=S.bsel;if(!v||!mapped())return'';
+  const own=v.pid?passage(S.score.id,v.pid).filter(o=>isPart(o.m)):[];
+  if(own.length)return own.filter(o=>o.page===i).map(({m:m0})=>{const m=drag&&drag.k==='free'&&drag.cur[m0.id]||m0,c=(h,x,y,k)=>`<circle class="handle rs ${k}" data-ph="${esc(m.id)}|${h}" cx="${r1(x)}" cy="${r1(y)}" r="3.4"/>`;
+    if(OVER[m.kind])return c('x1',m.x1,m.y1,'ew')+c('x2',m.x2,m.y1,'ew');
+    return`<rect class="br on" x="${Math.min(m.x1,m.x2)}" y="${Math.min(m.y1,m.y2)}" width="${r1(Math.abs(m.x2-m.x1))}" height="${r1(Math.abs(m.y2-m.y1))}"/>`+boxHandles(m).map(q=>c(...q)).join('')}).join('');const B=rangeBoxes(S.score.id,v.a,v.b,v.st),R0=B[0].row,R1=B[B.length-1].row;
+  const h=(q,w)=>{const x=w==='a'?q[0].x1:q[0].x2,t=q[0].y1,u=q[q.length-1].y2;return`<g data-bh="${w}"><rect x="${r1(x-7)}" y="${t}" width="14" height="${r1(u-t)}" fill="transparent"/><line x1="${x}" y1="${t}" x2="${x}" y2="${u}"/><circle cx="${x}" cy="${r1((t+u)/2)}" r="4"/></g>`};
+  const f=B.filter(o=>o.row===R0),l=B.filter(o=>o.row===R1);
+  return B.map(o=>o.page!==i?'':`<rect class="br${v.pid?' on':''}${o.guess?' gs':''}" x="${o.x1}" y="${o.y1}" width="${r1(o.x2-o.x1)}" height="${r1(o.y2-o.y1)}"/>`).join('')+(f[0].page===i?h(f,'a'):'')+(l[0].page===i?h(l,'b'):'')}
+function drawBsel(){document.querySelectorAll('#pages .bs').forEach(g=>g.remove());const v=S.bsel;if(!v||!mapped())return;
+  for(const i of new Set([...pagesOf(S.score.id,v.a,v.b),...(v.pid?passage(S.score.id,v.pid).map(o=>o.page):[])])){const svg=pageEl(i)?.querySelector('svg');if(!svg)continue;const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','bs');g.innerHTML=bselSVG(i);svg.appendChild(g)}}
+/* pointer */
+let allSt=lsGet('sa_allst')==='1';
+function ptStrip(e,near){const el=document.elementFromPoint(e.clientX,e.clientY),svg=el&&el.closest&&el.closest('#pages svg[data-i]');if(!svg)return null;
+  const i=+svg.dataset.i,p=svgPt(svg,e),[W,H]=sizesOf(S.score.id)[i-1],x=p[0]/W,y=p[1]/H,k=stripAt(S.score.id,i,x,y,near);return k<0?null:{k,x,y}}
+/* staves between where the drag began and where it is now */
+function pickSt(p,q){if(allSt)return null;const sid=S.score.id,Z=strips(sid),r=Z[p.k].row,t=Z[q.k].row,L=numbering(sid).lines,A=L[r].line,B=L[t].line,s=staffAt(A,p.x,p.y);if(s<0)return null;
+  // starting between the two staves of a piano means both
+  if(A.rows.length===2&&p.y>staffY(A,0,p.x)[1]&&p.y<staffY(A,1,p.x)[0])return null;
+  if((B.rows||[]).length&&B.rows.length!==A.rows.length)return{[r]:[s],[t]:[staffAt(B,q.x,q.y)]};
+  const u=(B.rows||[]).length?staffAt(B,q.x,q.y):s,lo=Math.min(s,u),hi=Math.max(s,u),o=[];for(let k=lo;k<=hi;k++)o.push(k);return{[r]:o}}
+function toggleStaff(h){const v=S.bsel,sid=S.score.id,Z=strips(sid),row=Z[h.k].row,R0=Z[v.a].row,R1=Z[v.b].row,n=rowsOf(sid,row).length;if(row<R0||row>R1||n<2)return;const s=staffAt(numbering(sid).lines[row].line,h.x,h.y),st={};
+  for(let r=R0;r<=R1;r++){const c=rowsOf(sid,r).length;if(c)st[r]=stFor(sid,v.st,r).ix||Array.from({length:c},(_,k)=>k)}
+  const on=st[row].includes(s);if(on&&st[row].length===1)return;
+  for(let r=row;r<=R1;r++)if(st[r]&&st[r].length&&rowsOf(sid,r).length===n){const q=on?st[r].filter(k=>k!==s):[...new Set([...st[r],s])].sort((a,b)=>a-b);if(q.length)st[r]=q}
+  changeSel({st:Object.keys(st).every(r=>st[r].length===rowsOf(sid,+r).length)?null:st})}
+function barsDown(e,svg,end){const v=S.bsel;let fix,from=null;
+  if(end)fix=end==='a'?v.b:v.a;
+  else{const h=ptStrip(e,.03);if(!h){clearBsel();return}if(v&&(e.metaKey||e.ctrlKey||e.altKey))return toggleStaff(h);const more=e.shiftKey&&v;
+    fix=more?(h.k<v.a?v.b:v.a):h.k;from=more?v.from||null:h;setBsel({a:Math.min(fix,h.k),b:Math.max(fix,h.k),pid:more?v.pid:undefined,st:from?pickSt(from,h):more?v.st:null,from})}
+  drag={k:'bars',svg,i:+svg.dataset.i,fix,end,from,at:from,was:end||e.shiftKey?v:null};svg.setPointerCapture(e.pointerId)}
+function barsMove(e){const r=viewer.getBoundingClientRect();if(e.clientY>r.bottom-30)viewer.scrollBy(0,14);else if(e.clientY<r.top+30)viewer.scrollBy(0,-14);
+  const h=ptStrip(e);if(!h)return;const k=h.k;let a=Math.min(drag.fix,k),b=Math.max(drag.fix,k);if(drag.end==='a'){a=Math.min(k,drag.fix);b=drag.fix}else if(drag.end==='b'){a=drag.fix;b=Math.max(k,drag.fix)}
+  drag.at=h;const st=drag.from?pickSt(drag.from,h):S.bsel.st;
+  if(a!==S.bsel.a||b!==S.bsel.b||JSON.stringify(st)!==JSON.stringify(S.bsel.st)){S.bsel={...S.bsel,a,b,st};drawBsel();const el=$('#brange');if(el)el.value=rangeText(S.score.id,a,b)}}
+async function barsUp(d){let v=S.bsel;if(!v)return;const sid=S.score.id;drawBsel();renderInsp();
+  if(await ensureRows(sid,pagesOf(sid,v.a,v.b))){if(S.bsel!==v||!S.score||S.score.id!==sid)return;if(d.from)v=S.bsel={...v,st:pickSt(d.from,d.at)}}
+  if(v.pid&&d.was&&(d.was.a!==v.a||d.was.b!==v.b||JSON.stringify(d.was.st)!==JSON.stringify(v.st)))resizePassage(sid,v.pid,v.a,v.b,v.st);drawBsel();renderInsp()}
+/* choosing what the measures are */
+const BSHAPES=[['fill','Shaded'],['rect','Box'],['ellipse','Circle'],['bracket','Bracket above'],['line','Line above'],['arrow','Arrow above']],BW=[[.8,'Thin'],[1.6,'Medium'],[2.6,'Thick'],[4,'Heavy']];
+let bshape=lsGet('sa_bshape')||'fill',bw=1.6;
+function bselBar(){const el=$('#insp'),v=S.bsel,sid=S.score.id,P=v.pid?passage(sid,v.pid):[],look=partLook(P),bad=look?[]:[...new Set(rangeBoxes(sid,v.a,v.b,v.st).filter(o=>o.guess).map(o=>o.page))],box=P.find(o=>isPart(o.m)),sec=P.some(o=>o.m.type==='sec'),note=P.some(o=>o.m.type==='note');
+  const sw=labelsOrdered(S.proj).map(({l,sep})=>sep!=null?'<span class="swsep"></span>':`<button class="sw${box&&box.m.color===l.c?' on':''}" data-bc="${esc(l.c)}" style="background:${esc(l.c)}" data-tip="${esc(swTip(l))}" aria-label="${esc(l.name||l.n||l.c)}"></button>`).join('');
+  const to=S.proj.scores.filter(s=>s.id!==sid&&mapOf(s.id));
+  el.hidden=false;el.innerHTML=`<label class="small">mm. <input id="brange" value="${esc(rangeText(sid,v.a,v.b))}" aria-label="Measures" data-tip="Measures: type a range, such as 41-56"></label><select data-bst aria-label="Staves" data-tip="Staves: drag over the ones you want. Ctrl-click or Cmd-click a staff to add or remove it"><option value="">${v.st?'Picked staves':'All staves'}</option>${v.st?'<option value="now">All staves</option>':''}${allSt?'<option value="pick">Pick by dragging</option>':'<option value="all">Always all staves</option>'}</select><select data-bshape aria-label="Shape" data-tip="Shape">${BSHAPES.map(([k,n])=>`<option value="${k}"${(look?look.kind:bshape)===k?' selected':''}>${n}</option>`).join('')}</select>${(look?look.kind:bshape)!=='fill'?`<select data-bw aria-label="Thickness" data-tip="Thickness">${BW.map(([k,n])=>`<option value="${k}"${(look?look.w:bw)===k?' selected':''}>${n}</option>`).join('')}</select>`:''}${sw}${box?`<select data-blay aria-label="Layer" data-tip="Layer">${S.proj.layers.map(l=>`<option value="${esc(l.id)}"${l.id===box.m.layer?' selected':''}>${esc(l.name)}</option>`).join('')}</select>`:''}${insButton(sid,selSt(sid,v))}${box&&cmpMany(box.m.color)?`<button data-cmp1="${esc(box.m.color)}" data-tip="Compare: see every passage in this color, lined up">Compare</button>`:''}<button data-bk="sec">${sec?'Edit section':'Section'}</button><button data-bk="note">${note?'Open note':'Note'}</button>${P.length&&to.length?`<select data-bcopy aria-label="Copy to" data-tip="Copy to: put this mark on the same measures in another PDF"><option value="">Copy to…</option>${to.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select>`:''}${box?'<button class="del" data-bk="del">Delete</button>':''}<button class="ghost" data-bk="close" title="Done (Esc)">✕</button>${bad.length?`<span class="small" style="color:#b26a00">Different staves on p. ${bad.join(', ')}. Check the dashed boxes.</span>`:''}`}
+function restyle(x){const v=S.bsel,sid=S.score.id,P=passage(sid,v.pid),look=partLook(P);if(!look)return;const n={...look,...x},re=n.kind!==look.kind||n.dy!==look.dy;
+  putPassage(sid,v.pid,(re?partsFor(sid,v.a,v.b,v.pid,n,v.st,freeOf(sid,v.pid)):P.filter(o=>isPart(o.m)).map(o=>({page:o.page,m:{...o.m,layer:n.layer,color:n.color,w:n.w}}))).concat(P.filter(o=>!isPart(o.m))));drawBsel();renderInsp()}
+function colorBars(c){const v=S.bsel,sid=S.score.id,pid=v.pid||'q_'+uid(),P=passage(sid,pid),box=P.find(o=>isPart(o.m));let next;
+  if(box)next=P.map(o=>isPart(o.m)||(o.m.type==='sec'&&o.m.color===box.m.color)?{page:o.page,m:{...o.m,color:c}}:o);
+  else next=partsFor(sid,v.a,v.b,pid,{color:c,layer:layerFor(bshape==='fill'?'hl':'shp',c),kind:bshape,w:bw},v.st).concat(P);
+  putPassage(sid,pid,next);setBsel({...v,pid})}
+async function sectionBars(){const v=S.bsel,sid=S.score.id,pid=v.pid||'q_'+uid(),P=passage(sid,pid),old=P.find(o=>o.m.type==='sec'),box=P.find(o=>isPart(o.m));if(old){await editSection(old.page,old.m);return renderInsp()}
+  const r=await secDialog('Section '+mmText(rangeText(sid,v.a,v.b)),'',S.secLevel??1,false);if(!r||!S.score||S.score.id!==sid)return;S.secLevel=+r.level;const color=box?box.m.color:S.tc.sec;
+  putPassage(sid,pid,P.concat(placeSec(sid,v.a,v.b,{id:'m_'+uid(),layer:layerFor('sec',color),color,type:'sec',sv:2,level:+r.level,label:r.label.trim()||'Section',pid})));setBsel({...v,pid})}
+async function noteBars(){const v=S.bsel,sid=S.score.id,pid=v.pid||'q_'+uid(),P=passage(sid,pid),old=P.find(o=>o.m.type==='note');if(old){await openNote(old.page,old.m.id);return renderInsp()}
+  const r=await dialog({title:'New note',fields:noteFields({measures:rangeText(sid,v.a,v.b),ins:insText(sid,selSt(sid,v))}),ok:'Add note'});if(!r||!r.text.trim()||!S.score||S.score.id!==sid)return;
+  putPassage(sid,pid,P.concat(placeNote(sid,v.a,v.b,{id:'m_'+uid(),layer:layerFor('note',S.tc.note),color:S.tc.note,type:'note',text:r.text.trim(),measures:r.measures.trim(),...(r.ins.trim()?{ins:r.ins.trim()}:{}),...parseLink(r.essay),loc:r.loc.trim(),pid},v.st)));setBsel({...v,pid})}
+function deleteBars(){const v=S.bsel;if(!v||!v.pid)return;const sid=S.score.id;putPassage(sid,v.pid,passage(sid,v.pid).filter(o=>!isPart(o.m)));clearBsel()}
+function findNum(sid,n,seg,from=0){const Z=strips(sid);let f=-1;for(let k=from;k<Z.length;k++)if(Z[k].num===n){if(Z[k].seg===seg)return k;if(f<0)f=k}return f}
+function copyBars(to){const v=S.bsel,sid=S.score.id,Z=strips(sid),A=Z[v.a],B=Z[v.b],t=S.proj.scores.find(s=>s.id===to),a=sizesOf(to)?findNum(to,A.num,A.seg):-2;if(a===-2)return flashMsg('Open '+t.name+' once first');let b=-1;if(a>=0){const T=strips(to);for(let k=a;k<T.length;k++)if(T[k].num===B.num&&T[k].seg-T[a].seg===B.seg-A.seg){b=k;break}}
+  if(b<0)return flashMsg(`${t.name} has no ${mmText(rangeText(sid,v.a,v.b))}`);
+  const P=passage(sid,v.pid),look=partLook(P),pid='q_'+uid(),r0=strips(to)[a].row,src=stFor(sid,v.st,A.row).ix,st=src&&rowsOf(to,r0).length===rowsOf(sid,A.row).length?{[r0]:src}:null,next=look?partsFor(to,a,b,pid,look,st):[];
+  if(look&&next.every(o=>(S.pages[pk(to,o.page)]||[]).some(m=>isPart(m)&&['color','kind','x1','y1','x2'].every(k=>m[k]===o.m[k]))))return flashMsg('Already in '+t.name);
+  for(const o of P){const m={...clone(o.m),id:'m_'+uid(),pid};if(m.type==='sec')next.push(placeSec(to,a,b,m));else if(m.type==='note')next.push(placeNote(to,a,b,m,st))}
+  putPassage(to,pid,next);flashMsg('Copied to '+t.name)}
+function typeRange(t){const q=String(t).match(/^\D*(\d+)(?:\D+(\d+))?\D*$/),sid=S.score.id,v=S.bsel;if(!q){renderInsp();return}
+  const Z=strips(sid),a=findNum(sid,+q[1],Z[v.a].seg);let b=a;if(a>=0&&q[2]){b=-1;for(let k=a;k<Z.length;k++)if(Z[k].num===+q[2]){b=k;break}}
+  if(a<0||b<0){flashMsg('No measure '+(a<0?q[1]:q[2]));renderInsp();return}
+  changeRange(a,b);const s=Z[a];scrollToPage(s.page,Math.max(1,s.top*sizesOf(sid)[s.page-1][1]-60))}
+$('#insp').addEventListener('click',e=>{const q=e.target.closest('[data-cmp1]');if(q)return openCompare(q.dataset.cmp1);const n=e.target.closest('[data-inames]');if(n&&S.score)nameStaves(+n.dataset.inames)});
+$('#insp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!S.bsel)return;if(b.dataset.bc)return colorBars(b.dataset.bc);const k=b.dataset.bk;if(k==='sec')sectionBars();else if(k==='note')noteBars();else if(k==='del')deleteBars();else if(k==='close')clearBsel()});
+$('#insp').addEventListener('change',e=>{const t=e.target;if(!S.bsel)return;if(t.id==='brange')typeRange(t.value);
+  else if(t.hasAttribute('data-blay'))restyle({layer:t.value});
+  else if(t.hasAttribute('data-bshape')){bshape=t.value;lsSet('sa_bshape',bshape);restyle({kind:bshape,dy:0});renderInsp()}
+  else if(t.hasAttribute('data-bw')){bw=+t.value;restyle({w:bw})}
+  else if(t.hasAttribute('data-bst')){if(t.value==='all'){allSt=true;lsSet('sa_allst','1')}if(t.value==='pick'){allSt=false;lsSet('sa_allst','0');renderInsp();flashMsg('Drag over the staves you want')}else if(t.value)changeSel({st:null})}
+  else if(t.hasAttribute('data-bcopy')&&t.value){copyBars(t.value);t.value=''}});
+$('#insp').addEventListener('keydown',e=>{const b=e.target.id==='brange';if((b||e.target.hasAttribute('data-irange'))&&(e.key==='Enter'||e.key==='Escape')){e.preventDefault();if(e.key==='Escape')e.target.value=e.target.defaultValue;e.target.blur()}});
+/* true when the key was used */
+function bselKey(e,mod){const v=S.bsel;if(!v||!S.score)return false;const sid=S.score.id,n=strips(sid).length,k=e.key,c=k.toLowerCase();
+  if(mod&&(c==='c'||c==='x')){const look=v.pid&&partLook(passage(sid,v.pid));if(!look)return false;const r=strips(sid)[v.a].row;S.clip={psg:{n:v.b-v.a,look,ix:stFor(sid,v.st,r).ix,of:rowsOf(sid,r).length}};lsSet('sa_clip',JSON.stringify(S.clip));if(c==='x')deleteBars();else flashMsg('Copied');return true}
+  if(mod)return false;
+  if(k==='Escape'){clearBsel();return true}
+  if((k==='Delete'||k==='Backspace')&&v.pid){deleteBars();return true}
+  if(S.tool==='sel'&&k.startsWith('Arrow')&&v.pid&&partLook(passage(sid,v.pid))){const q=e.shiftKey?5:1,dx=k==='ArrowLeft'?-q:k==='ArrowRight'?q:0,dy=k==='ArrowUp'?-q:k==='ArrowDown'?q:0,cur={};for(const o of passage(sid,v.pid))if(isPart(o.m))cur[o.m.id]=freeShift(o.m,dx,dy);commitFree(sid,v.pid,cur);return true}
+  if(k==='ArrowRight'||k==='ArrowLeft'){const d=k==='ArrowRight'?1:-1,a=e.shiftKey?v.a:v.a+d,b=v.b+d;if(a>=0&&b<n&&b>=a)changeRange(a,b);return true}
+  if((k==='ArrowUp'||k==='ArrowDown')&&v.pid){const look=partLook(passage(sid,v.pid));if(!look||!OVER[look.kind])return false;restyle({dy:(look.dy||0)+(k==='ArrowUp'?-1:1)*(e.shiftKey?5:1)});return true}
+  return false}
+function pastePassage(){const q=S.clip.psg;if(!mapped()){flashMsg('Find measures first');return}const sid=S.score.id,h=hoverPt,[W,H]=h?sizesOf(sid)[h.i-1]:[1,1],a=h?stripAt(sid,h.i,h.p[0]/W,h.p[1]/H,.05):S.bsel?S.bsel.a:-1;if(a<0)return;
+  const b=Math.min(strips(sid).length-1,a+q.n),pid='q_'+uid(),lay=S.proj.layers.some(l=>l.id===q.look.layer)?q.look.layer:S.layer,row=strips(sid)[a].row,st=q.ix&&rowsOf(sid,row).length===q.of?{[row]:q.ix}:null;putPassage(sid,pid,partsFor(sid,a,b,pid,{...q.look,layer:lay},st));setBsel({a,b,pid,st})}
+
+/* ---------- recordings ---------- */
+/* p.recs=[{id,sid,name,ref,size,type,dur,taps}]. A tap is {t,p,x,y,n,j}: seconds into the recording, then the page and a point inside
+   the measure (shares of the page), so taps stay put when barlines are fixed. n = how many measures the tap was meant to cover, j = you
+   clicked this measure while tapping, so the players jumped here. Taps are kept in the order they are heard. */
+const A=new Audio();A.preload='auto';for(const k of['preservesPitch','webkitPreservesPitch','mozPreservesPitch'])if(k in A)A[k]=true;
+const R={id:null,url:null,state:'off',at:0,from:0,follow:true,tap:null,row:null,pass:null,ctx:null,gain:null,seq:0,rate:1,missing:false};
+const recsOf=sid=>(S.proj&&S.proj.recs||[]).filter(r=>r.sid===sid);
+const recBy=id=>(S.proj&&S.proj.recs||[]).find(r=>r.id===id);
+const recNow=()=>R.id?recBy(R.id):null;
+const recOpen=()=>!$('#rec').hidden;
+const clock=t=>{t=Math.max(0,Math.floor(t||0));const h=Math.floor(t/3600),m=Math.floor(t/60)%60,s=String(t%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+s:m+':'+s};
+/* every measure heard, in order: {t,e,k} with k the measure counted through the PDF */
+let tlc={};
+function timeline(r){
+  if(!r||!mapOf(r.sid))return[];const Z=strips(r.sid);if(tlc.Z===Z&&tlc.taps===r.taps&&tlc.dur===r.dur)return tlc.out;
+  const T=(r.taps||[]).map(a=>({...a,k:stripAt(r.sid,a.p,a.x,a.y,.05)})).filter(a=>a.k>=0),out=[];
+  T.forEach((a,i)=>{const b=T[i+1],n=Math.max(1,a.n||1);let c,e;
+    if(b){const d=b.k-a.k;c=d>0&&(!b.j||d<=n)?d:n;e=b.t}
+    else{const q=out[out.length-1];c=n;const len=q?q.e-q.t:2;e=a.t+len*n;const z=a.k+n-1;if(z>=Z.length-1||Z[z+1].seg!==Z[z].seg)e=Math.max(e,r.dur||0);if(r.dur)e=Math.max(a.t+.05,Math.min(e,r.dur))}
+    c=Math.min(c,Z.length-a.k);
+    /* the last chord rings on, so measures after a final tap keep the tempo before it */
+    const step=b?(e-a.t)/c:Math.min((e-a.t)/c,out.length?out[out.length-1].e-out[out.length-1].t:2);
+    for(let m=0;m<c;m++)out.push({t:a.t+step*m,e:m===c-1?e:a.t+step*(m+1),k:a.k+m})});
+  tlc={Z,taps:r.taps,dur:r.dur,out};return out}
+function eventAt(L,t){let a=0,b=L.length-1,g=-1;while(a<=b){const m=(a+b)>>1;if(L[m].t<=t+1e-4){g=m;a=m+1}else b=m-1}return g>=0&&t<L[g].e?g:-1}
+
+/* sound */
+function audioOut(){if(R.ctx){if(R.ctx.state!=='running')R.ctx.resume().catch(()=>{});return}
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  try{R.ctx=new C({latencyHint:'interactive'});R.gain=R.ctx.createGain();R.ctx.createMediaElementSource(A).connect(R.gain);R.gain.connect(R.ctx.destination);if(R.ctx.state!=='running')R.ctx.resume().catch(()=>{})}catch(e){R.gain=null}}
+/* seconds between the sound leaving the app and reaching the ear, as far as the browser knows (wireless headphones included) */
+const lag=()=>{const c=R.ctx,v=c?(c.outputLatency||0)+(c.baseLatency||0):0;return v>0&&v<1?v:0};
+const heard=()=>A.paused?A.currentTime:Math.max(0,A.currentTime-lag()*A.playbackRate);
+function setGain(v){if(!R.gain)return void(A.volume=v);const g=R.gain.gain,n=R.ctx.currentTime;g.cancelScheduledValues(0);g.setValueAtTime(v,n);R.g=v;R.gf=null}
+function fade(to,secs){
+  if(!R.gain){A.volume=to;return}const g=R.gain.gain,n=R.ctx.currentTime,from=gainNow();secs=Math.max(.03,secs);
+  g.cancelScheduledValues(0);g.setValueAtTime(from,n);const N=24;for(let i=1;i<=N;i++)g.linearRampToValueAtTime(from+(to-from)*(1-Math.cos(Math.PI*i/N))/2,n+secs*i/N);R.gf={from,to,n,secs};R.g=to}
+function gainNow(){const f=R.gf;if(!f)return R.g??1;const q=Math.min(1,Math.max(0,(R.ctx.currentTime-f.n)/f.secs));return f.from+(f.to-f.from)*(1-Math.cos(Math.PI*q))/2}
+/* play so that `t` is at full volume; lead: seconds of run-up before it */
+async function playFrom(t,lead=1,rise){
+  const r=recNow();if(!r||!A.src)return;const seq=++R.seq;audioOut();
+  if(!A.paused){fade(0,.12);R.state='play';await sleep(130);if(seq!==R.seq)return}
+  const start=Math.max(0,t-lead);R.state='play';R.from=t;R.at=t;setGain(start>0?0:1);
+  A.playbackRate=R.rate;if(Math.abs(A.currentTime-start)>.005)A.currentTime=start;
+  try{await A.play()}catch(e){if(seq===R.seq){R.state='off';renderRec();if(e&&e.name!=='AbortError')flashMsg('Could not play this file')}return}
+  if(seq!==R.seq)return;if(start>0)fade(1,rise||Math.max(.15,(t-A.currentTime)/R.rate));
+  recButtons();tick()}
+function stopSound(secs=.8){const on=!A.paused;if(on&&R.state==='play')R.at=Math.max(R.from,heard());R.state='off';const seq=++R.seq;
+  if(on){fade(0,secs);setTimeout(()=>{if(seq===R.seq)A.pause()},secs*1000+30)}recButtons()}
+function cutSound(){++R.seq;R.state='off';A.pause();recButtons()}
+function togglePlay(){const r=recNow();if(!r)return;if(R.state==='play')return stopSound();if(R.missing)return;R.follow=true;const end=A.duration||r.dur||0;if(end&&R.at>=end-.1)R.at=0;playFrom(R.at)}
+A.addEventListener('ended',()=>{if(R.tap)return endTap();R.state='off';R.at=A.duration||0;recButtons();paintRec()});
+A.addEventListener('loadedmetadata',()=>{const r=recNow();if(r&&isFinite(A.duration)&&Math.abs((r.dur||0)-A.duration)>.01){r.dur=A.duration;saveProject()}if(recOpen())renderRec()});
+
+/* choosing and loading */
+async function loadRec(id){const r=recBy(id);if(R.tap)endTap(true);cutSound();if(R.url)URL.revokeObjectURL(R.url);R.url=null;A.removeAttribute('src');A.load();R.id=r?r.id:null;R.at=0;R.pass=null;R.missing=false;paintRec();if(!r)return renderRec();
+  const s=S.proj.scores.find(x=>x.id===r.sid);if(s&&s.rec!==r.id){s.rec=r.id;saveProject()}
+  let b=null;try{b=await S.store.blob(r.ref)}catch(e){}if(R.id!==r.id)return;
+  if(b){R.url=URL.createObjectURL(b.type||!r.type?b:new Blob([b],{type:r.type}));A.src=R.url;A.playbackRate=R.rate}else R.missing=true;renderRec()}
+/* the bar follows the PDF on screen */
+function syncRec(){const s=S.score,L=s?recsOf(s.id):[];$('#recgrp').hidden=!s;const show=!!s&&!S.fig&&lsGet('sa_rec')==='1';
+  if(!show||!s){if(R.id)loadRec(null);$('#rec').hidden=true;$('#recbtn').classList.remove('on');return}
+  $('#rec').hidden=false;$('#recbtn').classList.add('on');const cur=recNow();
+  if(!cur||cur.sid!==s.id){const w=L.find(r=>r.id===s.rec)||L[0];if(w||R.id)loadRec(w?w.id:null);else renderRec()}else renderRec()}
+function openRec(){if(recOpen())return;lsSet('sa_rec','1');if(S.tool!=='sel'&&S.tool!=='msr')setTool('sel');syncRec()}
+$('#recbtn').onclick=()=>{if(recOpen()){lsSet('sa_rec','0');syncRec()}else{openRec();if(S.score&&!recsOf(S.score.id).length)pickAudio(null)}};
+const AUD=/\.(mp3|m4a|m4b|aac|wav|flac|ogg|oga|opus|aiff?|alac|caf|mp4)$/i,isAudio=f=>/^audio\//.test(f.type)||AUD.test(f.name);
+let audFor=null;function pickAudio(id){audFor=id;const f=$('#audfile');f.value='';f.click()}
+$('#audfile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)addRecording(f,audFor)};
+const canPlay=f=>new Promise(res=>{const u=URL.createObjectURL(f),a=new Audio(),end=v=>{clearTimeout(t);a.removeAttribute('src');a.load();URL.revokeObjectURL(u);res(v)},t=setTimeout(()=>end(0),15000);a.preload='metadata';a.onloadedmetadata=()=>end(isFinite(a.duration)?a.duration:0);a.onerror=()=>end(null);a.src=u});
+async function addRecording(f,id){const s=S.score,p=S.proj;if(!s)return;loading('Adding '+f.name+'…');
+  const dur=await canPlay(f);if(dur===null){loading(null);return dialog({title:'This file will not play here',html:`<p>${esc(f.name)}: this browser cannot play it. Try an MP3, M4A or WAV copy.</p>`,ok:'OK',cancel:null})}
+  try{const ref=await S.store.putLocal(f);loading(null);if(S.proj!==p)return S.store.deleteFile(ref);const old=id&&recBy(id);
+    if(old){S.store.deleteFile(old.ref);Object.assign(old,{ref,size:f.size,type:f.type,dur,file:f.name});saveProject(true);openRec();return loadRec(old.id)}
+    const r={id:'r_'+uid(),sid:s.id,name:f.name.replace(/\.[^.]+$/,'').replace(/_/g,' ').slice(0,60),file:f.name,ref,size:f.size,type:f.type,dur,taps:[]};
+    (p.recs=p.recs||[]).push(r);s.rec=r.id;saveProject(true);if(S.score!==s)return;if(recOpen())loadRec(r.id);else openRec()}
+  catch(e){loading(null);dialog({title:'Could not add the recording',html:`<p>${esc(f.name)}: ${esc(e&&(e.message||e.name)||e)}</p>`,ok:'OK',cancel:null})}}
+async function editRec(){const r=recNow();if(!r)return;const v=await dialog({title:'Recording',fields:[{id:'name',label:'Name',value:r.name}],del:'Remove',extra:'Replace file'});if(!v)return;
+  if(v._extra)return pickAudio(r.id);
+  if(v._del){if(!await confirmDlg('Remove this recording?',`"${r.name}" and its taps will be removed from the project.`,'Remove'))return;dropRecs(x=>x.id===r.id);saveProject(true);return syncRec()}
+  if(v.name.trim()){r.name=v.name.trim();saveProject();renderRec()}}
+function dropRecs(f){const p=S.proj;for(const r of(p.recs||[]).filter(f)){if(R.id===r.id)loadRec(null);S.store.deleteFile(r.ref);S.undo=S.undo.filter(h=>h.rec!==r.id);S.redo=S.redo.filter(h=>h.rec!==r.id)}p.recs=(p.recs||[]).filter(r=>!f(r))}
+
+/* the bar */
+const ICO={play:'<svg viewBox="0 0 24 24"><path class="f" d="M7 4.5v15l12-7.5z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path class="f" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>'};
+const SPEEDS=[[1,'100%'],[.9,'90%'],[.75,'75%'],[.5,'50%']];
+const mName=(sid,k)=>{const z=strips(sid)[k];return z?'m. '+z.num:''};
+function renderRec(){const el=$('#rec');if(el.hidden||!S.score)return;const L=recsOf(S.score.id),r=recNow(),T=R.tap;
+  const sp=`<select data-rs aria-label="Speed" data-tip="Speed: the pitch stays the same">${SPEEDS.map(([v,n])=>`<option value="${v}"${R.rate===v?' selected':''}>${n}</option>`).join('')}</select>`;
+  if(!r){el.innerHTML='<button data-ra="add">Add recording</button>';return}
+  if(T)el.innerHTML=`<button class="pri tapb" data-ra="tap"></button><span class="nx"></span><button data-ra="back" data-tip="Take back the last tap" data-key="Backspace">Take back</button><label class="small mute" for="revery">Tap every</label><select id="revery" data-rn data-tip="Tap every: use 2, 4 or 8 measures only where the meter and tempo hold. Go back to 1 before a repeat">${[1,2,4,8].map(n=>`<option value="${n}"${T.every===n?' selected':''}>${n===1?'measure':n+' measures'}</option>`).join('')}</select>${sp}<span class="tm"></span><button data-ra="done" data-key="Esc" data-tip="Stop tapping">Done</button>`;
+  else{const n=(r.taps||[]).length;
+    el.innerHTML=(R.missing?`<button data-ra="find" data-tip="This recording is not stored on this device: choose the same file again">Choose file</button>`:`<button class="tb" data-ra="play" data-key="Space"></button><input type="range" min="0" max="${r.dur||0}" step=".01" aria-label="Position"><span class="tm"></span>`)
+    +`<span class="ps" hidden></span><button data-ra="follow" hidden data-tip="Follow the music again">Follow</button>${sp}`
+    +(R.missing?'':`<button data-ra="sync"${n?'':' class="pri"'} data-tip="Tap along with the recording to sync it to the score">Tap</button>`)
+    +`<select data-rr aria-label="Recording">${L.map(x=>`<option value="${esc(x.id)}"${x===r?' selected':''}>${esc(x.name)}</option>`).join('')}<option value="+">Add recording…</option></select><button class="ghost" data-ra="edit" title="Recording settings" aria-label="Recording settings">⋯</button>`}
+  recButtons();paintRec()}
+function recButtons(){const el=$('#rec'),r=recNow();if(!r||el.hidden)return;const T=R.tap,b=el.querySelector('[data-ra=play]');
+  if(b){const on=R.state==='play';b.innerHTML=on?ICO.pause:ICO.play;b.setAttribute('aria-label',on?'Pause':'Play');b.dataset.tip=on?'Pause':'Play: double-click a measure to play from there'}
+  const f=el.querySelector('[data-ra=follow]');if(f)f.hidden=!(R.state==='play'&&!R.follow);
+  const ps=el.querySelector('.ps');if(ps){ps.hidden=!R.pass;if(R.pass)ps.innerHTML=R.pass.ts.map((_,i)=>`<button data-rp="${i}" class="${i===R.pass.i?'on':''}" data-tip="${['First','Second','Third','Fourth','Fifth'][i]||'Time '+(i+1)} time through">${i+1}</button>`).join('')}
+  if(T){const b=el.querySelector('.tapb'),z=T.next;b.textContent=T.on?'Tap':'Start';b.dataset.key='Space';b.dataset.tip=T.on?'Tap on the downbeat':'Start the recording';el.querySelector('.nx').textContent=z==null?'End of the score':(T.on?'Next: ':'First: ')+mName(r.sid,z);el.querySelector('[data-ra=back]').disabled=!(r.taps||[]).length}}
+$('#rec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(!b.matches(':focus-visible'))b.blur();const k=b.dataset.ra;
+  if(b.dataset.rp!=null&&R.pass){R.pass.i=+b.dataset.rp;R.follow=true;return playFrom(R.pass.ts[R.pass.i])}
+  if(k==='add')pickAudio(null);else if(k==='find')pickAudio(R.id);else if(k==='play')togglePlay();else if(k==='edit')editRec();else if(k==='sync')startTap();
+  else if(k==='back')tapBack();else if(k==='done')endTap();else if(k==='follow'){R.follow=true;R.row=null;recButtons();paintRec()}
+  else if(k==='tap'&&e.detail===0)tapNow(e)});
+/* on a touch screen or with the mouse, count the tap when the button goes down */
+$('#rec').addEventListener('pointerdown',e=>{if(e.target.closest('.tapb')&&!(e.button>0)){e.preventDefault();tapNow(e)}});
+$('#rec').addEventListener('change',e=>{const t=e.target;if('rs'in t.dataset){R.rate=+t.value;A.playbackRate=R.rate;t.blur()}
+  else if('rn'in t.dataset){if(R.tap){R.tap.every=+t.value;if(!R.tap.j&&R.tap.on)R.tap.next=nextTap();recButtons();paintRec()}t.blur()}
+  else if('rr'in t.dataset){if(t.value==='+'){t.value=R.id;pickAudio(null)}else loadRec(t.value);t.blur()}
+  else if(t.type==='range'){R.drag=false;R.pass=null;const v=+t.value;if(R.state==='play'){R.follow=true;playFrom(v,0,.4)}else{A.currentTime=v;R.at=v;R.from=v;R.follow=true;paintRec()}t.blur()}});
+$('#rec').addEventListener('input',e=>{if(e.target.type==='range'){R.drag=true;R.at=R.state==='play'?R.at:+e.target.value;const c=$('#rec .tm'),r=recNow();if(c&&r)c.textContent=clock(+e.target.value)+' / '+clock(r.dur)}});
+
+/* what is lit on the page */
+function putBox(cls,sid,k){let el=document.querySelector('#pages .'+cls);const z=k!=null&&S.score&&S.score.id===sid?strips(sid)[k]:null,pg=z&&pageEl(z.page);if(!pg){if(el)el.remove();return}
+  if(!el){el=document.createElement('div');el.className=cls}if(el.parentNode!==pg)pg.appendChild(el);const key=k+'|'+z.x0+'|'+z.x1+'|'+z.top+'|'+z.bot;if(el.dataset.k===key)return;el.dataset.k=key;
+  const p=.006;el.style.cssText=`left:${z.x0*100}%;width:${(z.x1-z.x0)*100}%;top:${(z.top-p)*100}%;height:${(z.bot-z.top+p*2)*100}%`}
+function bringIn(sid,k){const z=strips(sid)[k],el=z&&pageEl(z.page);if(!el)return;const h=el.offsetHeight,t=el.offsetTop+z.top*h,b=el.offsetTop+z.bot*h,vt=viewer.scrollTop,vh=viewer.clientHeight,o={};
+  if(t<vt+8||b>vt+vh-8||t>vt+vh*.6)o.top=Math.max(0,t-Math.min(64,Math.max(12,(vh-(b-t))/2)));
+  const w=el.offsetWidth,l=el.offsetLeft+z.x0*w,q=el.offsetLeft+z.x1*w,vl=viewer.scrollLeft,vw=viewer.clientWidth;if(l<vl||q>vl+vw)o.left=Math.max(0,l-40);
+  if('top'in o&&Math.abs(o.top-vt)<2)delete o.top;if('top'in o||'left'in o)viewer.scrollTo({top:o.top??vt,left:o.left??vl,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function paintRec(){const r=recNow();if(!r||!recOpen()||!S.score||S.score.id!==r.sid){putBox('play');putBox('nextm');return}
+  const T=R.tap,on=R.state==='play';let t=on||T&&T.on?heard():R.at;if(on&&!T&&t<R.from)t=R.from;
+  const L=timeline(r),g=eventAt(L,t),k=g>=0?L[g].k:null;R.ev=g;
+  putBox('play',r.sid,T&&!T.on?null:k);putBox('nextm',r.sid,T?T.next:null);
+  if(on&&!T&&R.follow&&k!=null){const z=strips(r.sid)[k],zoom=viewer.scrollWidth>viewer.clientWidth+4,key=z.row+(zoom?'|'+k:'');if(key!==R.row){R.row=key;bringIn(r.sid,k)}}
+  if(R.pass&&on&&k!=null&&k!==R.pass.k&&t>R.from+.3){R.pass=null;recButtons()}
+  const el=$('#rec'),s=el.querySelector('input[type=range]'),c=el.querySelector('.tm');if(!R.drag){if(s)s.value=t;if(c){const x=clock(t)+' / '+clock(r.dur);if(c.textContent!==x)c.textContent=x}}}
+let tickOn=false;function tick(){if(tickOn)return;tickOn=true;const f=()=>{if(R.state!=='play'){tickOn=false;return}paintRec();requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+/* play from a measure */
+function playMeasure(k){const r=recNow();if(!r||R.missing)return;const L=timeline(r).filter(e=>e.k===k);
+  if(!L.length)return flashMsg((r.taps||[]).length?mName(r.sid,k).replace('m.','Measure')+' is not synced yet':'Tap along first to sync this recording');
+  R.pass=L.length>1?{k,ts:L.map(e=>e.t),i:0}:null;R.follow=true;R.row=null;playFrom(L[0].t)}
+$('#pages').addEventListener('dblclick',e=>{const svg=e.target.closest('svg[data-i]');if(!svg||R.tap||!['sel','msr'].includes(S.tool)||!S.score||!mapOf(S.score.id)||!recsOf(S.score.id).length)return;
+  const i=+svg.dataset.i,mk=e.target.closest('.mk'),m=mk&&findMark(i,mk.dataset.id);if(m&&['sec','note','rn','txt'].includes(m.type)||IL)return;
+  const p=svgPt(svg,e),[W,H]=S.docs[S.score.id].sizes[i-1],k=stripAt(S.score.id,i,p[0]/W,p[1]/H,.03);if(k<0)return;
+  if(!recOpen()){openRec();const go=()=>playMeasure(k);if(A.src&&A.readyState)go();else A.addEventListener('loadedmetadata',go,{once:true})}else playMeasure(k)});
+/* scrolling by hand stops the page from following */
+const unfollow=()=>{if(R.follow&&R.state==='play'&&!R.tap){R.follow=false;recButtons()}};
+viewer.addEventListener('wheel',e=>{if(!e.ctrlKey)unfollow()},{passive:true});viewer.addEventListener('touchmove',unfollow,{passive:true});
+viewer.addEventListener('pointerdown',e=>{if(e.target===viewer)unfollow()});
+
+/* tapping. R.tap={on,every,next,j,before}: next = the measure the next tap lands on, j = you picked it yourself */
+function nextTap(){const r=recNow(),T=R.tap,a=r.taps[r.taps.length-1];if(!a)return T.next;const k=stripAt(r.sid,a.p,a.x,a.y,.05),N=strips(r.sid).length;return k>=0&&k+T.every<N?k+T.every:null}
+async function startTap(){const r=recNow(),sid=r&&r.sid;if(!r||R.missing)return;
+  if(!mapped()){S.side='meas';openSide();renderSide();flashMsg('Find measures first');return}
+  let again=false;if((r.taps||[]).length){const v=await dialog({title:'Tap',fields:[{id:'m',label:'This recording already has taps',type:'select',value:'on',options:[{v:'on',t:'Carry on from the last tap'},{v:'new',t:'Start over'}]}],ok:'Tap'});if(!v||R.id!==r.id)return;again=v.m==='on'}
+  stopSound(.15);if(S.sel)S.sel=null,S.more=[];const Z=strips(sid),pick=S.bsel?S.bsel.a:null;setTool('sel');clearBsel();redrawAll();
+  R.tap={on:false,every:1,next:0,j:false,before:clone(r.taps||[])};R.pass=null;
+  if(again){R.tap.every=1;R.tap.next=nextTap();R.at=Math.max(0,r.taps[r.taps.length-1].t-4)}
+  else{r.taps=[];const v=Z.findIndex(z=>z.page>=S.curPage);R.tap.next=pick!=null?pick:v>0&&S.curPage>Z[0].page?v:0;R.at=0}
+  viewer.classList.add('tapping');if(R.tap.next!=null)bringIn(sid,R.tap.next);renderRec()}
+/* a tap counts only once the music is well past the last one, so run-ups and double presses are ignored */
+function tapNow(e){const T=R.tap,r=recNow();if(!T||!r)return;
+  if(!T.on){T.on=true;R.state='play';const at=R.at;recButtons();playFrom(at,0,.3);return}
+  if(A.paused||A.seeking||T.next==null)return;const late=Math.max(0,Math.min(250,performance.now()-(e&&e.timeStamp||performance.now()))),t=heard()-late/1000*A.playbackRate;
+  const L=r.taps,a=L[L.length-1],b=L[L.length-2];if(t<0)return;if(a&&t<a.t+(b?Math.min(.35*(a.t-b.t)/Math.max(1,b.n||1),.5):.12))return;
+  const z=strips(r.sid)[T.next],w=z.x1-z.x0,q=v=>Math.round(v*1e5)/1e5;
+  r.taps=L.concat({t:Math.round(t*1000)/1000,p:z.page,x:q(z.x0+Math.min(w*.3,.02)),y:q((z.top+z.bot)/2),n:T.every,...(T.j?{j:1}:{})});
+  const was=z.row,gap=a?t-a.t:0;T.j=false;T.next=nextTap();saveProject();recButtons();paintRec();
+  /* turn to the next line halfway through the last measure on this one */
+  if(T.next!=null&&strips(r.sid)[T.next].row!==was){const k=T.next,n=r.taps.length;setTimeout(()=>{if(R.tap===T&&T.next===k&&r.taps.length===n)bringIn(r.sid,k)},Math.min(3000,gap*500/A.playbackRate))}}
+function tapBack(){const T=R.tap,r=recNow();if(!T||!r||!r.taps.length)return;const a=r.taps[r.taps.length-1];r.taps=r.taps.slice(0,-1);T.next=stripAt(r.sid,a.p,a.x,a.y,.05);T.j=!!a.j;T.every=a.n||1;saveProject();
+  R.at=Math.max(0,a.t-4);renderRec();if(T.next>=0)bringIn(r.sid,T.next);if(T.on)playFrom(R.at,0,.3)}
+function endTap(quiet){const T=R.tap,r=recNow();if(!T)return;const at=A.paused?R.at:heard();R.tap=null;viewer.classList.remove('tapping');
+  if(r){if(!r.taps.length&&T.before.length)r.taps=T.before;if(JSON.stringify(r.taps)!==JSON.stringify(T.before)){S.undo.push({rec:r.id,sid:r.sid,before:T.before,after:clone(r.taps)});S.redo=[]}saveProject()}
+  stopSound(.3);R.at=r&&r.taps.length?r.taps[0].t:at;if(!quiet){renderRec();if(r&&r.taps.length)flashMsg(`${new Set(timeline(r).map(e=>e.k)).size} measures synced`)}}
+$('#pages').addEventListener('pointerdown',e=>{if(R.tap&&e.target.closest('svg[data-i]'))e.stopImmediatePropagation()},true);
+$('#pages').addEventListener('click',e=>{const T=R.tap,svg=T&&e.target.closest('svg[data-i]');if(!svg)return;e.stopImmediatePropagation();const i=+svg.dataset.i,p=svgPt(svg,e),sid=S.score.id,[W,H]=S.docs[sid].sizes[i-1],k=stripAt(sid,i,p[0]/W,p[1]/H,.03);if(k<0)return;
+  const L=recNow().taps;T.next=k;T.j=L.length>0;recButtons();paintRec()},true);
+addEventListener('keydown',e=>{
+  if(!recOpen()||!recNow()||$('#proj').hidden||!$('#modal').hidden||S.fig||cmpOpen()||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,sp=e.key===' '||e.code==='Space';
+  if(R.tap){if(/^(INPUT|TEXTAREA)$/.test(t.tagName)&&t.type!=='range')return;
+    if(sp){e.preventDefault();if(t.blur&&t!==document.body)t.blur();if(!e.repeat)tapNow(e)}else if(e.key==='Backspace'){e.preventDefault();if(!e.repeat)tapBack()}else if(e.key==='Escape'){e.preventDefault();endTap()}
+    else if(e.key==='Tab'||t.tagName==='SELECT'||e.key.startsWith('Page')||e.key==='Enter')return;
+    return e.stopImmediatePropagation()}
+  if(!sp||e.repeat||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)&&t.type!=='range'||t.isContentEditable)return;
+  if(t.matches&&t.matches('button:focus-visible,[tabindex]:focus-visible,a:focus-visible')&&!t.closest('#rec [data-ra=play]'))return;
+  e.preventDefault();e.stopImmediatePropagation();if(t.blur&&t!==document.body&&!t.closest('#rec'))t.blur();togglePlay()},true);
+addEventListener('keyup',e=>{if((R.tap||R.state==='play')&&e.key===' '&&e.target.tagName==='BUTTON')e.preventDefault()},true);
 
 /* ---------- boot ---------- */
 (async()=>{
