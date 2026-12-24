@@ -355,7 +355,7 @@ function barClick(e){const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-help')){const h=E.host.querySelector('.nhelp');h.hidden=!h.hidden;return}
 }
 function keydown(e){
-  if(!E)return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'))return;
+  if(!E)return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable||t.closest&&t.closest('#nb')))return;
   const m=document.getElementById('modal');if(m&&!m.hidden)return;
   const mod=e.ctrlKey||e.metaKey,k=e.key,code=e.code||'';
   const stop=()=>{e.preventDefault();e.stopPropagation()};
