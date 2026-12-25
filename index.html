@@ -155,13 +155,14 @@ input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--ink)
 .shp rect,.shp ellipse,.shp line{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .rn text,.note text{paint-order:stroke;stroke:#fff;stroke-linejoin:round}
 .rn text{font-family:"Source Serif 4",Georgia,serif;font-weight:600}
-.sec text{font-family:"IBM Plex Sans",sans-serif;font-weight:700}
+.sec text,.mk text.tx{font-family:"IBM Plex Sans",sans-serif;font-weight:700}
 .note text{font-family:"IBM Plex Sans",sans-serif;font-weight:600}
 .drawtool .mk{pointer-events:none}
 .drawtool .mk.note{pointer-events:auto;cursor:pointer}
 .drawtool.t-rn .mk.rn,.drawtool.t-txt .mk.txt{pointer-events:auto;cursor:text}
 textarea.rnin{resize:none;overflow:hidden;width:16em;line-height:1.25;transform:translateY(-.85em)}
 .rnin.txtin{font:500 14px "IBM Plex Sans",sans-serif}
+.rnin.txtin.onshape{font-weight:700;width:14em}
 .rnin.secin{font:700 13px "IBM Plex Sans",sans-serif;width:12em}
 .handle.rs{cursor:nwse-resize}.handle.ne{cursor:nesw-resize}.handle.ew{cursor:ew-resize}.handle.ns{cursor:ns-resize}
 .nmd label{float:left;clear:left;width:30px;margin:9px 0 0;color:var(--mute)}.nmd input{width:calc(100% - 34px);margin:3px 0;padding:5px 9px}.nmd .btns{clear:both}.nmd.crops label{width:100px;margin:3px 0 0}.nmd.crops label canvas{width:100px;height:34px;display:block;border-radius:4px}.nmd.crops input{width:calc(100% - 108px);margin:3px 0 3px 8px}
@@ -999,7 +1000,7 @@ async function openScore(id){
   if(!d){if(seq===openSeq)missingFile(s);return}
   if(seq!==openSeq)return;
   if(mapOf(s.id)&&!mapOf(s.id).sizes){mapOf(s.id).sizes=d.sizes;saveMap(s.id)}
-  buildPages(s.lastPage||1);nbFreshSoon();
+  BRW.delete(S.pages);buildPages(s.lastPage||1);nbFreshSoon();
   if((S.tool==='bar'||S.tool==='msr')&&!mapOf(s.id))setTool('sel');mapChanged();redrawAll();renderInsp();$('#mgrp').hidden=!mapOf(s.id);updatePageNum();if(S.side==='meas'||S.side==='toc')renderSide();
 }
 function missingFile(s){
@@ -1010,21 +1011,22 @@ function missingFile(s){
 let IL=null;
 function openInline(i,p,ext=0,keepStep,o={}){
   const step=keepStep&&IL?IL.step:(IL&&IL.step)||null;closeInline();
-  const el=pageEl(i);if(!el)return;const kind=o.kind||'rn',edit=o.edit||null;
-  const inp=document.createElement(kind==='txt'?'textarea':'input');inp.className='rnin'+(kind==='txt'?' txtin':kind==='sec'?' secin':'');
-  if(kind==='txt')inp.rows=1;inp.setAttribute('autocomplete','off');inp.setAttribute('spellcheck','false');inp.setAttribute('aria-label',kind==='txt'?'Text':kind==='sec'?'Section label':'Numeral or chord');
-  if(edit)inp.value=kind==='sec'?(edit.label||''):(edit.text||'');
+  const el=pageEl(i);if(!el)return;const kind=o.kind||'rn',edit=o.edit||null,ta=kind==='txt'||kind==='tx';
+  const inp=document.createElement(ta?'textarea':'input');inp.className='rnin'+(ta?' txtin'+(kind==='tx'?' onshape':''):kind==='sec'?' secin':'');
+  if(ta)inp.rows=1;inp.setAttribute('autocomplete','off');inp.setAttribute('spellcheck','false');inp.setAttribute('aria-label',ta?'Text':kind==='sec'?'Section label':'Numeral or chord');
+  if(edit)inp.value=edit[ILF[kind]||'text']||'';
   const hint=document.createElement('div');hint.hidden=true;
   el.append(inp,hint);
   IL={i,x:p[0],y:p[1],ext,inp,hint,step,lastX:null,kind,edit};
-  placeInline();inp.focus();if(edit){const n=inp.value.length;try{inp.setSelectionRange(n,n)}catch(e){}const g=el.querySelector(`svg [data-id="${CSS.escape(edit.id)}"]`);if(g)g.style.opacity='.2'}
-  if(kind==='txt'){const grow=()=>{inp.style.height='auto';inp.style.height=inp.scrollHeight+'px'};inp.addEventListener('input',grow);grow()}
+  placeInline();inp.focus();if(edit){const n=inp.value.length;try{inp.setSelectionRange(n,n)}catch(e){}const g=el.querySelector(`svg [data-id="${CSS.escape(edit.id)}"]`);const gt=kind==='tx'&&g?g.querySelector('.tx'):g;if(gt)gt.style.opacity=kind==='tx'?'0':'.2'}
+  if(ta){const grow=()=>{inp.style.height='auto';inp.style.height=inp.scrollHeight+'px'};inp.addEventListener('input',grow);grow()}
   inp.addEventListener('keydown',inlineKey);
   inp.addEventListener('blur',()=>setTimeout(()=>{if(IL&&IL.inp===inp&&document.activeElement!==inp&&$('#modal').hidden){commitInline();closeInline()}},150));
   showInlineDot();
 }
-function editInline(i,m){const k=m.type;let p;
-  if(k==='rn')p=[m.x,r1(m.y-(m.size||11)*.3)];else if(k==='txt')p=[m.x,r1(m.y-(m.size||10)*.35)];
+const ILF={sec:'label',tx:'tx'};
+function editInline(i,m){const k=txCan(m)?'tx':m.type;let p;
+  if(k==='tx'){const q=txPos(m);p=[q.a==='start'?q.x:r1(q.x-Math.max(3,Math.min(24,String(m.tx||'').length))*q.fs*.28),r1(q.y-q.fs*.3)]}else if(k==='rn')p=[m.x,r1(m.y-(m.size||11)*.3)];else if(k==='txt')p=[m.x,r1(m.y-(m.size||10)*.35)];
   else{const fs=SECL[Math.max(0,Math.min(6,m.level??1))].fs;p=m.bare?[r1(m.x+(m.lx||0)-String(m.label||'').length*fs*.28),r1(m.y1+(m.ly??-4)-fs*.4)]:[m.x+2,r1(m.y1-fs*.75)]}
   openInline(i,p,0,false,{kind:k,edit:m})}
 function placeInline(){const sc=S.scale;IL.inp.style.left=(IL.x*sc-8)+'px';IL.inp.style.top=(IL.y*sc)+'px';IL.hint.style.left=(IL.x*sc-8)+'px';IL.hint.style.top=(IL.y*sc+18)+'px';showInlineDot()}
@@ -1036,9 +1038,9 @@ function showInlineDot(){
   ghost.setAttribute('transform',`translate(${IL.x} ${IL.y})`);svg.appendChild(ghost);
 }
 function commitInline(){
-  if(!IL)return false;const k=IL.kind,raw=IL.inp.value,t=k==='txt'?raw.replace(/\s+$/,'').replace(/^\n+/,''):raw.trim();
+  if(!IL)return false;const k=IL.kind,raw=IL.inp.value,t=k==='txt'||k==='tx'?raw.replace(/\s+$/,'').replace(/^\n+/,''):raw.trim();
   if(IL.edit){const id=IL.edit.id,i=IL.i,cur=findMark(i,id);IL.edit=null;if(!cur)return false;
-    const v=k==='txt'?t.slice(0,500):t,old=k==='sec'?cur.label:cur.text;
+    const v=k==='txt'||k==='tx'?t.slice(0,500):t,old=cur[ILF[k]||'text']||'';if(k==='tx'){const w=v.trim();if(w!==old)mutate(i,a=>a.map(x=>x.id===id?txWrite(x,w):x));else drawPage(i);if(S.bsel)drawBsel();setTimeout(renderInsp,0);if(IL)IL.inp.value='';return true}
     if(!v.trim()){if(k!=='sec')mutate(i,a=>a.filter(x=>x.id!==id));else drawPage(i)}
     else if(v!==old)mutate(i,a=>a.map(x=>x.id===id?(k==='sec'?{...x,label:v}:{...x,text:v}):x));else drawPage(i);
     if(IL){IL.lastX=cur.x;IL.inp.value=''}return true}
@@ -1059,11 +1061,11 @@ function advanceInline(dir){
 }
 function inlineKey(e){
   const v=IL.inp.value,k=IL.kind;
-  if((e.ctrlKey||e.metaKey)&&IL.edit&&!e.altKey){const kk=e.key.toLowerCase(),inp=IL.inp,same=v===(k==='sec'?IL.edit.label:IL.edit.text)&&inp.selectionStart===inp.selectionEnd;
+  if((e.ctrlKey||e.metaKey)&&IL.edit&&!e.altKey){const kk=e.key.toLowerCase(),inp=IL.inp,same=v===(IL.edit[ILF[k]||'text']||'')&&inp.selectionStart===inp.selectionEnd;
     if(kk==='d'||(same&&(kk==='c'||kk==='x'||kk==='v'))){e.preventDefault();e.stopPropagation();const o={key:e.key,ctrlKey:e.ctrlKey,metaKey:e.metaKey,shiftKey:e.shiftKey,bubbles:true,cancelable:true};closeInline();document.body.dispatchEvent(new KeyboardEvent('keydown',o));return}}
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeInline();return}
-  if(e.key==='Enter'&&!(k==='txt'&&e.shiftKey)){e.preventDefault();commitInline();closeInline();return}
-  if(k==='sec')return;
+  if(e.key==='Enter'&&!((k==='txt'||k==='tx')&&e.shiftKey)){e.preventDefault();commitInline();closeInline();return}
+  if(k==='sec'||k==='tx')return;
   if(k==='rn'&&e.key===' '&&/[:=]\s*$/.test(v))return;
   if((k==='rn'&&e.key===' ')||e.key==='Tab'){e.preventDefault();const had=commitInline();if(!had&&IL.lastX==null)IL.lastX=IL.x;advanceInline(e.shiftKey?-1:1);return}
   if(k==='rn'&&e.key==='Backspace'&&!v){e.preventDefault();advanceInline(-1);return}
@@ -1204,11 +1206,11 @@ function romanSVG(text,x,y,fs,c,roman){
 }
 const dimc=m=>S.dimOthers&&m.layer!==S.layer?' dim':'';
 function markSVG(m){
-  const c=esc(m.color),cls=(isSel(m.id)?' sel':'');const id=esc(m.id);
+  const c=esc(brCol(m)),cls=(isSel(m.id)?' sel':'');const id=esc(m.id);
   switch(m.type){
-    case'hl':return`<g class="mk hl${cls}${dimc(m)}" data-id="${id}"><path d="${pathD(m.pts)}" stroke="${c}" stroke-width="${m.w}"/></g>`;
+    case'hl':return`<g class="mk hl${cls}${dimc(m)}" data-id="${id}"><path d="${pathD(m.pts)}" stroke="${c}" stroke-width="${m.w}"/>${txSVG(m,brCol(m))}</g>`;
     case'pen':return`<g class="mk pen${cls}${dimc(m)}" data-id="${id}"><path class="hit" d="${pathD(m.pts)}" stroke-width="${Math.max(9,m.w)}"/><path d="${pathD(m.pts)}" stroke="${c}" stroke-width="${m.w}"/></g>`;
-    case'shp':return`<g class="mk shp${cls}${dimc(m)}" data-id="${id}">${shapeSVG(m,c,true)}${cls&&selAll().length===1?resizeHandles(m):''}</g>`;
+    case'shp':return`<g class="mk shp${cls}${dimc(m)}" data-id="${id}">${shapeSVG(m,c,true)}${txSVG(m,brCol(m))}${cls&&selAll().length===1?resizeHandles(m):''}</g>`;
     case'box':return`<g class="mk box${cls}${dimc(m)}" data-id="${id}"><rect class="boxr" x="${m.x}" y="${m.y}" width="${m.w}" height="${m.h}" fill="${c}"/></g>`;
     case'sec':if(m.bare){const lv=SECL[Math.max(0,Math.min(6,m.level??1))],x=r1(m.x+(m.lx||0)),y=r1(m.y1+(m.ly??-4));return`<g class="mk sec bare${cls}${dimc(m)}" data-id="${id}"><text class="tag" text-anchor="middle" x="${x}" y="${y}" font-size="${lv.fs}" fill="${c}" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(m.label||'')}</text></g>`}
     {const lv=Math.max(0,Math.min(6,m.level??1)),fs=SECL[lv].fs,sw=SECL[lv].sw,lw=String(m.label||'').length*fs*.58+8,lab=esc(m.label||'');
@@ -1265,7 +1267,7 @@ function renderInsp(){
   const p=S.proj;const N=selAll().length;
   if(N>1){const cs=new Set(selAll().map(x=>(findMark(x.i,x.id)||{}).color));const ls=new Set(selAll().map(x=>(findMark(x.i,x.id)||{}).layer));
     el.innerHTML=`<b>${N} marks</b>${featPick(selAll().map(x=>findMark(x.i,x.id)).filter(Boolean))}${nbBar()}${p.labels.map(l=>`<button class="sw${cs.size===1&&cs.has(l.c)?' on':''}" data-ic="${esc(l.c)}" style="background:${esc(l.c)}" data-tip="${esc(swTip(l))}" aria-label="${esc(l.name||l.n||l.c)}"></button>`).join('')}<label class="small mute" style="margin-left:4px">Layer</label><select data-ilay>${ls.size>1?'<option value="">Mixed</option>':''}${p.layers.map(l=>`<option value="${esc(l.id)}"${ls.size===1&&ls.has(l.id)?' selected':''}>${esc(l.name)}</option>`).join('')}</select><button class="del" data-idel>Delete</button><button class="ghost" data-iclose title="Done (Esc)">✕</button>`;return}
-  const sw=labelsOrdered(p).map(({l,sep})=>sep!=null?'<span class="swsep"></span>':`<button class="sw${l.c===m.color?' on':''}" data-ic="${esc(l.c)}" style="background:${esc(l.c)}" data-tip="${esc(swTip(l))}" aria-label="${esc(l.name||l.n||l.c)}"></button>`).join('');
+  const sw=labelsOrdered(p).map(({l,sep})=>sep!=null?'<span class="swsep"></span>':`<button class="sw${l.c===brCol(m)?' on':''}" data-ic="${esc(l.c)}" style="background:${esc(l.c)}" data-tip="${esc(swTip(l))}" aria-label="${esc(l.name||l.n||l.c)}"></button>`).join('');
   const lay=`<select data-ilay>${p.layers.map(l=>`<option value="${esc(l.id)}"${l.id===m.layer?' selected':''}>${esc(l.name)}</option>`).join('')}</select>`;
   let extra='';
   if(m.type==='rn'||m.type==='txt')extra=`<select data-isize>${SIZE_OPTS.map(o=>`<option value="${o.v}"${String(m.size||11)===o.v?' selected':''}>${o.t}</option>`).join('')}</select>`;
@@ -1280,12 +1282,12 @@ function renderInsp(){
   if(m.type==='sec'&&mapped()&&sameName(S.score.id,m)>1)extra+=`<button data-cmps1="${esc(nameKey(m.label))}" data-tip="Compare: the sections with this name, lined up">Compare</button>`;
   if(mapped()&&(AREA[m.type]||m.type==='sec'||m.type==='note'))extra=markIcon(S.score.id,S.sel.i,m)+extra;
   const canEdit=['rn','txt','sec','note'].includes(m.type);
-  el.innerHTML=`<b>${TYPE_NAME[m.type]||'Mark'}</b>${featPick([m])}${sw}<label class="small mute" style="margin-left:4px">Layer</label>${lay}${extra}${canEdit?'<button data-iedit>Edit…</button>':''}${nbBar()}<button class="del" data-idel>Delete</button><button class="ghost" data-iclose title="Done (Esc)">✕</button>`;
+  el.innerHTML=`<b>${TYPE_NAME[m.type]||'Mark'}</b>${featPick([m])}${sw}<label class="small mute" style="margin-left:4px">Layer</label>${lay}${extra}${canEdit?'<button data-iedit>Edit…</button>':''}${txBar()}${nbBar()}<button class="del" data-idel>Delete</button><button class="ghost" data-iclose title="Done (Esc)">✕</button>`;
 }
 const dashBtn=(kind,on)=>kind==='fill'?'':`<button data-bdash aria-pressed="${!!on}" class="${on?'on':''}" data-tip="Dashed: for music outside the phrase, such as an introduction or a codetta">Dashed</button>`;
 function inspSet(fn){const g=byPage(selAll());asOne(()=>{for(const pg in g)mutate(+pg,a=>a.map(x=>g[pg].has(x.id)?fn({...x}):x))})}
 $('#insp').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!S.sel)return;const {i,id}=S.sel;const m=findMark(i,id);if(!m)return;
-  if(t.dataset.ic){inspSet(x=>(x.color=t.dataset.ic,delete x.ft,x));return}
+  if(t.dataset.ic){inspSet(x=>(x.color=t.dataset.ic,delete x.ft,S.proj.brt&&(brKind(x)||x.bare)&&(x.oc=1),x));return}
   if(t.hasAttribute('data-idel')){const g=byPage(selAll());S.sel=null,S.more=[];asOne(()=>{for(const pg in g)mutate(+pg,a=>a.filter(x=>!g[pg].has(x.id)))});return}
   if(t.hasAttribute('data-iclose')){S.sel=null,S.more=[];redrawAll();return}
   if(t.hasAttribute('data-iedit')){if(m.type==='rn')editNumeral(i,m);else if(m.type==='txt')editText(i,m);else if(m.type==='sec')editSection(i,m);else openNote(i,id)}});
@@ -1393,7 +1395,7 @@ $('#pages').addEventListener('pointerdown',e=>{
   if(t==='sel'){
     if(S.bsel&&(e.metaKey||e.ctrlKey||e.altKey)){const h=ptStrip(e,.03);if(h){e.preventDefault();return toggleStaff(h)}}
     const pm=mid&&findMark(i,mid);
-    if(pm&&isPart(pm)&&!e.shiftKey){e.preventDefault();if(S.bsel&&S.bsel.pid===pm.pid&&(e.metaKey||e.ctrlKey||e.altKey)){const h=ptStrip(e,.03);if(h)toggleStaff(h);return}if(passageRange(S.score.id,pm.pid)){const had=!!S.sel;if(!S.bsel||S.bsel.pid!==pm.pid)pickPassage(S.score.id,pm.pid);if(had)redrawAll();if(S.bsel)freeDown(e,svg,null,mid);return}}
+    if(pm&&isPart(pm)&&!e.shiftKey){e.preventDefault();if(S.bsel&&S.bsel.pid===pm.pid&&(e.metaKey||e.ctrlKey||e.altKey)){const h=ptStrip(e,.03);if(h)toggleStaff(h);return}if(passageRange(S.score.id,pm.pid)){const had=!!S.sel;if(!S.bsel||S.bsel.pid!==pm.pid)pickPassage(S.score.id,pm.pid);if(had)redrawAll();if(S.bsel){freeDown(e,svg,null,mid);drag.lab=!!e.target.closest('.tx')}return}}
     clearBsel();
     if(!mid){if(S.sel&&!e.shiftKey){S.sel=null,S.more=[];redrawAll()}return}
     e.preventDefault();
@@ -1467,7 +1469,7 @@ async function endDrag(e){
   try{d.svg.releasePointerCapture(e.pointerId)}catch(x){}
   if(d.k==='mline')return endLine(d);
   if(d.k==='bars')return barsUp(d);
-  if(d.k==='free'){if(d.moved)commitFree(S.score.id,d.all[d.id].m.pid,d.cur);return}
+  if(d.k==='free'){if(d.moved)commitFree(S.score.id,d.all[d.id].m.pid,d.cur);else if(d.lab){const m=findMark(d.i,d.id);if(m)editInline(d.i,m)}else txTwice(d.i,d.id);return}
   const tk=tcKey();const base={id:'m_'+uid(),layer:layerFor(S.tool,S.tc[tk]),color:S.tc[tk]};
   if(d.k==='stroke'){d.tmp.remove();let pts=d.pts;
     if(!d.straight)pts=simplify(pts,S.tool==='hl'?.8:.35);
@@ -1476,7 +1478,7 @@ async function endDrag(e){
   else if(d.k==='box'){d.tmp.remove();const a=d.start,b=d.cur;const w=Math.abs(b[0]-a[0]),h=Math.abs(b[1]-a[1]);if(w<3||h<3)return;
     mutate(d.i,arr=>arr.concat({...base,type:'box',x:Math.min(a[0],b[0]),y:Math.min(a[1],b[1]),w:r1(w),h:r1(h)}))}
   else if(d.k==='shp'){d.tmp.remove();const a=d.start,b=d.cur;if(Math.hypot(b[0]-a[0],b[1]-a[1])<4)return;
-    const kind=S.shape||'rect',op={...(['rect','ellipse','arc'].includes(kind)&&S.shapeOpen?{open:S.shapeOpen}:{}),...(S.shapeDash&&kind!=='fill'?{ds:1}:{})};mutate(d.i,arr=>arr.concat({...base,type:'shp',kind,w:S.tw.shp,x1:a[0],y1:a[1],x2:r1(b[0]),y2:r1(b[1]),...op}))}
+    const kind=S.shape||'rect',op={...(['rect','ellipse','arc'].includes(kind)&&S.shapeOpen?{open:S.shapeOpen}:{}),...(S.shapeDash&&kind!=='fill'?{ds:1}:{})};txLast={sid:S.score.id,i:d.i,id:base.id};mutate(d.i,arr=>arr.concat({...base,type:'shp',kind,w:S.tw.shp,x1:a[0],y1:a[1],x2:r1(b[0]),y2:r1(b[1]),...op}))}
   else if(d.k==='sec'){let y2=d.cur[1];if(y2-d.start[1]<12)y2=d.start[1]+90;
     const sid=S.score.id,m0={x:d.start[0],y1:d.start[1],y2:r1(y2)},sp=mapped()?secSpan(sid,d.i,m0):null,was=spanText(sid,sp);
     const v=await secDialog('Section mark','',S.secLevel??1,false,was);
@@ -1487,7 +1489,7 @@ async function endDrag(e){
   else if(d.k==='rsz'){const m=rszApply(d,svgPt(d.svg,e));if(Math.abs(m.x2-m.x1)+Math.abs(m.y2-m.y1)<3){drawPage(d.i);return}mutate(d.i,arr=>arr.map(x=>x.id===d.id?m:x))}
   else if(d.k==='ext'){const p=svgPt(d.svg,e);const ext=r1(Math.max(0,p[0]-d.orig.x));mutate(d.i,arr=>arr.map(m=>m.id===d.id?{...m,ext:ext<4?0:ext}:m))}
   else if(d.k==='move'){
-    if(!d.moved){drawPage(d.i);const m=findMark(d.i,d.id);if(m&&d.solo&&(m.type==='rn'||m.type==='txt'||(m.type==='sec'&&d.lab)))editInline(d.i,m);return}
+    if(!d.moved){drawPage(d.i);const m=findMark(d.i,d.id);if(m&&d.solo&&(m.type==='rn'||m.type==='txt'||((m.type==='sec'||m.tx)&&d.lab)))editInline(d.i,m);else if(m&&d.solo&&txTwice(d.i,d.id))return;return}
     const p=svgPt(d.svg,e),dx=p[0]-d.start[0],dy=p[1]-d.start[1];
     const ids=new Set((d.grp||[]).map(x=>x.id).concat(d.id));mutate(d.i,arr=>arr.map(m=>{if(!ids.has(m.id))return m;const o=clone(m);moveMark(m,dx,dy);return fixSec(S.score.id,d.i,o,m)}))}
   else if(d.k==='erase'){if(!d.hit.size)return;const ids=d.hit,sid=S.score.id,ps=new Set(marksOf(d.i).filter(m=>ids.has(m.id)&&isPart(m)).map(m=>m.pid)),pgs=new Set([d.i]);for(const q of ps)for(const o of passage(sid,q))pgs.add(o.page);
@@ -2199,7 +2201,7 @@ function placesAll(only){const out={},ord=Object.fromEntries(S.proj.scores.map((
 const placeName=g=>g.v?mmText(rangeText(g.sid,g.v.a,g.v.b)):TYPE_NAME[g.list[0].m.type];
 function colorPlaces(c,L=[]){let last='',h='';
   for(const g of L.slice(0,300)){const o=g.list[0];if(g.sid!==last){last=g.sid;if(S.proj.scores.length>1)h+=`<p class="small mute" style="margin:6px 0 2px">${esc(S.proj.scores.find(s=>s.id===g.sid).name)}</p>`}
-    const ins=[g.tg&&g.tg.length?`<span class="tgs">${esc(tagText(g.tg))}</span>`:'',g.v?esc(insText(g.sid,g.v.st)):''].filter(Boolean).join(' · ');h+=`<div class="nl" data-j="${esc(g.sid)}|${o.page}|${r1(g.y)}|${esc(o.m.id)}" tabindex="0"><div class="h"><b>${placeName(g)}</b><span class="pg">p. ${o.page}</span>${g.v?playIcon(g.sid,g.v.a,g.v.b):''}</div>${ins?`<div class="t small mute">${ins}</div>`:''}</div>`}
+    const ins=[g.tg&&g.tg.length?`<span class="tgs">${esc(tagText(g.tg))}</span>`:'',esc(txOf(g)),g.v?esc(insText(g.sid,g.v.st)):''].filter(Boolean).join(' · ');h+=`<div class="nl" data-j="${esc(g.sid)}|${o.page}|${r1(g.y)}|${esc(o.m.id)}" tabindex="0"><div class="h"><b>${placeName(g)}</b><span class="pg">p. ${o.page}</span>${g.v?playIcon(g.sid,g.v.a,g.v.b):''}</div>${ins?`<div class="t small mute">${ins}</div>`:''}</div>`}
   return h||'<p class="empty-side small">Not used yet.</p>'}
 /* ---------- compare: every passage in a color, cut out of the scores and lined up measure by measure ---------- */
 /* kind: c = one color, g = a group of colors (c is its id), s = sections with one name (c is its key), x = picked on the timeline (items) */
@@ -2258,7 +2260,7 @@ function drawCompare(){cmpHead();const seq=++cmpSeq,box=$('#cmpb'),chg=C.chg&&(C
     const len=g.v&&(C.kind!=='c'||g.v.b>g.v.a)?nMeas(measCount(g.sid,g.v.a,g.v.b)):'',dots=C.kind==='g'&&g.fs?`<span class="cdt">${g.fs.map(id=>{const f=featBy(id);return f?`<i style="background:${esc(f.c)}" data-tip="${esc(tipText(f.name))}"></i>`:''}).join('')}</span>`:'';
     const T=placeTags(g),tg=C.kind==='c'&&g.area?tagButton(T,`data-ctg="${i}"`):T.length?`<span class="small tgs">${esc(tagText(T))}</span>`:'';
     const meta=chg&&g!==org?[many&&S.proj.scores.find(s=>s.id===g.sid).name,sec,...changeFacts(g,org,I),'p. '+o.page].filter(Boolean).map(esc).join(' · '):[many&&S.proj.scores.find(s=>s.id===g.sid).name,g.name&&len?g.name+', '+len:len,g.name===sec?'':sec,key,ins,'p. '+o.page].filter(Boolean).map(esc).join(' · ');
-    return`<div class="ch"><input type="checkbox" data-cpick="${esc(g.key)}"${C.pick.has(g.key)?' checked':''} aria-label="Tick ${placeName(g)}"><button class="ghost" data-cj="${esc(g.sid)}|${o.page}|${r1(g.y)}|${esc(o.m.id)}" data-tip="Go to it in the score">${placeName(g)}</button>${g.v?playIcon(g.sid,g.v.a,g.v.b):''}${dots}${g===org?'<b class="small">Original</b>':tg}<span class="small mute">${meta}</span>${mv?`<span class="cm"><button class="tb" data-csh="${esc(g.key)}|-1" data-tip="Start one measure earlier" aria-label="Start one measure earlier">‹</button><button class="tb" data-csh="${esc(g.key)}|1" data-tip="Start one measure later" aria-label="Start one measure later">›</button></span>`:''}</div>`},
+    return`<div class="ch"><input type="checkbox" data-cpick="${esc(g.key)}"${C.pick.has(g.key)?' checked':''} aria-label="Tick ${placeName(g)}"><button class="ghost" data-cj="${esc(g.sid)}|${o.page}|${r1(g.y)}|${esc(o.m.id)}" data-tip="Go to it in the score">${placeName(g)}</button>${g.v?playIcon(g.sid,g.v.a,g.v.b):''}${dots}${g===org?'<b class="small">Original</b>':tg}${txOf(g)?`<span class="small">${esc(txOf(g))}</span>`:''}<span class="small mute">${meta}</span>${mv?`<span class="cm"><button class="tb" data-csh="${esc(g.key)}|-1" data-tip="Start one measure earlier" aria-label="Start one measure earlier">‹</button><button class="tb" data-csh="${esc(g.key)}|1" data-tip="Start one measure later" aria-label="Start one measure later">›</button></span>`:''}</div>`},
     one=(r,i)=>`<section class="cr${r.g===org?' orig':''}" data-r="${i}">${head(r,i)}`+(!r.cells.length?`<p class="mute small" style="margin:0 18px">This PDF is not on this device.</p>`:`<div class="cg">${r.cells.map((c,k)=>cc(r,i,c,k,!k)).join('')}</div>`)+'</section>';
   let h='';if(chg){let last=null;const pt=rows.map(r=>partOf(r.g.sid,r.g));rows.forEach((r,i)=>{if(i&&pt[i]!==last){last=pt[i];const q=rows.filter((_,k)=>k&&pt[k]===last),n=q.filter(r=>placeTags(r.g).length).length;h+=`<h3 class="cph">${esc(last||'Outside the sections')}<span>${q.length} ${q.length===1?'place':'places'}${n?`, ${n} changed`:''}</span></h3>`}h+=one(r,i)})}else if(!stk)h=rows.map(one).join('');
   else{/* the same four measures of every passage, one under the other, drawn about equally wide */
@@ -2300,7 +2302,7 @@ const toPoint=(sid,b)=>{const z=strips(sid)[b];return{page:z.page,x:(z.x0+z.x1)/
 function secSpan(sid,page,m){const sz=sizesOf(sid);if(!sz||!sz[page-1]||!mapOf(sid))return null;const [W,H]=sz[page-1],a=stripAt(sid,page,m.x/W+.01,(m.y1+Math.min(m.y2,m.y1+20))/2/H);if(a<0)return null;
   const b=m.to?stripAt(sid,m.to.page,m.to.x,m.to.y):-1;return{a,b:b>=a?b:null}}
 const spanText=(sid,v)=>v?rangeText(sid,v.a,v.b??v.a):'';
-const secRange=(sid,page,m)=>{const v=secSpan(sid,page,m);return v?mmText(spanText(sid,v)):''};
+const secRange=(sid,page,m)=>{const v=m.type==='shp'?mapOf(sid)&&sizesOf(sid)&&brSpan(sid,page,m):secSpan(sid,page,m);return v?mmText(spanText(sid,v)):''};
 function moveSec(sid,page,m,a,b){const v=secSpan(sid,page,m),n={...m};let pg=page;if(!v||v.a!==a){const o=rangeBoxes(sid,a,a)[0];pg=o.page;n.x=o.x1;n.y1=o.y1;n.y2=o.y2}if(b==null)delete n.to;else n.to=toPoint(sid,b);return{page:pg,m:n}}
 /* dragged past its last measure: keep its length */
 function fixSec(sid,page,o,m){if(m.type!=='sec'||!m.to)return m;const v=secSpan(sid,page,o),w=secSpan(sid,page,m);if(v&&v.b!=null&&w&&w.a>v.b)m.to=toPoint(sid,Math.min(strips(sid).length-1,w.a+v.b-v.a));return m}
@@ -2318,8 +2320,8 @@ function commitSec(sid,page,m,next){const pr=m.pid&&passage(sid,m.pid).some(o=>i
 function putPassage(sid,pid,next){next=placeBare(next);const pages=new Set([...passage(sid,pid).map(o=>o.page),...next.map(o=>o.page)]);
   asOne(()=>{for(const pg of [...pages].sort((a,b)=>a-b))mutateIn(sid,pg,a=>a.filter(m=>m.pid!==pid).concat(next.filter(o=>o.page===pg).map(o=>o.m)))})}
 const OVER={line:1,arrow:1,bracket:1,arc:1,vbr:1};let bdash=false;
-function partsFor(sid,a,b,pid,look,st,free){return rangeBoxes(sid,a,b,st).map(q=>{const o={...q};for(const f of free||[])if(f.row===o.row)for(const k of['x1','y1','x2','y2'])if(Math.abs(f.s[k]-q[k])<.2)o[k]=r1(q[k]+f.d[k]);
-  const m={id:'m_'+uid(),layer:look.layer,color:look.color,...(look.ft?{ft:look.ft}:{}),...(look.tg?{tg:look.tg}:{}),type:'shp',kind:look.kind||'fill',w:look.w||1.6,x1:o.x1,y1:o.y1,x2:o.x2,y2:o.y2,pid},dy=look.dy||0;
+function partsFor(sid,a,b,pid,look,st,free){return rangeBoxes(sid,a,b,st).map((q,nq)=>{const o={...q};for(const f of free||[])if(f.row===o.row)for(const k of['x1','y1','x2','y2'])if(Math.abs(f.s[k]-q[k])<.2)o[k]=r1(q[k]+f.d[k]);
+  const m={id:'m_'+uid(),layer:look.layer,color:look.color,...(look.ft?{ft:look.ft}:{}),...(look.tg?{tg:look.tg}:{}),...(look.oc?{oc:1}:{}),...(look.tx&&!nq?{tx:look.tx,...(look.tp?{tp:look.tp}:{}),...(look.ts?{ts:look.ts}:{})}:{}),type:'shp',kind:look.kind||'fill',w:look.w||1.6,x1:o.x1,y1:o.y1,x2:o.x2,y2:o.y2,pid},dy=look.dy||0;
   if(look.ds&&m.kind!=='fill')m.ds=1;
   if(m.kind==='vbr'){m.bx=[o.x1,o.y1,o.x2,o.y2];m.x1=r1(o.x1-7);m.x2=r1(o.x1-1)}
   else if(OVER[m.kind]){m.bx=[o.x1,o.y1,o.x2,o.y2];const y=r1(o.y1-3+dy);m.y1=y;m.y2=m.kind==='bracket'||m.kind==='arc'?r1(y+6):y;m.x1=r1(o.x1+2);m.x2=r1(o.x2-2);if(m.kind==='arrow'&&!o.last)m.kind='line',m.ak=1;if(dy)m.dy=dy}
@@ -2327,8 +2329,8 @@ function partsFor(sid,a,b,pid,look,st,free){return rangeBoxes(sid,a,b,st).map(q=
 /* how far each box was pulled away from its measures by hand */
 function freeOf(sid,pid){const r=passageRange(sid,pid),B=passage(sid,pid).filter(o=>isPart(o.m));if(!r||!B.length)return null;const Q=rangeBoxes(sid,r.a,r.b,passageSt(sid,pid));if(Q.length!==B.length)return null;
   return Q.map((s,k)=>{const q=partBox(B[k].m);return{row:s.row,s,d:{x1:q[0]-s.x1,y1:q[1]-s.y1,x2:q[2]-s.x2,y2:q[3]-s.y2}}})}
-const lookOf=m=>({color:m.color,layer:m.layer,kind:m.ak?'arrow':m.kind,w:m.w,dy:m.dy||0,...(m.ds?{ds:1}:{}),...(m.ft?{ft:m.ft}:{}),...(m.tg?{tg:m.tg}:{})});
-const partLook=P=>{const o=P.find(o=>isPart(o.m));return o&&lookOf(o.m)};
+const lookOf=m=>({color:m.color,layer:m.layer,kind:m.ak?'arrow':m.kind,w:m.w,dy:m.dy||0,...(m.ds?{ds:1}:{}),...(m.ft?{ft:m.ft}:{}),...(m.tg?{tg:m.tg}:{}),...(m.oc?{oc:1}:{}),...(m.tx?{tx:m.tx,...(m.tp?{tp:m.tp}:{}),...(m.ts?{ts:m.ts}:{})}:{})});
+const partLook=P=>{const o=P.find(o=>isPart(o.m)&&o.m.tx)||P.find(o=>isPart(o.m));return o&&lookOf(o.m)};
 const placeSec=(sid,a,b,m)=>{const o=rangeBoxes(sid,a,a)[0];return{page:o.page,m:{...m,x:o.x1,y1:o.y1,y2:o.y2,to:toPoint(sid,b)}}};
 function placeNote(sid,a,b,m,st){const o=rangeBoxes(sid,a,b,st)[0],W=sizesOf(sid)[o.page-1][0];return{page:o.page,m:{...m,x:r1(Math.max(o.x1+8,Math.min(o.x2-8,W-60))),y:r1(Math.max(10,o.y1-10))}}}
 function resizePassage(sid,pid,a,b,st){const look=partLook(passage(sid,pid));syncPassage(sid,pid,look?partsFor(sid,a,b,pid,look,st,freeOf(sid,pid)):[],a,b,st)}
@@ -2401,13 +2403,13 @@ async function barsUp(d){let v=S.bsel;if(!v)return;const sid=S.score.id;drawBsel
 const BSHAPES=[['fill','Shaded'],['rect','Box'],['ellipse','Circle'],['bracket','Bracket above'],['arc','Arc above'],['vbr','Vertical bracket'],['line','Line above'],['arrow','Arrow above']],BW=[[.8,'Thin'],[1.6,'Medium'],[2.6,'Thick'],[4,'Heavy']];
 let bshape=lsGet('sa_bshape')||'fill',bw=1.6;
 function bselBar(){const el=$('#insp'),v=S.bsel,sid=S.score.id,P=v.pid?passage(sid,v.pid):[],look=partLook(P),bad=look?[]:[...new Set(rangeBoxes(sid,v.a,v.b,v.st).filter(o=>o.guess).map(o=>o.page))],box=P.find(o=>isPart(o.m)),sec=P.some(o=>o.m.type==='sec'),note=P.some(o=>o.m.type==='note');
-  const sw=labelsOrdered(S.proj).map(({l,sep})=>sep!=null?'<span class="swsep"></span>':`<button class="sw${box&&box.m.color===l.c?' on':''}" data-bc="${esc(l.c)}" style="background:${esc(l.c)}" data-tip="${esc(swTip(l))}" aria-label="${esc(l.name||l.n||l.c)}"></button>`).join('');
+  const sw=labelsOrdered(S.proj).map(({l,sep})=>sep!=null?'<span class="swsep"></span>':`<button class="sw${box&&brCol(box.m)===l.c?' on':''}" data-bc="${esc(l.c)}" style="background:${esc(l.c)}" data-tip="${esc(swTip(l))}" aria-label="${esc(l.name||l.n||l.c)}"></button>`).join('');
   const to=S.proj.scores.filter(s=>s.id!==sid&&mapOf(s.id)),fb=box&&featIx()(box.m);
-  el.hidden=false;el.innerHTML=`<label class="small">mm. <input id="brange" value="${esc(rangeText(sid,v.a,v.b))}" aria-label="Measures" data-tip="Measures: type a range, such as 41-56"></label>${playIcon(sid,v.a,v.b)}<select data-bst aria-label="Staves" data-tip="Staves: drag over the ones you want. Ctrl-click or Cmd-click a staff to add or remove it"><option value="">${v.st?'Picked staves':'All staves'}</option>${v.st?'<option value="now">All staves</option>':''}${allSt?'<option value="pick">Pick by dragging</option>':'<option value="all">Always all staves</option>'}</select><select data-bshape aria-label="Shape" data-tip="Shape">${BSHAPES.map(([k,n])=>`<option value="${k}"${(look?look.kind:bshape)===k?' selected':''}>${n}</option>`).join('')}</select>${(look?look.kind:bshape)!=='fill'?`<select data-bw aria-label="Thickness" data-tip="Thickness">${BW.map(([k,n])=>`<option value="${k}"${(look?look.w:bw)===k?' selected':''}>${n}</option>`).join('')}</select>`:''}${dashBtn(look?look.kind:bshape,look?look.ds:bdash)}${sw}${box?`<select data-blay aria-label="Layer" data-tip="Layer">${S.proj.layers.map(l=>`<option value="${esc(l.id)}"${l.id===box.m.layer?' selected':''}>${esc(l.name)}</option>`).join('')}</select>`:''}${insButton(sid,selSt(sid,v))}${box?featPick([box.m]):''}${fb&&cmpMany(fb.id)?`<button data-cmp1="${esc(fb.id)}" data-tip="Compare: see every passage in this color, lined up">Compare</button>`:''}<button data-bform aria-haspopup="true" data-tip="Form: sentence, period, a single phrase or idea, or a cadence on these measures">Form…</button><button data-bk="sec">${sec?'Edit section':'Section'}</button><button data-bk="note">${note?'Open note':'Note'}</button>${nbBar()}${P.length&&to.length?`<select data-bcopy aria-label="Copy to" data-tip="Copy to: put this mark on the same measures in another PDF"><option value="">Copy to…</option>${to.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select>`:''}${box?'<button class="del" data-bk="del">Delete</button>':''}<button class="ghost" data-bk="close" title="Done (Esc)">✕</button>${bad.length?`<span class="small" style="color:#b26a00">Different staves on p. ${bad.join(', ')}. Check the dashed boxes.</span>`:''}`}
+  el.hidden=false;el.innerHTML=`<label class="small">mm. <input id="brange" value="${esc(rangeText(sid,v.a,v.b))}" aria-label="Measures" data-tip="Measures: type a range, such as 41-56"></label>${playIcon(sid,v.a,v.b)}<select data-bst aria-label="Staves" data-tip="Staves: drag over the ones you want. Ctrl-click or Cmd-click a staff to add or remove it"><option value="">${v.st?'Picked staves':'All staves'}</option>${v.st?'<option value="now">All staves</option>':''}${allSt?'<option value="pick">Pick by dragging</option>':'<option value="all">Always all staves</option>'}</select><select data-bshape aria-label="Shape" data-tip="Shape">${BSHAPES.map(([k,n])=>`<option value="${k}"${(look?look.kind:bshape)===k?' selected':''}>${n}</option>`).join('')}</select>${(look?look.kind:bshape)!=='fill'?`<select data-bw aria-label="Thickness" data-tip="Thickness">${BW.map(([k,n])=>`<option value="${k}"${(look?look.w:bw)===k?' selected':''}>${n}</option>`).join('')}</select>`:''}${dashBtn(look?look.kind:bshape,look?look.ds:bdash)}${sw}${box?`<select data-blay aria-label="Layer" data-tip="Layer">${S.proj.layers.map(l=>`<option value="${esc(l.id)}"${l.id===box.m.layer?' selected':''}>${esc(l.name)}</option>`).join('')}</select>`:''}${insButton(sid,selSt(sid,v))}${box?featPick([box.m]):''}${fb&&cmpMany(fb.id)?`<button data-cmp1="${esc(fb.id)}" data-tip="Compare: see every passage in this color, lined up">Compare</button>`:''}<button data-bform aria-haspopup="true" data-tip="Form: sentence, period, a single phrase or idea, or a cadence on these measures">Form…</button>${box?txBar():''}<button data-bk="sec">${sec?'Edit section':'Section'}</button><button data-bk="note">${note?'Open note':'Note'}</button>${nbBar()}${P.length&&to.length?`<select data-bcopy aria-label="Copy to" data-tip="Copy to: put this mark on the same measures in another PDF"><option value="">Copy to…</option>${to.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select>`:''}${box?'<button class="del" data-bk="del">Delete</button>':''}<button class="ghost" data-bk="close" title="Done (Esc)">✕</button>${bad.length?`<span class="small" style="color:#b26a00">Different staves on p. ${bad.join(', ')}. Check the dashed boxes.</span>`:''}`}
 function restyle(x){const v=S.bsel,sid=S.score.id,P=passage(sid,v.pid),look=partLook(P);if(!look)return;const n={...look,...x},re=n.kind!==look.kind||n.dy!==look.dy;
   putPassage(sid,v.pid,(re?partsFor(sid,v.a,v.b,v.pid,n,v.st,freeOf(sid,v.pid)):P.filter(o=>isPart(o.m)).map(o=>({page:o.page,m:{...o.m,layer:n.layer,color:n.color,w:n.w,ds:n.ds||undefined}}))).concat(P.filter(o=>!isPart(o.m))));drawBsel();renderInsp()}
 function colorBars(c){const v=S.bsel,sid=S.score.id,pid=v.pid||'q_'+uid(),P=passage(sid,pid),box=P.find(o=>isPart(o.m));let next;
-  if(box)next=P.map(o=>isPart(o.m)||(o.m.type==='sec'&&o.m.color===box.m.color)?{page:o.page,m:{...o.m,color:c,ft:o.m.ft==='-'&&P.some(q=>q.m.bare)?'-':undefined}}:o);
+  if(box)next=P.map(o=>isPart(o.m)||(o.m.type==='sec'&&o.m.color===box.m.color)?{page:o.page,m:{...o.m,color:c,...(S.proj.brt&&(brKind(o.m)||o.m.bare)?{oc:1}:{}),ft:o.m.ft==='-'&&P.some(q=>q.m.bare)?'-':undefined}}:o);
   else next=partsFor(sid,v.a,v.b,pid,{color:c,layer:layerFor(bshape==='fill'?'hl':'shp',c),kind:bshape,w:bw,ds:bdash?1:0,dy:OVER[bshape]&&bshape!=='vbr'?stackDy(sid,v.a,v.b,v.st):0},v.st).concat(P);
   putPassage(sid,pid,next);setBsel({...v,pid})}
 async function sectionBars(){const v=S.bsel,sid=S.score.id,pid=v.pid||'q_'+uid(),P=passage(sid,pid),old=P.find(o=>o.m.type==='sec'),box=P.find(o=>isPart(o.m));if(old){await editSection(old.page,old.m);return renderInsp()}
@@ -2455,7 +2457,7 @@ function pastePassage(){const q=S.clip.psg;if(!mapped()){flashMsg('Find measures
    the measure (shares of the page), so taps stay put when barlines are fixed. n = how many measures the tap was meant to cover, j = you
    clicked this measure while tapping, so the players jumped here. Taps are kept in the order they are heard. */
 const A=new Audio();A.preload='auto';for(const k of['preservesPitch','webkitPreservesPitch','mozPreservesPitch'])if(k in A)A[k]=true;
-const R={id:null,url:null,state:'off',at:0,from:0,follow:true,tap:null,row:null,pass:null,ctx:null,gain:null,seq:0,rate:1,missing:false,seg:null,loop:false,queue:null,loading:null};
+const R={id:null,url:null,state:'off',at:0,from:0,follow:true,tap:null,row:null,pass:null,ctx:null,gain:null,seq:0,rate:1,missing:false,raw:null,seg:null,loop:false,queue:null,loading:null};
 const V={pps:0,t0:0,w:800,h:104,pan:false,sel:-1,key:null,drag:null,peaks:{}};
 const recsOf=sid=>(S.proj&&S.proj.recs||[]).filter(r=>r.sid===sid);
 const recBy=id=>(S.proj&&S.proj.recs||[]).find(r=>r.id===id);
@@ -2470,7 +2472,7 @@ function tapLine(r){
   const T=(r.taps||[]).map((a,i)=>({...a,i,k:stripAt(r.sid,a.p,a.x,a.y,.05)})).filter(a=>a.k>=0),out=[];
   T.forEach((a,i)=>{const b=T[i+1],n=Math.max(1,a.n||1);let c,e;
     if(b){const d=b.k-a.k;c=d>0&&(!b.j||d<=n)?d:n;e=b.t}
-    else{const q=out[out.length-1];c=n;const len=q?q.e-q.t:2;e=a.t+len*n;const z=a.k+n-1;if(z>=Z.length-1||Z[z+1].seg!==Z[z].seg)e=Math.max(e,r.dur||0);if(r.dur)e=Math.max(a.t+.05,Math.min(e,r.dur))}
+    else{const q=out[out.length-1];c=n;const len=q?q.e-q.t:2;e=a.t+len*n;const z=a.k+n-1;/* unless other music follows in the same file */if(z>=Z.length-1||Z[z+1].seg!==Z[z].seg)e=Math.max(e,(r.dur||0)-e>15?a.t+4:r.dur||0);if(r.dur)e=Math.max(a.t+.05,Math.min(e,r.dur))}
     c=Math.min(c,Z.length-a.k);
     /* the last chord rings on, so measures after a final tap keep the tempo before it */
     const step=b?(e-a.t)/c:Math.min((e-a.t)/c,out.length?out[out.length-1].e-out[out.length-1].t:2);
@@ -2520,7 +2522,7 @@ function gainNow(){const f=R.gf;if(!f)return R.g??1;const q=Math.min(1,Math.max(
 async function playFrom(t,lead=1,rise){
   const r=recNow();if(!r||!A.src)return;const seq=++R.seq;R.moving=true;V.pan=false;audioOut();
   if(!A.paused){fade(0,.2);R.state='play';await sleep(210);if(seq!==R.seq)return}
-  const start=Math.max(0,t-lead);R.state='play';R.from=t;R.at=t;setGain(start>0?0:1);
+  const start=Math.max(R.raw?.06:0,t-lead);/* the first frames of a rewrapped file can sound 25 ms early */R.state='play';R.from=t;R.at=t;setGain(start>0?0:1);
   A.playbackRate=R.rate;if(Math.abs(A.currentTime-start)>.005)A.currentTime=start;
   try{await A.play()}catch(e){if(seq===R.seq){R.state='off';renderRec();if(e&&e.name!=='AbortError')flashMsg('Could not play this file')}return}
   if(seq!==R.seq)return;R.moving=false;if(start>0)fade(1,rise||Math.max(.15,(t-A.currentTime)/R.rate));
@@ -2539,12 +2541,28 @@ A.addEventListener('timeupdate',segCheck);
 A.addEventListener('ended',()=>{if(R.tap)return endTap();if(R.seg&&R.state==='play')return segEnd();R.state='off';R.at=A.duration||0;recButtons();paintRec()});
 A.addEventListener('loadedmetadata',()=>{const r=recNow();if(r&&isFinite(A.duration)&&Math.abs((r.dur||0)-A.duration)>.01){r.dur=A.duration;saveProject()}if(recOpen())renderRec()});
 
+/* Browsers guess where to land when they jump into an MP3 of variable bitrate, and can be seconds off without knowing it.
+   The same sound data inside an MP4 comes with the exact place of every frame. null: the file can be played as it is */
+async function mp3Exact(r,b){if(!/mp3|mpeg/i.test((r.file||'')+' '+(r.type||'')))return null;
+  try{const {F,sr,spf,skip}=mp3Frames(new Uint8Array(await b.arrayBuffer())),n=F.length-1;if(n<50)return null;let lo=1e9,hi=0;const Q=new Uint32Array(n);for(let i=0;i<n;i++){Q[i]=F[i+1]-F[i];if(i<n-1){lo=Math.min(lo,Q[i]);hi=Math.max(hi,Q[i])}}if(hi-lo<=1)return null;
+    const u8=v=>[v&255],u16=v=>[v>>8&255,v&255],u32=v=>[v>>>24,v>>>16&255,v>>>8&255,v&255],tx=t=>[...t].map(c=>c.charCodeAt(0)),z=k=>new Array(k).fill(0),box=(t,...p)=>{const L=p.map(x=>x instanceof Uint8Array?x:Uint8Array.from(x)),o=new Uint8Array(8+L.reduce((a,x)=>a+x.length,0));o.set(u32(o.length));o.set(tx(t),4);let q=8;for(const x of L){o.set(x,q);q+=x.length}return o};
+    const tb=(k,f)=>{const o=new Uint8Array(k*4),d=new DataView(o.buffer);for(let i=0;i<k;i++)d.setUint32(i*4,f(i));return o},mx=[...u32(65536),...z(12),...u32(65536),...z(12),...u32(1073741824)],all=n*spf,sk=Math.round(skip*sr),len=all-sk,C=40,nc=Math.ceil(n/C),at=new Uint32Array(nc);let q=0;for(let i=0;i<n;i++){if(i%C===0)at[i/C]=q;q+=Q[i]}
+    const desc=[3,25,0,1,0,4,17,sr<32000?0x69:0x6b,0x15,0,0,0,...u32(320000),...u32(Math.round(q*8*sr/all)),6,1,2],last=n%C;
+    const moov=o=>box('moov',box('mvhd',z(12),u32(sr),u32(len),u32(65536),[1,0],z(10),mx,z(24),u32(2)),box('trak',box('tkhd',[0,0,0,7],z(8),u32(1),z(4),u32(len),z(12),[1,0],z(2),mx,z(8)),
+      box('edts',box('elst',z(4),u32(1),u32(len),u32(sk),u32(65536))),
+      box('mdia',box('mdhd',z(12),u32(sr),u32(all),[0x55,0xc4,0,0]),box('hdlr',z(8),tx('soun'),z(13)),box('minf',box('smhd',z(8)),box('dinf',box('dref',z(4),u32(1),box('url ',[0,0,0,1]))),
+        box('stbl',box('stsd',z(4),u32(1),box('mp4a',z(6),u16(1),z(8),u16(2),u16(16),z(4),u16(sr),z(2),box('esds',z(4),desc))),box('stts',z(4),u32(1),u32(n),u32(spf)),
+          last&&nc>1?box('stsc',z(4),u32(2),u32(1),u32(C),u32(1),u32(nc),u32(last),u32(1)):box('stsc',z(4),u32(1),u32(1),u32(Math.min(C,n)),u32(1)),box('stsz',z(8),u32(n),tb(n,i=>Q[i])),box('stco',z(4),u32(nc),tb(nc,i=>at[i]+o)))))));
+    const ft=box('ftyp',tx('isom'),z(4),tx('isommp42')),h=ft.length+moov(0).length+8;return new Blob([ft,moov(h),Uint8Array.from([...u32(q+8),...tx('mdat')]),b.slice(F[0],F[n])],{type:'audio/mp4'})}catch(e){return null}}
+/* a browser that cannot read it that way gets the file as it was */
+A.addEventListener('error',()=>{const b=R.raw,r=recNow();if(!b||!r||!A.src)return;R.raw=null;URL.revokeObjectURL(R.url);R.url=URL.createObjectURL(b.type||!r.type?b:new Blob([b],{type:r.type}));A.src=R.url;A.playbackRate=R.rate});
+
 /* choosing and loading */
 const loadRec=id=>R.loading=loadRec1(id);
 async function loadRec1(id){const r=recBy(id);if(R.tap)endTap(true);cutSound();if(R.url)URL.revokeObjectURL(R.url);R.url=null;A.removeAttribute('src');A.load();R.id=r?r.id:null;R.at=0;R.pass=null;R.seg=null;R.missing=false;paintRec();if(!r)return renderRec();
   const s=S.proj.scores.find(x=>x.id===r.sid);if(s&&s.rec!==r.id&&s.rec!=='-'&&(s===S.score||!s.rec)){s.rec=r.id;saveProject()}
   let b=null;try{b=await S.store.blob(r.ref)}catch(e){}if(R.id!==r.id)return;
-  if(b){R.url=URL.createObjectURL(b.type||!r.type?b:new Blob([b],{type:r.type}));A.src=R.url;A.playbackRate=R.rate}else R.missing=true;renderRec()}
+  if(b){const w=await mp3Exact(r,b);if(R.id!==r.id)return;R.raw=w&&b;R.url=URL.createObjectURL(w||(b.type||!r.type?b:new Blob([b],{type:r.type})));A.src=R.url;A.playbackRate=R.rate}else R.missing=true;renderRec()}
 /* the bar follows the PDF on screen */
 function syncRec(){if(cmpOpen()&&R.seg)return;const s=S.score,L=s?recsFor(s.id):[];$('#recgrp').hidden=!s;const show=!!s&&!S.fig&&lsGet('sa_rec')==='1';
   if(!show||!s){if(R.id)loadRec(null);$('#rec').hidden=true;$('#recbtn').classList.remove('on');return}
@@ -2840,12 +2858,12 @@ function featList(p=S.proj){const out=[],X=[...(p.feats||[])],G=p.groups||[],lab
   for(const l of p.labels)if(!groupOf(p,l.group))lab(l);X.forEach(one);/* a changed form points at an original that is there and is not a changed form itself */const O=new Map(out.map(f=>[f.id,f.of]));for(const f of out)if(f.of&&(f.of===f.id||!O.has(f.of)||O.get(f.of)))f.of='';return out}
 /* returns a function from a mark to its feature, or null for a plain mark; a changed form counts as the original (raw gives the form itself, tags its changes, own the ones that come with its color). The narrowest match wins: color and shape, theme and shape, any color and shape, color */
 function featIx(p=S.proj,rule){const L=featList(p),id=new Map(L.map(f=>[f.id,f])),col=new Map(),nar=new Map();for(const f of L)if(f.l)col.set(f.c,f);else if(f.x.on){const k=f.x.on+'|'+f.shape;if(!nar.has(k))nar.set(k,f)}
-  const raw=m=>{if(!rule&&m.ft){if(m.ft==='-')return null;const f=id.get(m.ft);if(f)return f}const s='|'+markShape(m),b=col.get(m.color);return nar.get(m.color+s)||b&&b.group&&nar.get('g:'+b.group+s)||nar.get('*'+s)||b||null},fn=m=>{const f=raw(m);return f&&f.of?id.get(f.of)||f:f};
+  const raw=m=>{if(!rule&&m.ft){if(m.ft==='-')return null;const f=id.get(m.ft);if(f)return f}const s='|'+markShape(m),b=col.get(m.color);return nar.get(m.color+s)||b&&b.group&&nar.get('g:'+b.group+s)||nar.get('*'+s)||(m.tx&&brKind(m)?null:b)||null},fn=m=>{const f=raw(m);return f&&f.of?id.get(f.of)||f:f};
   fn.raw=raw;fn.own=m=>{const f=raw(m);return f&&f.of?f.tg:[]};fn.tags=m=>{const o=fn.own(m);return m.tg?[...new Set([...o,...m.tg])]:o};return fn}
 const featBy=(id,p=S.proj)=>featList(p).find(f=>f.id===id||f.l&&f.c===id);
 const groupFeats=id=>featList().filter(f=>f.group===id).map(f=>f.id);
 /* names on the sections, read as one when they mean the same: [{key,name,lv,L}] */
-function formNames(){const G=new Map(),none=[],doubt=[];for(const o of allMarks('sec')){const t=o.m.label||'',k=nameKey(t);if(/\?/.test(t))doubt.push(o);if(!k){if(!/\d/.test(t))none.push(o);continue}if(!G.has(k))G.set(k,{key:k,name:t.replace(/\s*\([^)]*\)\s*$/,''),lv:o.m.level??1,ls:o.m.ls||'',L:[]});if(!o.m.ls)G.get(k).ls='';G.get(k).L.push(o)}return{names:[...G.values()],none,doubt}}
+function formNames(){const G=new Map(),none=[],doubt=[];for(const o of [...allMarks('sec'),...brNamed()]){const t=o.m.label||'',k=nameKey(t);if(/\?/.test(t))doubt.push(o);if(!k){if(!o.br&&!/\d/.test(t))none.push(o);continue}if(!G.has(k))G.set(k,{key:k,name:t.replace(/\s*\([^)]*\)\s*$/,''),lv:o.m.level??1,ls:o.m.ls||'',L:[]});if(!o.m.ls)G.get(k).ls='';G.get(k).L.push(o)}return{names:[...G.values()],none,doubt}}
 const FKINDS=['Motif','Idea','Phrase','Section'];
 const kindsUsed=()=>{const s=new Set(FKINDS);for(const p of[...S.projects.filter(p=>p.id!==S.proj.id),S.proj])for(const x of[...(p.labels||[]),...(p.feats||[]),...(p.groups||[])])if(x.kind)s.add(x.kind);return[...s]};
 
@@ -2877,11 +2895,11 @@ function sideFeatures(){const p=S.proj,F=featList(),PL=placesAll(),N=formNames()
   for(const g of p.groups||[]){const L=fxUnder(F.filter(f=>f.group===g.id));h+=`<div class="ghd fxg" data-gid="${esc(g.id)}" data-gdrag="1"><span class="grip" draggable="true" title="Drag to reorder groups">⠿</span>${head(g.id,g.name)}<button data-fx="g:${esc(g.id)}">${L[0]?fxIcon({...L[0],shape:''}):''}<span>${esc(g.name)}</span><em>${L.reduce((t,f)=>t+(f.of?0:n(f)||0),0)||''}</em></button></div>`+(fxShut(g.id)?'':L.map(row).join('')||'<p class="empty-side small gempty">Drag colors here</p>')}
   const U=fxUnder(F.filter(f=>!f.group));if((p.groups||[]).length&&U.length)h+=`<div class="ghd fxg" data-gid="">${head('',"Ungrouped")}<span class="mute">Ungrouped</span></div>`;if(!fxShut(''))h+=U.map(row).join('');
   h+='<div class="row" style="margin-top:8px;flex-wrap:wrap"><button id="newcolor">+ Color</button><button id="newgroup">+ Theme</button></div>';
-  if(N.names.length){h+='<h4 class="fxh">Form</h4>';for(let lv=0;lv<7;lv++){const L=N.names.filter(q=>q.lv===lv&&!q.ls);if(!L.length)continue;const k='lv'+lv;h+=`<div class="ghd fxg">${head(k,SECL[lv].n)}<button data-fxo="${k}"><span>${esc(SECL[lv].n)}</span><em>${L.reduce((t,q)=>t+q.L.length,0)}</em></button></div>`;if(!fxShut(k))h+=L.map(q=>`<div class="fxr"><button data-fx="s:${esc(q.key)}"><i class="fxi" style="background:${esc(q.L[0].m.color)}"></i><span>${esc(q.name)}</span><em>${q.L.length}</em></button></div>`).join('')}}
+  if(N.names.length){h+='<h4 class="fxh">Form</h4>';for(let lv=0;lv<7;lv++){const L=N.names.filter(q=>q.lv===lv&&!q.ls);if(!L.length)continue;const k='lv'+lv;h+=`<div class="ghd fxg">${head(k,SECL[lv].n)}<button data-fxo="${k}"><span>${esc(SECL[lv].n)}</span><em>${L.reduce((t,q)=>t+q.L.length,0)}</em></button></div>`;if(!fxShut(k))h+=L.map(q=>`<div class="fxr"><button data-fx="s:${esc(q.key)}"><i class="fxi" style="background:${esc(brCol(q.L[0].m))}"></i><span>${esc(q.name)}</span><em>${q.L.length}</em></button></div>`).join('')}}
   const CD=cadList();if(CD.length)h+=(N.names.length?'':'<h4 class="fxh">Form</h4>')+`<div class="ghd fxg"><span style="width:20px"></span><button data-fx="r:cad"><span>Cadences</span><em>${CD.length}</em></button></div>`;
-  const LB=[...N.names.filter(q=>q.ls).map(q=>['s:'+q.key,q]),...tagNames().map(q=>['t:'+q.key,q])];if(LB.length)h+='<h4 class="fxh">Labels</h4>'+LB.map(([id,q])=>`<div class="fxr"><button data-fx="${esc(id)}"><i class="fxi" style="background:${esc(q.L[0].m.color)}"></i><span>${esc(q.name)}</span><em>${q.L.length}</em></button></div>`).join('');
+  const LB=[...N.names.filter(q=>q.ls).map(q=>['s:'+q.key,q]),...tagNames().map(q=>['t:'+q.key,q])];if(LB.length)h+='<h4 class="fxh">Labels</h4>'+LB.map(([id,q])=>`<div class="fxr"><button data-fx="${esc(id)}"><i class="fxi" style="background:${esc(brCol(q.L[0].m))}"></i><span>${esc(q.name)}</span><em>${q.L.length}</em></button></div>`).join('');
   const R=toReview(F,PL,N);if(R.length)h+=`<h4 class="fxh">To review</h4>`+R.map(r=>`<div class="fxq"><div>${r.f?fxIcon(r.f):''}<span>${esc(r.t)}<small>${esc(r.s)}</small></span></div><div class="fxb">${r.b.map(([a,t])=>`<button class="small" data-fxa="${esc(a)}" data-k="${esc(r.k)}">${t}</button>`).join('')}${r.b[0][0]==='ok'?'':`<button class="ghost small" data-fxa="ok" data-k="${esc(r.k)}" data-tip="Leave it as it is" aria-label="Leave it as it is">×</button>`}</div></div>`).join('');
-  h+='<div class="row" style="margin-top:14px"><button class="ghost small" id="fxsets" data-tip="Label sets: words for one period, and rows for keys and scales on the timeline">Label sets…</button></div>';
+  h+='<div class="row" style="margin-top:14px"><button class="ghost small" id="fxsets" data-tip="Label sets: words for one period, timeline rows for keys and scales, and bracket colors">Label sets…</button></div>';
   const hasB=p.labels.some(l=>BRIGHT.some(x=>x.c===l.c)),hasM=p.labels.some(l=>MUTED.some(x=>x.c===l.c));
   if(hasB||hasM)h+=`<div class="row small" style="margin-top:14px;flex-wrap:wrap">${hasM?'<button class="ghost small" data-pal="bright">Switch to the bright palette</button>':''}${hasB?'<button class="ghost small" data-pal="muted">Switch to the muted palette</button>':''}</div>`;
   return h}
@@ -2935,7 +2953,7 @@ $('#sidebody').addEventListener('change',async e=>{const t=e.target,d=t.dataset,
   else if('fxs'in d&&t.value){const f=featBy(FX.id),n=newFeat({name:f.name+' ('+SHN[t.value][1].toLowerCase()+')',on:f.c,shape:t.value,group:f.group});fxSave();fxOpen(n.id)}
   else if('fxsn'in d){const v=t.value.trim(),q=formNames().names.find(q=>'s:'+q.key===FX.id);if(!q||!v||v===q.name)return;const k=nameKey(v);if(!k){flashMsg('Use a name, not only a length');t.value=q.name;return}
     const by={};for(const o of q.L)(by[o.sid+'|'+o.page]=by[o.sid+'|'+o.page]||new Set()).add(o.m.id);const D=p.secDefs;if(D&&D[q.key]&&k!==q.key){if(!D[k])D[k]=D[q.key];delete D[q.key]}
-    asOne(()=>{for(const w in by){const [sid,pg]=w.split('|');mutateIn(sid,+pg,a=>a.map(m=>by[w].has(m.id)?{...m,label:v+((m.label.match(/\s*\([^)]*\)\s*$/)||[''])[0]).trimEnd()}:m))}});FX.id='s:'+k;fxSave();flashMsg(`${q.L.length} ${q.L.length===1?'section':'sections'} renamed`)}
+    asOne(()=>{for(const w in by){const [sid,pg]=w.split('|');mutateIn(sid,+pg,a=>a.map(m=>by[w].has(m.id)?m.type==='shp'?{...m,tx:v}:{...m,label:v+((m.label.match(/\s*\([^)]*\)\s*$/)||[''])[0]).trimEnd()}:m))}});FX.id='s:'+k;fxSave();flashMsg(`${q.L.length} ${q.L.length===1?'section':'sections'} renamed`)}
   else if(('lab'in d||'fxn'in d||'gname'in d))fxSave()});
 /* on the bar of a selected mark: which feature it is */
 function featPick(M){const p=S.proj,A=M.filter(m=>AREA[m.type]);if(!A.length||A.length!==M.length)return'';const ix=featIx(),rule=featIx(p,true),cur=[...new Set(A.map(m=>m.ft&&(m.ft==='-'||featBy(m.ft))?m.ft:''))],same=[...new Set(A.map(m=>{const f=rule.raw(m);return f?f.id:''}))],f=same.length===1&&same[0]?featBy(same[0]):null,sel=cur.length===1?cur[0]:'~',G=p.groups||[],full=q=>(q.group?groupOf(p,q.group).name+' › ':'')+q.name;
@@ -3003,7 +3021,7 @@ function stackDy(sid,a,b,st,skip){let dy=0;const Q=rangeBoxes(sid,a,b,st);for(co
 function formParts(sid,a,b,st,{label,kind,lv,ds,dy=0,fg,color,ls}){const pid='q_'+uid(),layer=layerFor('sec',color);
   return partsFor(sid,a,b,pid,{color,layer,kind,w:lv<=3?1.6:1.2,dy,ft:'-',...(ds?{ds:1}:{})},st).concat(placeSec(sid,a,b,{id:'m_'+uid(),layer,color,type:'sec',sv:2,level:lv,label,pid,bare:1,...(fg?{fg}:{}),...(ls?{ls}:{})}))}
 /* names sit on the line, in the middle of the first part, so three rows fit between two systems */
-function placeBare(next){const P=next.filter(o=>isPart(o.m));return next.map(o=>{if(!o.m.bare)return o;const p=P.find(q=>q.page===o.page);if(!p)return o;const m=p.m;return{page:o.page,m:{...o.m,lx:r1((m.x1+m.x2)/2-o.m.x),ly:r1(Math.min(m.y1,m.y2)+2.6-o.m.y1)}}}).filter(o=>!o.m.bare||P.length)}
+function placeBare(next){const P=next.filter(o=>isPart(o.m));return next.map(o=>{if(!o.m.bare)return o;const p=P.find(q=>q.page===o.page);if(!p)return o;const m=p.m;return{page:o.page,m:{...o.m,lx:r1((m.x1+m.x2)/2-o.m.x),ly:r1(Math.min(m.y1,m.y2)+(o.m.tp==='above'?-3:o.m.tp==='in'?SECL[Math.max(0,Math.min(6,o.m.level??1))].fs+2:2.6)-o.m.y1)}}}).filter(o=>!o.m.bare||P.length)}
 const formColor=()=>{const v=S.bsel,b=v&&v.pid&&passage(S.score.id,v.pid).find(o=>isPart(o.m));return b?b.m.color:S.tc.sec};
 function addForm(k){const v=S.bsel,sid=S.score.id,st=v.st,Z=strips(sid),M=[];for(let i=v.a;i<=v.b;i++){const l=M[M.length-1];if(l&&Z[i].num===Z[l[1]].num&&Z[i].seg===Z[l[1]].seg)l[1]=i;else M.push([i,i])}
   const F=FORMS[k],n=M.length;if(n<4)return flashMsg('Select at least 4 measures');const h=n>>1,fg='g_'+uid(),color=formColor(),d0=stackDy(sid,v.a,v.b,st),out=[],put=(i,j,label,kind,lv,row)=>out.push(...formParts(sid,M[i][0],M[j][1],st,{label,kind,lv,dy:d0-row*FROW,fg,color}));
@@ -3030,6 +3048,76 @@ $('#insp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 /* every cadence in the project, in order; tags = the points from the label sets instead */
 function cadList(sid,tags){const L=allMarks('txt').filter(o=>o.m.cad&&!!o.m.ls===!!tags&&(!sid||o.sid===sid)).map(o=>{const v=mapOf(o.sid)?coverOf(o.sid,[o]):null;return{...o,v}}),k=id=>S.proj.scores.findIndex(s=>s.id===id);return L.sort((p,q)=>k(p.sid)-k(q.sid)||p.page-q.page||(p.v&&q.v?p.v.a-q.v.a:0)||p.m.y-q.m.y)}
 
+/* ---------- text on shapes and highlights, and what the text on a bracket says about the form ---------- */
+/* m.tx = the text, m.tp = its place (on, in, above, below), m.ts = its size. In a passage over several lines only the first part has it.
+   p.brt = brackets take the color of the theme they are in; m.oc = this one keeps its own color */
+const TXP={on:'On the line',in:'Inside',above:'Above',below:'Below'},TXS=[[7,'Small text'],[9,'Medium text'],[12,'Large text'],[16,'Extra large text']];
+const txCan=m=>!!m&&(m.type==='shp'||m.type==='hl');
+const txLine=m=>m.kind==='line'||m.kind==='arrow';
+const txAt=m=>{const k=m.type==='hl'?'hl':m.kind||'fill',t=m.tp||lsGet('sa_tp_'+k)||(k==='vbr'?'above':'on');return txLine(m)&&t==='in'?'on':t};
+/* a pale mark gets darker letters */
+function txInk(c){const q=/^#(..)(..)(..)$/.exec(c);if(!q)return c;let v=q.slice(1).map(x=>parseInt(x,16));const L=v=>(.3*v[0]+.59*v[1]+.11*v[2])/255;while(L(v)>.42)v=v.map(x=>Math.floor(x*.9));return'#'+v.map(x=>x.toString(16).padStart(2,'0')).join('')}
+/* {x,y,fs,a,n}: middle or left end, baseline of the first line */
+function txPos(m,t=m.tx){const b=m.pts?markBox(m):[Math.min(m.x1,m.x2),Math.min(m.y1,m.y2),Math.max(m.x1,m.x2),Math.max(m.y1,m.y2)],fs=m.ts||9,n=String(t||'').split('\n').length,h=(n-1)*fs*1.2,p=txAt(m);let [x1,y1,x2,y2]=b,x=(x1+x2)/2,a='middle';if(m.kind==='arc'&&y2-y1<4)y1=y2-10;
+  if(txLine(m))y1=y2=(y1+y2)/2;let y=p==='above'?y1-3-h:p==='below'?y2+fs+1:p==='in'?(m.kind==='bracket'||m.kind==='arc'?y1+fs+1.5:(y1+y2-h)/2+fs*.35):y1-h/2+fs*.35;
+  if(m.kind==='vbr'){a='start';x=p==='in'?x2+2:x1;if(p==='on')y=(y1+y2-h)/2+fs*.35}
+  return{x:r1(x),y:r1(y),fs,a}}
+function txSVG(m,c){if(!m.tx)return'';const q=txPos(m),L=String(m.tx).split('\n');return`<text class="tag tx" text-anchor="${q.a}" x="${q.x}" y="${q.y}" font-size="${q.fs}" fill="${esc(txInk(c))}" stroke="#fff" stroke-width="${r1(q.fs*.42)}" stroke-linejoin="round" paint-order="stroke">${L.map((l,k)=>`<tspan x="${q.x}" dy="${k?r1(q.fs*1.2):0}">${esc(l)||' '}</tspan>`).join('')}</text>`}
+/* the mark the bar writes on: a named form mark has its name already */
+function txMark(){if(!S.score)return null;if(S.bsel){if(!S.bsel.pid||!mapped())return null;const P=passage(S.score.id,S.bsel.pid);return P.find(o=>o.m.bare)||P.find(o=>isPart(o.m)&&o.m.tx)||P.find(o=>isPart(o.m))||null}
+  if(selAll().length!==1)return null;const m=findMark(S.sel.i,S.sel.id);return txCan(m)?{page:S.sel.i,m}:null}
+function txEdit(o){if(!o||!pageEl(o.page))return;editInline(o.page,o.m)}
+function txSet(o,x){const sid=S.score.id;if(o.m.pid)return putPassage(sid,o.m.pid,passage(sid,o.m.pid).map(q=>q.m.id===o.m.id?{page:q.page,m:{...q.m,...x}}:q));mutate(o.page,a=>a.map(m=>m.id===o.m.id?{...m,...x}:m))}
+function txBar(){const o=txMark();if(!o)return'';const m=o.m,has=m.bare||m.tx;let h=`<button data-itx data-tip="Text: write on it. A double-click or Enter does the same">${has?'Edit text':'Text…'}</button>`;
+  if(has)h+=`<select data-itp aria-label="Place of the text" data-tip="Place: where the text sits">${Object.entries(TXP).filter(([k])=>!(txLine(m)&&k==='in')&&!(m.bare&&k==='below')).map(([k,n])=>`<option value="${k}"${(m.bare?m.tp||'on':txAt(m))===k?' selected':''}>${n}</option>`).join('')}</select>`;
+  if(m.tx)h+=`<select data-its aria-label="Size of the text">${TXS.map(([v,n])=>`<option value="${v}"${(m.ts||9)===v?' selected':''}>${n}</option>`).join('')}</select>`;
+  if(S.proj.brt&&m.oc)h+='<button data-ioc data-tip="Theme color: back to the color of the theme it is in">Theme color</button>';return h}
+$('#insp').addEventListener('click',e=>{const b=e.target.closest('[data-itx],[data-ioc]');if(!b)return;e.stopImmediatePropagation();const o=txMark();if(!o)return;if('itx'in b.dataset)return txEdit(o);
+  const f=m=>{const n={...m};delete n.oc;return n},sid=S.score.id;if(o.m.pid)putPassage(sid,o.m.pid,passage(sid,o.m.pid).map(q=>({page:q.page,m:f(q.m)})));else mutate(o.page,a=>a.map(m=>m.id===o.m.id?f(m):m));renderInsp()},true);
+$('#insp').addEventListener('change',e=>{const t=e.target,p=t.hasAttribute('data-itp'),s=t.hasAttribute('data-its');if(!p&&!s)return;e.stopImmediatePropagation();const o=txMark();if(!o)return;
+  if(p){if(!o.m.bare)lsSet('sa_tp_'+(o.m.type==='hl'?'hl':o.m.kind),t.value);txSet(o,{tp:t.value})}else txSet(o,{ts:+t.value});drawBsel();renderInsp()},true);
+/* two clicks on one mark. A page redraws after the first, so the browser's own double-click does not arrive */
+let txTap={id:null,t:0};
+function txTwice(i,id){const now=performance.now(),two=txTap.id===id&&now-txTap.t<450;txTap={id:two?null:id,t:now};if(!two)return false;const m=findMark(i,id);if(!txCan(m))return false;
+  /* a shaded passage with a recording plays instead */
+  if(m.pid&&mapped()){const o=txMark(),v=S.bsel;if(m.kind==='fill'&&v&&recFor(S.score.id,v.a,v.b))return false;txEdit(o||{page:i,m})}else txEdit({page:i,m});return true}
+$('#pages').addEventListener('dblclick',e=>{if(IL&&IL.kind==='tx'){e.preventDefault();e.stopImmediatePropagation()}},true);
+let txLast=null;
+addEventListener('keydown',e=>{if(e.key!=='Enter'||e.ctrlKey||e.metaKey||e.altKey||$('#proj').hidden||!$('#modal').hidden||S.fig||IL||!S.score||cmpOpen())return;const t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,button,a,[tabindex],[contenteditable]'))return;
+  let o=null;if(S.tool==='shp'&&txLast&&txLast.sid===S.score.id){const m=findMark(txLast.i,txLast.id);if(m)o={page:txLast.i,m}}else if(S.tool==='sel'||S.tool==='msr')o=txMark();if(!o)return;e.preventDefault();e.stopImmediatePropagation();txEdit(o)},true);
+/* words in the text of a highlight that are change tags */
+const TXTAGS=[[/\btranspos/i,'Transposed'],[/\b(varied|variation|variant|altered|alt)\b/i,'Varied'],[/\binver(ted|sion)\b/i,'Inverted'],[/\bretrograde\b/i,'Retrograde'],[/\baugmentation\b|\baugmented\b(?!\s*(\d|six|fif|four|sec|chord|triad|interval))/i,'Augmented'],[/\bdiminution\b|\bdiminished\b(?!\s*(\d|sev|fif|four|chord|triad|interval))/i,'Diminished'],[/\bfragment/i,'Fragmented'],[/\bextended\b|\bextension\b/i,'Extended'],[/\bsequence/i,'Sequenced'],[/\breharmoni/i,'Reharmonized'],[/\breorchestrat/i,'Reorchestrated']];
+const txTags=t=>TXTAGS.filter(q=>q[0].test(t||'')).map(q=>q[1]);
+/* the mark with new text. Tags follow the words: those the old text gave go away again */
+function txWrite(m,t){const n={...m},ix=featIx(),was=txTags(m.tx),now=t&&ix(m)?txTags(t):[],own=ix.own(m);if(t)n.tx=t;else{delete n.tx;delete n.tp;delete n.ts}
+  if(!brKind(m)){const T=[...new Set([...(m.tg||[]).filter(x=>!was.includes(x)||now.includes(x)),...now.filter(x=>!own.includes(x))])];if(T.length)n.tg=T;else delete n.tg}return n}
+const txOf=g=>[...new Set((g.list||[]).map(o=>o.m.tx).filter(Boolean))].map(t=>t.replace(/\s*\n\s*/g,', ')).join('; ');
+
+/* brackets that name a part of the form: [words, name, level] */
+const brKind=m=>m.type==='shp'&&(m.kind==='bracket'||m.kind==='vbr'||m.kind==='arc');
+const BROLES=[[/\bcompound basic idea\b|\bc\.? ?b\.? ?i\b\.?/i,'Compound basic idea',4],[/\bcontrast\w*( basic)?( idea)?\b|^\W*c\.? ?i\b\.?/i,'Contrasting idea',5],[/\bbasic idea\b|^\W*b\.? ?i\b\.?/i,'Basic idea',5],[/\bfrag(ment(ation|s|ed)?)?\b\.?/i,'Fragmentation',5],[/\bliquidation\b/i,'Liquidation',5],[/\bcadential idea\b/i,'Cadential idea',5],[/\bcadential\b/i,'Cadential',4],[/\bpresentation\b|^\W*pres\b\.?/i,'Presentation',4],[/\bcontinuation\b|^\W*cont\b\.?/i,'Continuation',4],[/\bantece\w*|^\W*ant\b\.?/i,'Antecedent',4],[/\bconsequ\w*|^\W*cons\b\.?/i,'Consequent',4],[/\bintro(duction)?\b/i,'Introduction',4],[/\bcodetta\b/i,'Codetta',4],[/\bsentence\b/i,'Sentence',3],[/\bperiod\b/i,'Period',3],[/\bsequence\b/i,'Sequence',5],[/\bsub-?phrase\b/i,'Sub-phrase',5],[/\bphrase\b/i,'Phrase',4],[/\bmoti(f|ve)\b/i,'Motive',6]];
+/* {label,lv} from the text; two names together stay as they were typed */
+function brRole(t){let s=String(t||'').replace(/\s*\n\s*/g,', ');const raw=s.trim(),hit=[];for(const [re,n,lv] of BROLES)if(re.test(s)){hit.push([n,lv]);s=s.replace(re,' ')}return hit.length===1?{label:hit[0][0],lv:hit[0][1]}:{label:raw,lv:hit.length?Math.min(...hit.map(h=>h[1])):5}}
+/* brackets with text, in the shape of section marks: {sid,page,m,br} */
+function brNamed(sid){const out=[];for(const k in S.pages)if(k.startsWith(S.proj.id+'__')){const [,s,pg]=k.split('__');if(sid&&s!==sid)continue;for(const m of S.pages[k]||[])if(m.tx&&brKind(m)){const r=brRole(m.tx);if(r.label)out.push({sid:s,page:+pg,br:m,m:{...m,label:r.label,level:r.lv}})}}return out}
+const brSpan=(sid,page,m)=>m.pid?passageRange(sid,m.pid):coverOf(sid,[{page,m}]);
+
+/* colors by theme: mark id -> color, worked out again a moment after anything changes */
+const BRW=new WeakMap();let brT=0;
+const brCol=m=>S.proj&&S.proj.brt&&!m.oc&&(brKind(m)||m.bare)&&brMap().get(m.id)||m.color;
+function brMap(){let q=BRW.get(S.pages);if(!q){q=brCalc();if(q.size)BRW.set(S.pages,q)}return q}
+function brCalc(){const out=new Map(),p=S.proj,G=(p.groups||[]).map(g=>({k:nameKey(g.name),c:(p.labels.find(l=>l.group===g.id)||{}).c})).filter(g=>g.c),L=new Map(p.labels.map(l=>[l.c,l])),main=l=>l.group&&(p.labels.find(q=>q.group===l.group)||l).c||l.c;
+  for(const s of p.scores){if(!mapOf(s.id)||!sizesOf(s.id))continue;const P=new Map();for(const k in S.pages)if(k.startsWith(pk(s.id,'')))for(const m of S.pages[k]||[])if(brKind(m)||m.bare){const id=m.pid||m.id;if(!P.has(id))P.set(id,[]);P.get(id).push({page:+k.slice(pk(s.id,'').length),m})}
+    if(!P.size)continue;const Q=secList(s.id).filter(q=>!q.br&&q.lv>0&&q.lv<=3&&!q.m.bare&&!q.m.ls).sort((a,b)=>b.lv-a.lv||b.a-a.a);let A=null;
+    const byName=k=>{const g=k&&G.find(g=>g.k&&(k===g.k||k.startsWith(g.k)&&/^([a-h]\b| )/.test(k.slice(g.k.length))));return g&&g.c},byColor=c=>{const l=L.get(c);return l&&(l.group||l.name)?main(l):null};
+    for(const M of P.values()){const v=brSpan(s.id,M[0].page,M[0].m);if(!v)continue;let c=null;for(const q of Q)if(q.a<=v.a&&q.b>=v.a&&(c=byName(q.key)||byColor(q.m.color)))break;
+      /* no section says it: the theme with the most highlights over these measures */
+      if(!c){A=A||areaList(s.id).filter(o=>!brKind(o.m));const n={};for(const o of A){const w=Math.min(v.b,o.v.b)-Math.max(v.a,o.v.a)+1,l=w>0&&L.get(o.m.color);if(l&&l.group){const t=main(l);n[t]=(n[t]||0)+w}}c=(Object.entries(n).sort((a,b)=>b[1]-a[1])[0]||[])[0]}
+      if(c)for(const o of M)out.set(o.m.id,c)}}
+  return out}
+function brSoon(){if(!S.proj||!S.proj.brt)return;clearTimeout(brT);brT=setTimeout(()=>{if(!S.proj||!S.proj.brt)return;if(drag)return brSoon();const a=BRW.get(S.pages)||new Map(),b=brCalc(),D=new Set();for(const id of new Set([...a.keys(),...b.keys()]))if(a.get(id)!==b.get(id))D.add(id);if(!D.size)return;BRW.set(S.pages,b);brDraw(D)},110)}
+function brDraw(D){FT.D=null;if(S.score&&S.docs[S.score.id]){for(let i=1;i<=S.docs[S.score.id].sizes.length;i++)if(marksOf(i).some(m=>D?D.has(m.id):brKind(m)||m.bare)&&!(IL&&IL.i===i))drawPage(i);if(!IL)renderInsp()}renderSideSoon();clearTimeout(ftT);ftT=setTimeout(ftSync,60);nbFreshSoon()}
+
 /* ---------- label sets: words for one period, switched on per project ---------- */
 /* p.sets = ids that are on; 'keys' and 'scales' are the two timeline rows read from numerals and text.
    A label over measures is a named bracket whose section mark has ls = its set; a label at a point is a text tag with cad:1 and ls */
@@ -3042,9 +3130,9 @@ const LROWS=[['keys','Keys','read from your numerals, such as "e: i"'],['scales'
 const setOn=id=>!!(S.proj&&(S.proj.sets||[]).includes(id));
 const LSN=Object.fromEntries(LSETS.map(s=>[s.id,s.n]));
 function setsOpen(at){tagOpen(at,{sets:1,html:setsHtml()})}
-function setsHtml(){const b=([id,n,tip])=>`<button data-lset="${id}" aria-pressed="${setOn(id)}" data-tip="${esc(n+': '+tip)}">${esc(n)}</button>`;return'<h4>Labels in the Form… menu</h4>'+LSETS.map(s=>b([s.id,s.n,s.L.map(l=>l[0]).join(', ')])).join('')+'<h4>Timeline rows</h4>'+LROWS.map(b).join('')}
+function setsHtml(){const b=([id,n,tip])=>`<button data-lset="${id}" aria-pressed="${setOn(id)}" data-tip="${esc(n+': '+tip)}">${esc(n)}</button>`;return'<h4>Labels in the Form… menu</h4>'+LSETS.map(s=>b([s.id,s.n,s.L.map(l=>l[0]).join(', ')])).join('')+'<h4>Timeline rows</h4>'+LROWS.map(b).join('')+`<h4>Brackets</h4><button data-lset="brt" aria-pressed="${!!S.proj.brt}" data-tip="Color by theme: brackets take the color of the theme they are in">Color by theme</button>`}
 /* a set brings its row along the first time it is switched on */
-function setFlip(id){const p=S.proj,on=setOn(id),s=LSETS.find(s=>s.id===id);p.sets=(p.sets||[]).filter(x=>x!==id);if(!on){p.sets.push(id);if(s&&s.row&&!p.sets.includes(s.row))p.sets.push(s.row)}if(!p.sets.length)delete p.sets;saveProject();FT.D=null}
+function setFlip(id){if(id==='brt'){const p=S.proj;if(p.brt)delete p.brt;else p.brt=1;BRW.delete(S.pages);saveProject();return brDraw()}const p=S.proj,on=setOn(id),s=LSETS.find(s=>s.id===id);p.sets=(p.sets||[]).filter(x=>x!==id);if(!on){p.sets.push(id);if(s&&s.row&&!p.sets.includes(s.row))p.sets.push(s.row)}if(!p.sets.length)delete p.sets;saveProject();FT.D=null}
 $('#tgpop').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!TP)return;const d=b.dataset;
   if(d.lset){e.stopImmediatePropagation();setFlip(d.lset);TP.html=setsHtml();drawTags();return}
   if(!d.ls)return;e.stopImmediatePropagation();const [id,k]=d.ls.split('|');tagClose();const v=S.bsel;if(!v)return;const s=LSETS.find(s=>s.id===id);
@@ -3076,7 +3164,8 @@ const measCount=(sid,a,b)=>{const w=pieceW(sid);let t=0;for(let k=a;k<=b;k++)t+=
 /* every section mark in a PDF with the measures it runs over: {id,page,m,a,b,lv,key}. Without a last measure it runs to the next one of its level or higher */
 function secList(sid){if(!mapOf(sid)||!sizesOf(sid))return[];const Z=strips(sid),L=[],end=[];for(let k=Z.length-1;k>=0;k--)end[k]=k+1<Z.length&&Z[k+1].seg===Z[k].seg?end[k+1]:k;
   for(const o of allMarks('sec'))if(o.sid===sid){const v=secSpan(sid,o.page,o.m);if(v)L.push({id:o.m.id,sid,page:o.page,m:o.m,a:v.a,b:v.b,lv:Math.max(0,Math.min(6,o.m.level??1)),key:nameKey(o.m.label)})}
-  L.sort((p,q)=>p.a-q.a||p.lv-q.lv);for(const s of L)if(s.b==null){s.b=end[s.a];for(const o of L)if(!o.m.ls&&o.lv<=s.lv&&o.a>s.a&&o.a<=s.b)s.b=o.a-1}return L}
+  for(const o of brNamed(sid)){const v=brSpan(sid,o.page,o.m);if(v)L.push({id:o.m.id,sid,page:o.page,m:o.m,a:v.a,b:v.b,lv:o.m.level,key:nameKey(o.m.label),br:o.br})}
+  L.sort((p,q)=>p.a-q.a||p.lv-q.lv);for(const s of L)if(s.b==null){s.b=end[s.a];for(const o of L)if(!o.m.ls&&!o.br&&o.lv<=s.lv&&o.a>s.a&&o.a<=s.b)s.b=o.a-1}return L}
 /* every highlight and shape in a PDF with the measures and staves it covers */
 function areaList(sid){const out=[],pre=pk(sid,''),ix=featIx();if(!mapOf(sid)||!sizesOf(sid))return out;for(const [k,arr] of Object.entries(S.pages))if(k.startsWith(pre))for(const m of arr)if(AREA[m.type]){const page=+k.slice(pre.length),v=coverOf(sid,[{page,m}]);if(v){const f=ix(m);out.push({sid,page,m,v,f:f&&f.id,tg:ix.tags(m)})}}
   return out.sort((p,q)=>p.v.a-q.v.a||p.page-q.page)}
@@ -3086,7 +3175,7 @@ function placeOf(sid,key,a,b,M){const Z=strips(sid),st={};for(const o of M)for(c
   const f=M[0];return{sid,key,c:f.m.color,area:true,list:M.map(o=>({sid,page:o.page,m:o.m})),v:{a,b,st},page:f.page,y:markBox(f.m)?.[1]??0,f:f.f,fs:[...new Set(M.map(o=>o.f))].filter(Boolean)}}
 /* a theme's passages: neighboring marks of any of its features, cut where a new section starts */
 function themePlaces(fs){const out=[];for(const s of S.proj.scores){if(!mapOf(s.id)){const P=placesAll();for(const c of fs)out.push(...(P[c]||[]).filter(g=>g.area&&g.sid===s.id));continue}
-    const M=areaList(s.id).filter(o=>fs.includes(o.f)),on=new Set();for(const o of M)for(let k=o.v.a;k<=o.v.b;k++)on.add(k);const cut=new Set(secList(s.id).filter(q=>q.lv<=3).map(q=>q.a)),K=[...on].sort((x,y)=>x-y),runs=[];
+    const M=areaList(s.id).filter(o=>fs.includes(o.f)),on=new Set();for(const o of M)for(let k=o.v.a;k<=o.v.b;k++)on.add(k);const cut=new Set(secList(s.id).filter(q=>q.lv<=3&&!q.br).map(q=>q.a)),K=[...on].sort((x,y)=>x-y),runs=[];
     for(const k of K){const r=runs[runs.length-1],gap=r&&k-r[1]<=2;if(gap&&!cut.has(k)&&!(k-r[1]===2&&cut.has(k-1)))r[1]=k;else runs.push([k,k])}
     for(const [a,b] of runs)out.push(placeOf(s.id,'g|'+s.id+'|'+a,a,b,M.filter(o=>o.v.a<=b&&o.v.b>=a)))}
   return out}
@@ -3099,7 +3188,7 @@ const sameName=(sid,m)=>{const k=nameKey(m.label);return k?allSecs().filter(s=>s
 /* ---------- timeline: the whole form across the bottom of the window ---------- */
 const FT={axis:lsGet('sa_ftaxis')==='t'?'t':'mm',mv:null,z:1,open:{},sel:[],sid:null,D:null,items:[],slots:[]};
 const ftOn=()=>!$('#ft').hidden;
-let ftT=0;const ftSoon=()=>{FT.D=null;clearTimeout(ftT);ftT=setTimeout(ftSync,150)};
+let ftT=0;const ftSoon=()=>{brSoon();FT.D=null;clearTimeout(ftT);ftT=setTimeout(ftSync,150)};
 function ftSync(){const on=!!(S.proj&&S.score&&!S.fig&&lsGet('sa_ft')==='1');$('#ftbtn').classList.toggle('on',on);$('#ft').hidden=!on;if(!on)return;
   if(FT.sid!==S.score.id){FT.sid=S.score.id;FT.mv=null;FT.sel=[];FT.D=null;FT.z=1}drawFt()}
 $('#ftbtn').onclick=()=>{lsSet('sa_ft',ftOn()?'0':'1');FT.D=null;FT.mv=null;ftSync()};
@@ -3133,7 +3222,7 @@ function drawFt(){const box=$('#ftb'),sid=FT.sid,keep=[box.scrollLeft,box.scroll
   /* form */
   const F=D.secs.filter(s=>(FT.mv==='all'||s.lv>0)&&sl.some(q=>q.k>=s.a&&q.k<=s.b));
   for(let lv=0;lv<8;lv++){const L=F.filter(s=>lv===7?s.m.ls:s.lv===lv&&!s.m.ls),ends=[];if(!L.length)continue;let t='';for(const s of L.sort((x,y)=>x.a-y.a||y.b-x.b)){let n=ends.findIndex(e=>e<s.a);if(n<0)n=ends.length;ends[n]=s.b;const nm=s.m.label||SECL[s.lv].n;
-      for(const r of ftRuns(sl,k=>k>=s.a&&k<=s.b))t+=bar({t:'s',key:s.id,name:nm,s},r,'fs',`top:${2+n*22}px;--c:${esc(s.m.color)}`,nm)}
+      for(const r of ftRuns(sl,k=>k>=s.a&&k<=s.b))t+=bar({t:'s',key:s.id,name:nm,s},r,'fs',`top:${2+n*22}px;--c:${esc(brCol(s.m))}`,nm)}
     h+=row(lv===7?'Labels':esc(SECL[lv].n),t,ends.length*22+4)}
   for(const [T,tg] of [['Cadences'],['Tags',true]]){const CD=cadList(sid,tg).map(o=>({o,s:o.v&&sl.find(s=>s.k===o.v.b)})).filter(x=>x.s);let cx=-99;if(CD.length)h+=row(T,CD.map(({o,s})=>{const x=(s.x+s.w)*px,t=o.m.text.slice(0,6),fit=x-t.length*6.5-4>cx;cx=x;return`<button class="fcd" data-fj="${o.page}|${r1(o.m.y)}|${esc(o.m.id)}" style="left:${r1((s.x+s.w)*px)}px;--c:${esc(o.m.color)}" data-tip="${esc(tipText(o.m.text))}: ${esc(mmText(rangeText(sid,o.v.b,o.v.b)))}" aria-label="${esc(o.m.text)}">${fit?esc(t):''}</button>`}).join(''),22);}
   /* keys and scales, when their rows are on */
@@ -3143,20 +3232,20 @@ function drawFt(){const box=$('#ftb'),sid=FT.sid,keep=[box.scrollLeft,box.scroll
   /* themes and motifs */
   const R0=[],FL=featList();for(const g of p.groups||[]){const ls=FL.filter(f=>f.group===g.id&&D.by[f.id]);if(ls.length)R0.push({g,ls})}for(const f of FL)if(!f.group&&D.by[f.id])R0.push({ls:[f]});const hi=k=>FT.hi===k?' hi':'';
   const cell=(n,on)=>`<em${on?'':' class="mute"'}>${n?FT.axis==='t'?clock(n):ftN(n):''}</em>`;let first=true;
-  for(const q of R0){const cs=q.ls.map(l=>l.id),has=k=>cs.some(c=>D.by[c].on.has(k)),mk=ftSum(sl,has);if(!mk)continue;const sc=D.secs.filter(s=>s.lv>0&&s.lv<=3&&(q.g?groupCols(q.g.id):q.ls[0].l?[q.ls[0].c]:[]).includes(s.m.color)),ss=ftSum(sl,k=>sc.some(s=>k>=s.a&&k<=s.b)),l0=q.ls[0],nm=q.g?q.g.name:l0.name,key=q.g?'g:'+q.g.id:'c:'+l0.id,op=q.g&&FT.open[q.g.id];
+  for(const q of R0){const cs=q.ls.map(l=>l.id),has=k=>cs.some(c=>D.by[c].on.has(k)),mk=ftSum(sl,has);if(!mk)continue;const sc=D.secs.filter(s=>s.lv>0&&s.lv<=3&&!s.br&&(q.g?groupCols(q.g.id):q.ls[0].l?[q.ls[0].c]:[]).includes(s.m.color)),ss=ftSum(sl,k=>sc.some(s=>k>=s.a&&k<=s.b)),l0=q.ls[0],nm=q.g?q.g.name:l0.name,key=q.g?'g:'+q.g.id:'c:'+l0.id,op=q.g&&FT.open[q.g.id];
     h+=row((q.g?`<button class="fo" data-fo="${esc(q.g.id)}" aria-expanded="${!!op}" data-tip="${op?'Hide':'Show'} its motifs">${op?'▾':'▸'}</button>`:'<span class="fo"></span>')+`<span class="fk" title="${esc(nm)}"><i style="background:${esc(l0.c)}"></i>${esc(nm)}</span>`+cell(q.g||!l0.un?ss:0,1)+cell(mk,1),ftRuns(sl,has).map(r=>bar({t:'m',key:key+'|'+sl[r.i].k,name:nm,tg:q.g?'':tagRun(D.by[l0.id],sl,r),g:q.g&&q.g.id,fs:cs,c:l0.c},r,'fm',`background:${esc(l0.c)}`)).join('')+(q.g?'':tagBars(D.by[l0.id],sl,px)),24,(first?'f1':'')+hi(q.g?'g:'+q.g.id:l0.id));first=false;
     if(op)for(const l of q.ls){const on=D.by[l.id].on,n=ftSum(sl,k=>on.has(k)),nn=l.name;if(n)h+=row(`<span class="fo"></span><span class="fk sub" title="${esc(nn)}">${fxIcon(l)}${esc(nn)}</span><em></em>`+cell(n),ftRuns(sl,k=>on.has(k)).map(r=>bar({t:'m',key:'c:'+l.id+'|'+sl[r.i].k,name:nn,tg:tagRun(D.by[l.id],sl,r),fs:[l.id],c:l.c},r,'fm',`background:${esc(l.c)}`)).join('')+tagBars(D.by[l.id],sl,px),18,hi(l.id))}}
   if(first&&!F.length)h+='<p class="fe">Section marks, highlights and shapes appear here.</p>';
   h=`<div class="fw" style="width:${NW+W+18}px;--nw:${NW}px">${h}<div id="ftp" hidden></div></div>`;/* left alone when nothing changed, so a save does not get in the way of a click */if(h!==FT.html||!$('#ftp'))box.innerHTML=FT.html=h;box.scrollLeft=keep[0];box.scrollTop=keep[1];ftHead(D,tm);ftLit()}
 function ftHead(D,tm){const bad=levelClash(D),v=D.mvs.find(s=>s.id===FT.mv),all=measCount(FT.sid,v?v.a:0,v?v.b:D.Z.length-1),pw=pieceW(FT.sid),heard=Math.round([...new Set(tm.map(s=>s.k))].reduce((t,k)=>t+pw[k],0)),L=FT.sel.map(k=>FT.items.find(i=>i.key===k)).filter(Boolean),i=L[0];let s='';FT.sel=L.map(i=>i.key);
   if(L.length===1){const n=i.t==='s'?i.s.key?D.same=allSecs().filter(o=>o.key===i.s.key).length:0:2,u=i.t==='m'?i.u:FT.slots.filter(q=>q.k>=i.a&&q.k<=i.b).reduce((t,q)=>t+q.w,0);
-    s=`<span class="fs1"><i style="background:${esc(i.t==='s'?i.s.m.color:i.c)}"></i><b>${esc(i.name)}</b> ${esc(mmText(rangeText(FT.sid,i.a,i.b)))} · ${esc(ftLen(u))}</span>${playIcon(FT.sid,i.a,i.b)}${n>1?`<button data-fc data-tip="Compare: ${i.t==='s'?`the ${n} sections with this name, lined up`:'every passage of it, lined up'}">Compare</button>`:''}${i.t==='s'?'<button data-fe>Edit</button>':''}`}
+    s=`<span class="fs1"><i style="background:${esc(i.t==='s'?brCol(i.s.m):i.c)}"></i><b>${esc(i.name)}</b> ${esc(mmText(rangeText(FT.sid,i.a,i.b)))} · ${esc(ftLen(u))}</span>${playIcon(FT.sid,i.a,i.b)}${n>1?`<button data-fc data-tip="Compare: ${i.t==='s'?`the ${n} sections with this name, lined up`:'every passage of it, lined up'}">Compare</button>`:''}${i.t==='s'?'<button data-fe>Edit</button>':''}`}
   else if(L.length)s=`<span class="fs1">${L.map(i=>`<b>${esc(i.name)}</b>`).join(' + ')}</span><button data-fc>Compare</button>`;
   $('#fth').innerHTML=`<b>Timeline</b>${D.mvs.length?`<select data-fmv aria-label="Movement">${D.mvs.map(s=>`<option value="${esc(s.id)}"${s.id===FT.mv?' selected':''}>${esc(s.m.label||'Movement')}</option>`).join('')}<option value="all"${FT.mv==='all'?' selected':''}>Whole PDF</option></select>`:''}<span class="fa"><button data-fa="mm" class="${FT.axis==='mm'?'on':''}">Measures</button><button data-fa="t" class="${FT.axis==='t'?'on':''}"${tm.length>1?'':' disabled'} data-tip="Time: ${tm.length>1?'how long each part lasts in the recording':'add a recording and tap along with it first'}">Time</button></span>`
-    +(FT.axis==='t'&&heard<all?`<span class="small mute">${heard} of ${all} measures synced</span>`:'')+`<span class="fi">${s}</span>`+`<button class="ghost" data-fsets2 data-tip="Label sets: words for one period, and rows for keys and scales">Label sets…</button>`+(bad?`<button data-ffix data-tip="Levels: the same name is at two levels, which cuts the higher one short">Fix levels</button>`:'')+`<button class="tb" data-fz="-1" aria-label="Zoom out">−</button><button class="tb" data-fz="1" aria-label="Zoom in">+</button><button class="ghost" data-fx aria-label="Close">✕</button>`}
+    +(FT.axis==='t'&&heard<all?`<span class="small mute">${heard} of ${all} measures synced</span>`:'')+`<span class="fi">${s}</span>`+`<button class="ghost" data-fsets2 data-tip="Label sets: words for one period, timeline rows for keys and scales, and bracket colors">Label sets…</button>`+(bad?`<button data-ffix data-tip="Levels: the same name is at two levels, which cuts the higher one short">Fix levels</button>`:'')+`<button class="tb" data-fz="-1" aria-label="Zoom out">−</button><button class="tb" data-fz="1" aria-label="Zoom in">+</button><button class="ghost" data-fx aria-label="Close">✕</button>`}
 /* the same name at two levels: {lo,hi,L} with L the marks at the higher level, from the first of those names to the last */
 const BIGSEC=/expo|devel|recap|intro|coda|^[a-e]['′]?$/;
-function levelClash(D){const by={};for(const s of D.secs)if(s.key&&s.lv>0&&!s.m.ls)(by[s.key]=by[s.key]||new Set()).add(s.lv);const n={};for(const k in by){const v=[...by[k]].sort();if(v.length>1){const q=v[0]+'|'+v[1];(n[q]=n[q]||[]).push(k)}}
+function levelClash(D){const by={};for(const s of D.secs)if(s.key&&s.lv>0&&!s.m.ls&&!s.br)(by[s.key]=by[s.key]||new Set()).add(s.lv);const n={};for(const k in by){const v=[...by[k]].sort();if(v.length>1){const q=v[0]+'|'+v[1];(n[q]=n[q]||[]).push(k)}}
   const top1=Object.entries(n).sort((a,b)=>b[1].length-a[1].length)[0];if(!top1)return null;const [lo,hi]=top1[0].split('|').map(Number),K=new Set(top1[1]),A=D.secs.filter(s=>s.lv===lo),i=A.findIndex(s=>K.has(s.key)),j=A.findLastIndex(s=>K.has(s.key));
   return{lo,hi,L:A.slice(i,j+1).map(s=>({s,on:K.has(s.key)||!BIGSEC.test(s.key)}))}}
 async function fixLevels(){const D=ftData(),q=levelClash(D),sid=FT.sid;if(!q)return;const low=SECL[q.hi].n,pr=dialog({title:'Move to '+low,html:`<div class="lvl"><p class="small mute">These are marked as ${esc(SECL[q.lo].n)}. The same names are ${esc(low)} elsewhere.</p>`+q.L.map(({s,on},k)=>`<label class="nlb"><input type="checkbox"${on?' checked':''} data-lv="${k}">${esc(s.m.label)}<span class="mute small">${esc(mmText(rangeText(sid,s.a,s.a)))}</span></label>`).join('')+'</div>',ok:'Move'}),pick=()=>[...document.querySelectorAll('#dlgf [data-lv]')].filter(b=>b.checked).map(b=>q.L[+b.dataset.lv].s);
@@ -3177,7 +3266,7 @@ $('#ft').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   if(d.fa){FT.axis=d.fa;lsSet('sa_ftaxis',d.fa);FT.z=1;return drawFt()}
   if(d.fz){const b=$('#ftb'),z=FT.z;FT.z=Math.max(1,Math.min(40,z*(d.fz>0?1.6:1/1.6)));const i=FT.items.find(i=>i.key===FT.sel[0]),s=i&&FT.slots.find(s=>s.k===i.a),c=s?s.x*FT.px*FT.z/z-60:(b.scrollLeft+b.clientWidth/3)*FT.z/z-b.clientWidth/3;drawFt();b.scrollLeft=c;return}
   const L=FT.sel.map(k=>FT.items.find(i=>i.key===k)).filter(Boolean),i=L[0];if(!i)return;
-  if('fe'in d)return editSection(i.s.page,i.s.m);
+  if('fe'in d){if(!i.s.br)return editSection(i.s.page,i.s.m);const {page,br}=i.s;setTool('sel');clearBsel();S.sel=null;S.more=[];jumpTo(FT.sid,page,br.y1,br.id);return setTimeout(()=>{const m=findMark(page,br.id);if(m)txEdit({page,m})},700)}
   if('fc'in d){if(L.length>1)return openCompare('x',null,'x',L.map(i=>i.t==='s'?{id:i.s.id,sid:FT.sid}:{sid:FT.sid,key:i.key,a:i.a,b:i.b,fs:i.fs,name:i.name}));
     if(i.t==='s')return openCompare(i.s.key,null,'s');return i.g?openCompare(i.g,null,'g'):openCompare(i.fs[0])}});
 $('#ft').addEventListener('dblclick',e=>{const b=e.target.closest('[data-fi]');if(!b)return;const i=FT.items[+b.dataset.fi];if(i&&recFor(FT.sid,i.a,i.b))playPassage({sid:FT.sid,a:i.a,b:i.b})});
@@ -3286,7 +3375,7 @@ function nbLook(c){const sid=c.s,sc=S.proj.scores.find(x=>x.id===sid);if(!sc)ret
   const s=list.find(o=>o.m.type==='sec'&&o.m.label),n=list.find(o=>o.m.type==='note'),f=list[0],ix=featIx(),col=list.map(o=>{const f=AREA[o.m.type]&&ix(o.m);return f&&!f.un?f.name:labelOf(o.m.color)}).find(Boolean)||'';
   const info={proj:S.proj.name,pdf:S.proj.scores.length>1&&sc.name!==S.proj.name?sc.name:'',mm:v?mmText(rangeText(sid,v.a,open?nbSecV(sid,s.page,s.m).b:v.b)):n&&n.m.measures?mmText(n.m.measures):'',label:s?s.m.label:col,ins:c.bars&&c.bars.ins?v&&v.st?c.bars.ins.join(', '):'No staff named '+c.bars.ins.join(', ')+' here':v&&v.st?insText(sid,c.bars?selSt(sid,v):v.st):'',mv:nbMvName(sid,v),page:f?f.page:strips(sid)[v.a].page,more};if(info.ins==='All staves')info.ins='';
   const at={page:info.page,y:r1(f?(markBox(f.m)?.[1]??f.m.y1??0):crops[0].y),mid:f?f.m.id:''};
-  const vis=nbVis(c,list),near=crops.map(q=>(S.pages[pk(sid,q.page)]||[]).filter(m=>vis(m)&&nbNear(m,q)).map(m=>({...m,layer:0})));
+  const vis=nbVis(c,list),near=crops.map(q=>(S.pages[pk(sid,q.page)]||[]).filter(m=>vis(m)&&nbNear(m,q)).map(m=>({...m,layer:0,...(brCol(m)!==m.color?{color:brCol(m)}:{})})));
   return{list,v,crops,info,at,vis,sig:String(crc32(new TextEncoder().encode(JSON.stringify([near,v,crops.map(q=>[q.page,r1(q.x),r1(q.y),r1(q.w),r1(q.h)])]))))}}
 /* picture of a passage: the music, with the marks on it */
 async function nbPaint(c,ctx,L){const d=S.docs[c.s];if(!d||!L.crops.length)return null;const C=L.crops,k=Math.min(2.4,1500/Math.max(...C.map(q=>q.w)),5000/C.reduce((a,q)=>a+q.h+6,0)),W=Math.ceil(Math.max(...C.map(q=>q.w))*k),H=Math.ceil(C.reduce((a,q)=>a+q.h,0)*k+(C.length-1)*6*k),cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);
@@ -3374,13 +3463,13 @@ function nbMvts(sid){const Z=strips(sid),M=[];if(!Z.length)return M;for(const o 
 const nbMvCache={v:-1,m:{}};
 function nbMvName(sid,v){if(!v)return'';if(nbMvCache.v!==mapVer){nbMvCache.v=mapVer;nbMvCache.m={}}const M=nbMvCache.m[sid]=nbMvCache.m[sid]||nbMvts(sid),m=M.length>1&&[...M].reverse().find(x=>x.a<=v.a);return m?m.name:''}
 /* every project, with its mapped PDFs and its named features */
-const nbSecV=(sid,page,m)=>{const q=secSpan(sid,page,m),z=q&&q.b==null&&secList(sid).find(x=>x.m===m||x.id===m.id);return q&&{a:q.a,b:q.b??(z?Math.max(q.a,z.b):q.a)}};
+const nbSecV=(sid,page,m)=>{if(m.type==='shp'){const v=brSpan(sid,page,m);return v&&{a:v.a,b:v.b}}const q=secSpan(sid,page,m),z=q&&q.b==null&&secList(sid).find(x=>x.m===m||x.id===m.id);return q&&{a:q.a,b:q.b??(z?Math.max(q.a,z.b):q.a)}};
 const nbPc1=new Map();
 async function nbPieces(){const t=Date.now();if(nbPcs&&t-nbPcs.t<20000)return nbPcs.L;const L=[];let all=true;
   for(const p of [...S.projects]){const live=!!S.proj&&S.proj.id===p.id,old=nbPc1.get(p.id);if(old&&old.live===live&&old.pages===(live?S.pages:old.pages)&&t-old.t<(live?20000:60000)){L.push(old.P);continue}let c=null;try{c=await nbCtx(p.id)}catch(e){}if(!c){all=false;continue}
     inCtx(c,()=>{const G=c.p.groups||[],many=c.p.scores.length>1,feats=[],A=placesAll(),
-        place=(sid,page,refs,v,tg=[])=>{const sc=c.p.scores.find(x=>x.id===sid),q=v&&{a:v.a,b:v.b??v.a};return{mm:q?mmText(rangeText(sid,q.a,q.b)):'p. '+page,s:[nbMvName(sid,q),many&&sc&&sc.name!==c.p.name&&sc.name,v&&v.st&&insText(sid,v.st),q&&'p. '+page].filter(Boolean).join(' · '),c:{p:c.p.id,s:sid,refs},page,v,tg}},
-        of=f=>fxPlaces(f,A).map(g=>place(g.sid,g.page,[...new Set(g.list.map(o=>o.m.pid||o.m.id))],g.v,g.tg||[])),F=featList(),done=new Set(),add=(t,k,L,x)=>{if(L.length)feats.push({t,k,L,...x})};
+        place=(sid,page,refs,v,tg=[],tx='')=>{const sc=c.p.scores.find(x=>x.id===sid),q=v&&{a:v.a,b:v.b??v.a};return{mm:q?mmText(rangeText(sid,q.a,q.b)):'p. '+page,s:[nbMvName(sid,q),many&&sc&&sc.name!==c.p.name&&sc.name,v&&v.st&&insText(sid,v.st),q&&'p. '+page].filter(Boolean).join(' · '),c:{p:c.p.id,s:sid,refs},page,v,tg,tx}},
+        of=f=>fxPlaces(f,A).map(g=>place(g.sid,g.page,[...new Set(g.list.map(o=>o.m.pid||o.m.id))],g.v,g.tg||[],txOf(g))),F=featList(),done=new Set(),add=(t,k,L,x)=>{if(L.length)feats.push({t,k,L,...x})};
       for(const f of F){if(f.group&&!done.has(f.group)){done.add(f.group);const g=G.find(g=>g.id===f.group);if(g&&g.name)add(g.name,'',F.filter(x=>x.group===g.id&&!x.of).flatMap(of),{id:'g:'+g.id})}if(!f.un)add(f.name,(G.find(g=>g.id===f.group)||{}).name||'',of(f),{id:'c:'+f.id})}
       for(const q of formNames().names.sort((a,b)=>a.lv-b.lv))add(q.name,SECL[Math.max(0,Math.min(6,q.lv))].n,q.L.map(o=>place(o.sid,o.page,[o.m.pid||o.m.id],mapOf(o.sid)&&sizesOf(o.sid)?nbSecV(o.sid,o.page,o.m):null)),{sec:true,lv:q.lv,id:'s:'+q.key});
       const P={id:c.p.id,name:c.p.name,by:c.p.composer||'',ctx:c,feats,scores:c.p.scores.filter(s=>mapOf(s.id)&&sizesOf(s.id)&&strips(s.id).length).map(s=>({id:s.id,name:s.name,mv:nbMvts(s.id),ins:[...new Set(mapOf(s.id).map.flatMap(g=>g.lines.flatMap(l=>l.names||[])).filter(Boolean))]}))};L.push(P);nbPc1.set(p.id,{P,t,live,pages:c.pages})})}
@@ -3472,7 +3561,7 @@ function nbSrcSet(n,P,x){const k=P.id+'|'+x.id,on=nbSrcOn(n,P,x),s={on:[...(n.sr
 /* one row per place, in the order of the score */
 function nbPlaces(n,P){const X=P.feats.filter(x=>nbSrcOn(n,P,x)),M=new Map(),ord=P.ctx.p.scores.map(s=>s.id);for(const x of X)for(const o of x.L){const q=o.c.s+'|'+(o.v?o.v.a+'-'+(o.v.b??o.v.a):o.c.refs.join()),h=M.get(q);if(h){if(!h.tg.length)h.tg=o.tg;continue}M.set(q,{...o,x,P})}
   return[...M.values()].sort((a,b)=>ord.indexOf(a.c.s)-ord.indexOf(b.c.s)||(a.v?a.v.a:1e9)-(b.v?b.v.a:1e9)||a.page-b.page)}
-function nbRowText(n,o,one){return inCtx(o.P.ctx,()=>{const inf={},I=s=>inf[s]=inf[s]||cmpPlaces(s),sc=o.P.ctx.p.scores,org=o.tg.length?o.x.L.find(y=>!y.tg.length&&y.v):null;let facts=[];try{if(org)facts=changeFacts({sid:o.c.s,v:o.v},{sid:org.c.s,v:org.v},I)}catch(e){}
+function nbRowText(n,o,one){return inCtx(o.P.ctx,()=>{const inf={},I=s=>inf[s]=inf[s]||cmpPlaces(s),sc=o.P.ctx.p.scores,org=o.tg.length?o.x.L.find(y=>!y.tg.length&&y.v):null;let facts=[];try{if(org)facts=changeFacts({sid:o.c.s,v:o.v},{sid:org.c.s,v:org.v},I)}catch(e){}if(o.tx)facts=[o.tx,...facts];
   const own=nbOne(nameKey(o.x.t)),part=(partOf(o.c.s,{v:o.v})||nbMvName(o.c.s,o.v)).split(' · ').filter(t=>nbOne(nameKey(t))!==own).join(' · '),same=own===nbOne(nameKey(n.title)),ins=o.v&&o.v.st?insText(o.c.s,o.v.st):'';return[same||one?'':o.x.t,part,sc.length>1&&(sc.find(s=>s.id===o.c.s)||{}).name!==o.P.name?(sc.find(s=>s.id===o.c.s)||{}).name:'',...facts,facts.includes(ins)?'':ins,/^p\. /.test(o.mm)?'':'p. '+o.page].filter(Boolean).join(' · ')})}
 let nbAuT=0,nbAuD=null;const nbAutoSoon=()=>{clearTimeout(nbAuD);nbAuD=setTimeout(nbAuto,700)};
 /* names or colors changed in the open project */
