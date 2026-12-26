@@ -279,6 +279,12 @@ input.cpick::-moz-color-swatch{border:2px solid var(--panel);border-radius:50%}
 #brange,.rgi{width:84px;text-align:center;padding:4px;font-size:14px}
 .mgo{fill:#1e88e5;fill-opacity:.2;pointer-events:none;animation:mgo 1.8s ease-out forwards}@keyframes mgo{60%{fill-opacity:.2}100%{fill-opacity:0}}
 #min{width:56px;text-align:center;padding:4px;font-size:15px}
+/* beats */
+.bts{pointer-events:none}.bts line{stroke:#1e6fd0;stroke-width:1;stroke-opacity:.6}.bts line.one{stroke:#c0392b}.bts line.ax{stroke:#e08a00;stroke-width:2;stroke-opacity:1}
+.bts text{font-family:"IBM Plex Sans",sans-serif;font-weight:500;fill:#1e6fd0;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:2px;stroke-linejoin:round}.bts .q{fill:#f0a020;fill-opacity:.16}
+.t-beat .pgw svg{cursor:pointer}
+.beatl{position:absolute;pointer-events:none;z-index:3;width:3px;margin-left:-1.5px;border-radius:2px;background:#d35400}
+#rec .mb{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:74px}
 /* recordings */
 #rec{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:5px 14px;background:var(--panel);border-bottom:1px solid var(--line);font-size:14px}
 #rec select{width:auto;max-width:220px;padding:4px 8px;font-size:14px;min-height:34px}
@@ -392,15 +398,28 @@ input.cpick::-moz-color-swatch{border:2px solid var(--panel);border-radius:50%}
 #ft .fb{position:absolute;min-height:0;min-width:0;padding:0;border:0;border-radius:2px;overflow:hidden;overflow:clip}#ft .fb:hover{filter:brightness(.92)}#ft .fb.on{outline:2px solid var(--ink);outline-offset:0;z-index:1}
 #ft .fm{top:4px;bottom:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}#ft .fs{height:20px;background:color-mix(in srgb,var(--c) 28%,var(--panel));box-shadow:inset 2px 0 0 var(--c);text-align:left}#ft .fs span{position:sticky;left:var(--nw);display:inline-block;max-width:100%;box-sizing:border-box;vertical-align:top;padding:0 4px 0 6px;font-size:12px;line-height:20px;white-space:nowrap;overflow:hidden}
 #ftp{position:absolute;top:0;bottom:0;left:var(--nw);width:2px;background:var(--acc);pointer-events:none;z-index:1}#ft .fe{padding:10px 14px;margin:0;color:var(--mute)}
-@media(max-width:820px){#ft .fn em:first-of-type{display:none}#ft .fn{padding-left:6px}#ft{height:38vh;z-index:11}#ft .fi{order:9;flex:1 0 100%}#ft .fi:empty{display:none}#fth>b,#fth [data-fz]{display:none}#proj:has(#ft:not([hidden])) #rec .wv{display:none}}
+@media(max-width:820px){#ft .fn em:first-of-type{display:none}#ft .fn{padding-left:6px}#ft{height:38vh;z-index:11}#ft .fi{order:9;flex:1 0 100%}#ft .fi:empty{display:none}#fth>b,#fth .fzz,#fth [data-ffull]{display:none}#proj:has(#ft:not([hidden])) #rec .wv{display:none}}
 #ftbtn.on{background:var(--panel2)}.lvl{flex:1;min-width:0}.lvl .nlb{display:flex;align-items:center;gap:8px;margin:0;padding:3px 0}.lvl .nlb .mute{margin-left:auto}
+#ft.full{position:fixed;inset:0;height:auto!important;max-height:none;z-index:30;border:0}#ft.full #ftg{display:none}.fzz{display:flex;align-items:center}#fth .fzz button{border-color:transparent;background:none}#fth .fzz button:hover{background:var(--panel2)}#fth [data-ffull][aria-pressed=true]{background:var(--panel2)}#ft .fs span{text-overflow:ellipsis}#ft .fm.th{bottom:auto;border-radius:1px;box-shadow:none}#ft .fk.sub.v{padding-left:20px}#ft .fk .fxi{margin-right:6px;vertical-align:-2px}
 #ft .fr.hi .fn,#ft .fr.hi .ft{background:color-mix(in srgb,var(--acc) 14%,var(--panel))}
 .fxh{margin:18px 0 4px}.fxh:first-child{margin-top:4px}.fxi{display:inline-block;flex:none;width:13px;height:13px;border-radius:3px;box-sizing:border-box;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}.fxi.o{border:2.5px solid;box-shadow:none}.fxi.r{border-radius:50%}
 .fxr,.ghd.fxg{display:flex;align-items:center;gap:2px;margin:0;padding:0;border:0}.fxr>button,.fxg>button[data-fx],.fxg>button[data-fxo]:not(.fxt){flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:32px;padding:4px 6px;border:0;background:none;text-align:left;font-size:14px}.fxg>button{font-weight:600}.fxr:hover,.fxg:hover{background:var(--panel2);border-radius:7px}
 .fxr span:not(.grip),.fxg button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fxr em,.fxg em{margin-left:auto;font-style:normal;font-weight:400;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}.fxr .grip,.fxg .grip{opacity:0}.fxr:hover .grip,.fxg:hover .grip{opacity:1}@media(hover:none){.fxr .grip,.fxg .grip{opacity:.5}}.fxr{padding-left:12px}.fxt{flex:none!important;width:20px;min-height:28px;padding:0;border:0;background:none;font-size:11px;color:var(--mute)}
 .fxq{padding:8px 4px;border-top:1px solid var(--line)}.fxq>div:first-child{display:flex;gap:8px;align-items:baseline}.fxq small{display:block;color:var(--mute);font-size:12.5px}.fxb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.fxq .fxb{padding-left:21px}
 .fxback{margin:0 0 6px -6px}.fxn{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:600 19px/1.2 "Source Serif 4",serif;overflow-wrap:anywhere}.fxf{margin-bottom:10px}.fxf>label{display:block;font-size:12.5px;color:var(--mute);margin-bottom:3px}.fxf input[type=text],.fxf select,.fxf textarea{width:100%;box-sizing:border-box}.fxf select+select,.fxf button+select,.fxl+select{margin-top:6px}.fxl{display:flex;align-items:center;gap:8px}.fxl+button{margin-top:4px}.fxf .ghost.small{display:flex;align-items:center;gap:8px;text-align:left}select.fxp{max-width:230px;font-weight:600}
+/* form chart */
+#fch{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column}#fch[hidden]{display:none}#fchh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 18px;background:var(--panel);border-bottom:1px solid var(--line)}#fchh>b{font:600 20px/1.1 "Source Serif 4",serif}#fchh select{width:auto;padding:5px 8px;font-size:14px}.fct1{display:flex;flex-wrap:wrap;gap:6px}
+#fchb{flex:1;overflow:auto}#fcg{padding:20px 24px 28px;width:max-content;min-width:100%;box-sizing:border-box}#fcg h2{margin:0 0 16px;font:600 24px/1.2 "Source Serif 4",serif}.fcw{display:flex;align-items:stretch}.fcc{flex:1 0 270px;max-width:520px;padding:0 18px;border-left:4px solid #e8902f;box-sizing:border-box}.fcc:first-child{border-left:0;padding-left:0}
+.fcc header,.fcl{display:flex;align-items:baseline;gap:8px;position:relative}.fcc>header{margin-bottom:6px}.fcc h3{margin:0;font:600 20px/1.25 "Source Serif 4",serif}.fcc h4{margin:0;font:600 15px/1.35 "IBM Plex Sans",sans-serif}.fcb{background:color-mix(in srgb,var(--c) 16%,var(--panel));border-radius:8px;padding:8px 10px;margin:4px 0}.fcb.none{background:none;padding:0}.fcb.none:empty{display:none}
+.fcl{padding:2px 0;font-size:14px}.fcl>i{flex:none;width:10px;height:10px;border-radius:3px;align-self:center}.fcc button.fcm{margin-left:auto;flex:none;min-height:0;padding:0 2px;border:0;background:none;color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums}.fcc button.fcm:hover{color:var(--ink);text-decoration:underline}
+.fct{min-width:12px;overflow-wrap:anywhere;border-radius:3px}.fct:focus,.fck span:focus,.fcn div:focus{outline:2px solid var(--acc);outline-offset:1px}.fcs{padding:1px 0 2px 8px;font-size:12.5px;line-height:1.4;color:var(--mute);max-width:440px}.fcs.rn{white-space:pre-wrap;color:var(--ink)}.fck{margin:8px 0 4px}.fck span{display:inline-block;border:2px solid var(--mute);border-radius:16px;padding:2px 12px;font-size:13.5px}
+.fco{display:flex;flex-wrap:wrap;gap:3px 12px;padding:5px 0 1px 8px;font-size:12.5px}.fco span{display:inline-flex;align-items:center;gap:5px}.fcn{position:relative;margin:4px 0;padding:4px 20px 4px 8px;font-size:14px}.fcn div{white-space:pre-wrap;min-height:1.3em;border-radius:3px}.fcn .fcx{position:absolute;right:0;top:2px}
+.fcc button.fcx{flex:none;min-height:0;padding:0 5px;border:0;background:none;color:var(--mute);font-size:14px;opacity:0}.fcc button.fca{display:inline-block;font-size:12.5px;line-height:18px;padding:0 6px;margin:0}.fcc header>.fcx,.fcl>.fcx{position:absolute;right:-9px;top:0;padding:0 1px;line-height:20px}.fcc :is(header,.fcl,.fcn):hover>.fcx,.fcc:hover .fca,.fcc .fcx:focus-visible{opacity:1}@media(hover:none){.fcc button.fcx{opacity:.6}}.pic .fcx{display:none!important}
+@media(max-width:820px){.fcw{flex-direction:column}.fcc{max-width:none;border-left:0;border-top:4px solid #e8902f;padding:14px 0}.fcc:first-child{border-top:0;padding-top:0}#fcg{width:auto}}
 /* modal */
+.fxs{width:max-content;max-width:100%}.fxs button{min-height:30px;padding:3px 10px;font-size:13.5px}.fxs+select,.fxs+select+.tgb{margin-top:6px}.fxi.big{width:26px;height:26px;border-radius:7px}.fxm{margin-top:8px}.fxv>button span::before{content:'′ ';color:var(--mute)}
+#tgpop .ccs{width:28px;min-height:28px;height:28px;padding:0;border-radius:50%;border:1px solid rgba(0,0,0,.2)}#tgpop .ccs:hover{outline:2px solid var(--acc);outline-offset:1px}.ccp{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;margin:0;cursor:pointer}.ccp input{width:30px;height:30px;padding:0;border:0;background:none}
+.dlg.wide{width:min(720px,100%)}.dlg.wide .body{display:block}.lvr{padding:8px 0;border-top:1px solid var(--line)}.lvr.over{background:var(--acc2)}.lvr>div:first-child{display:flex;align-items:center;gap:6px}.lvr input{flex:0 1 230px;min-width:0;padding:5px 9px;font-weight:600}.lvr .tb{width:30px;min-height:30px;padding:0}.lvn{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.lvn button{min-height:28px;padding:2px 9px;font-size:13.5px;border-radius:14px;cursor:grab}.lvn button em{font-style:normal;color:var(--mute);font-size:12px;margin-left:3px}.lvn button.two{border-style:dashed;border-color:var(--acc)}.lvb{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 #tgpop{position:fixed;z-index:60;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);padding:8px;width:min(330px,calc(100vw - 16px));display:flex;flex-wrap:wrap;gap:6px}#tgpop[hidden]{display:none}#tgpop{max-height:calc(100vh - 16px);overflow-y:auto;box-sizing:border-box}#tgpop button{font-size:13.5px;min-height:30px;padding:3px 9px}#tgpop [aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--panel)}#tgpop h4{flex-basis:100%;margin:6px 2px 0;font-size:12.5px;font-weight:500;color:var(--mute)}#tgpop h4:first-child{margin-top:0}#tgpop h4:empty{display:none}#insp [data-bdash].on{background:var(--acc2);border-color:var(--acc)}.cad rect.tag{stroke-linejoin:round}
 .tgb{font-size:13px}.tgb.on{background:var(--acc2);border-color:var(--acc);font-weight:600}.ch>.tgb{font-weight:500;font-size:13px}.ch>.tgb.on{font-weight:600}.tgs{color:var(--acc);font-weight:600}.cph{position:sticky;left:0;width:max-content;max-width:100vw;margin:22px 0 8px;padding:0 18px;font:600 17px/1.2 "Source Serif 4",serif}.cph span{font:400 13px/1 inherit;font-family:inherit;color:var(--mute);margin-left:8px}.cr.orig{position:sticky;top:-14px;z-index:3;background:var(--bg);padding:10px 0 8px;overflow-y:auto;border-bottom:1px solid var(--line)}.tgb,.ch>button,.ch>.small{flex:none}.ch .tgb{white-space:nowrap}.ch>span.small{flex:0 1 auto}#cmph .czz{display:inline-flex}#ft .fcd{position:absolute;top:2px;height:17px;min-height:0;padding:0 2px;border:0;border-right:2px solid var(--c);border-radius:0;background:none;font-size:10.5px;line-height:17px;transform:translateX(-100%);white-space:nowrap}#ft .fks{position:absolute;height:16px;min-height:0;padding:0 3px;border:1px solid var(--line);border-radius:3px;background:var(--panel);font-size:10.5px;line-height:14px;overflow:hidden;white-space:nowrap;text-align:left}#ft .fks.mi{background:color-mix(in srgb,var(--ink) 14%,var(--panel))}#ft .fv{position:absolute;bottom:0;height:3px;background:var(--ink);pointer-events:none;border-radius:2px}.fxv{padding-left:28px}
 #cmp{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column}
@@ -511,6 +530,7 @@ input.cpick::-moz-color-swatch{border:2px solid var(--panel);border-radius:50%}
 
 <div id="tgpop" hidden role="group" aria-label="Change"></div>
 <div id="cmp" role="dialog" aria-label="Compare" hidden><div id="cmph"></div><div id="cmpb"></div></div>
+<div id="fch" role="dialog" aria-label="Form chart" hidden><div id="fchh"></div><div id="fchb"></div></div>
 <div id="modal" hidden></div>
 <input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
 <input type="file" id="projfile" hidden>
@@ -687,7 +707,7 @@ const kindOf=p=>p.kind==='essay'?'essay':'score';
 const kindName=k=>k==='essay'?'Essay':'Score';
 function newProject(name){return{id:'p_'+uid(),name,composer:'',kind:'score',tags:[],created:Date.now(),updated:Date.now(),
   labels:PALETTE.map(p=>({id:'c_'+uid(),c:p.c,n:p.n,name:'',layer:''})),layers:[{id:'l_'+uid(),name:'Unlabeled',visible:true}],toolLayers:{},
-  essays:[],scores:[]}}
+  essays:[],scores:[],...lvSaved()}}
 function renderHome(){
   if(R.id)loadRec(null);
   $('#proj').hidden=true;$('#cmpback').hidden=true;$('#home').hidden=false;
@@ -1003,7 +1023,7 @@ async function openScore(id){
   if(seq!==openSeq)return;
   if(mapOf(s.id)&&!mapOf(s.id).sizes){mapOf(s.id).sizes=d.sizes;saveMap(s.id)}
   BRW.delete(S.pages);buildPages(s.lastPage||1);nbFreshSoon();
-  if((S.tool==='bar'||S.tool==='msr')&&!mapOf(s.id))setTool('sel');mapChanged();redrawAll();renderInsp();$('#mgrp').hidden=!mapOf(s.id);updatePageNum();if(S.side==='meas'||S.side==='toc')renderSide();
+  if(['bar','msr','beat'].includes(S.tool)&&!mapOf(s.id))setTool('sel');mapChanged();redrawAll();renderInsp();$('#mgrp').hidden=!mapOf(s.id);updatePageNum();if(S.side==='meas'||S.side==='toc')renderSide();
 }
 function missingFile(s){
   $('#pages').innerHTML=`<div class="dlg" style="margin:40px auto"><h3>PDF not on this device</h3><p class="mute">"${esc(s.name)}" was uploaded on another device, so the file is not stored here. Your marks are safe. Choose the same PDF to view them.</p><div class="btns"><button class="pri" id="relink">Choose PDF</button></div></div>`;
@@ -1029,7 +1049,7 @@ function openInline(i,p,ext=0,keepStep,o={}){
 const ILF={sec:'label',tx:'tx'};
 function editInline(i,m){const k=txCan(m)?'tx':m.type;let p;
   if(k==='tx'){const q=txPos(m);p=[q.a==='start'?q.x:r1(q.x-Math.max(3,Math.min(24,String(m.tx||'').length))*q.fs*.28),r1(q.y-q.fs*.3)]}else if(k==='rn')p=[m.x,r1(m.y-(m.size||11)*.3)];else if(k==='txt')p=[m.x,r1(m.y-(m.size||10)*.35)];
-  else{const fs=SECL[Math.max(0,Math.min(6,m.level??1))].fs;p=m.bare?[r1(m.x+(m.lx||0)-String(m.label||'').length*fs*.28),r1(m.y1+(m.ly??-4)-fs*.4)]:[m.x+2,r1(m.y1-fs*.75)]}
+  else{const fs=lvLook(m).fs;p=m.bare?[r1(m.x+(m.lx||0)-String(m.label||'').length*fs*.28),r1(m.y1+(m.ly??-4)-fs*.4)]:[m.x+2,r1(m.y1-fs*.75)]}
   openInline(i,p,0,false,{kind:k,edit:m})}
 function placeInline(){const sc=S.scale;IL.inp.style.left=(IL.x*sc-8)+'px';IL.inp.style.top=(IL.y*sc)+'px';IL.hint.style.left=(IL.x*sc-8)+'px';IL.hint.style.top=(IL.y*sc+18)+'px';showInlineDot()}
 function showInlineDot(){
@@ -1227,8 +1247,8 @@ function markSVG(m){
     case'pen':return`<g class="mk pen${cls}${dimc(m)}" data-id="${id}"><path class="hit" d="${pathD(m.pts)}" stroke-width="${Math.max(9,m.w)}"/><path d="${pathD(m.pts)}" stroke="${c}" stroke-width="${m.w}"/></g>`;
     case'shp':return`<g class="mk shp${cls}${dimc(m)}" data-id="${id}">${shapeSVG(m,c,true)}${txSVG(m,brCol(m))}${cls&&selAll().length===1?resizeHandles(m):''}</g>`;
     case'box':return`<g class="mk box${cls}${dimc(m)}" data-id="${id}"><rect class="boxr" x="${m.x}" y="${m.y}" width="${m.w}" height="${m.h}" fill="${c}"/></g>`;
-    case'sec':if(m.bare){const lv=SECL[Math.max(0,Math.min(6,m.level??1))],x=r1(m.x+(m.lx||0)),y=r1(m.y1+(m.ly??-4));return`<g class="mk sec bare${cls}${dimc(m)}" data-id="${id}"><text class="tag" text-anchor="middle" x="${x}" y="${y}" font-size="${lv.fs}" fill="${c}" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(m.label||'')}</text></g>`}
-    {const lv=Math.max(0,Math.min(6,m.level??1)),fs=SECL[lv].fs,sw=SECL[lv].sw,lw=String(m.label||'').length*fs*.58+8,lab=esc(m.label||'');
+    case'sec':if(m.bare){const lv=lvLook(m),x=r1(m.x+(m.lx||0)),y=r1(m.y1+(m.ly??-4));return`<g class="mk sec bare${cls}${dimc(m)}" data-id="${id}"><text class="tag" text-anchor="middle" x="${x}" y="${y}" font-size="${lv.fs}" fill="${c}" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(m.label||'')}</text></g>`}
+    {const lv=lvK(m),fs=SECL[lv].fs,sw=SECL[lv].sw,lw=String(m.label||'').length*fs*.58+8,lab=esc(m.label||'');
       let tag='';
       if(lab&&lv===0)tag=`<rect class="tag" x="${m.x-sw/2}" y="${m.y1-fs-8}" width="${r1(lw+4)}" height="${fs+8}" rx="2" fill="${c}"/><text class="tag" x="${m.x+3}" y="${m.y1-5.5}" font-size="${fs}" fill="#fff" stroke="none">${lab}</text>`;
       else if(lab&&lv===1)tag=`<rect class="tag" x="${m.x-sw/2}" y="${m.y1-fs-6}" width="${r1(lw)}" height="${fs+6}" rx="2" fill="${c}"/><text class="tag" x="${m.x+3}" y="${m.y1-4.5}" font-size="${fs}" fill="#fff" stroke="none">${lab}</text>`;
@@ -1275,7 +1295,7 @@ function migrateMarks(a){return(a||[]).map(m=>{if(!m)return m;
   if(m.type==='box')return{id:m.id,layer:m.layer,color:m.color,type:'shp',kind:'fill',w:1.6,x1:m.x,y1:m.y,x2:r1(m.x+m.w),y2:r1(m.y+m.h)};
   if(m.type==='sec'&&m.sv!==2)return{...m,level:[0,1,2,4][m.level??1]??1,sv:2};return m})}
 function renderInsp(){
-  if(S.tool==='bar'){inspOn=true;return mapBar()}
+  if(S.tool==='bar'){inspOn=true;return mapBar()}if(S.tool==='beat'){inspOn=true;return beatBar()}
   if(S.bsel&&mapped()){inspOn=true;recSel();return bselBar()}
   recSel();const el=$('#insp');const m=S.sel&&S.score&&findMark(S.sel.i,S.sel.id);
   inspOn=!!m;el.hidden=!m;if(!m){el.innerHTML='';return}
@@ -1287,7 +1307,7 @@ function renderInsp(){
   let extra='';
   if(m.type==='rn'||m.type==='txt')extra=`<select data-isize>${SIZE_OPTS.map(o=>`<option value="${o.v}"${String(m.size||11)===o.v?' selected':''}>${o.t}</option>`).join('')}</select>`;
   if(m.type==='txt')extra+=`<label class="small" style="display:flex;gap:5px;align-items:center" data-tip="Cadence: shows it as a tag, and lists it under Features and on the timeline"><input type="checkbox" data-icad${m.cad?' checked':''}>${m.ls?'Tag':'Cadence'}</label>`;
-  if(m.type==='sec'){const sa=mapped()&&secArea(S.score.id,S.sel.i,m);extra=(sa?`<label class="small">mm. <input data-irange class="rgi" value="${esc(spanText(S.score.id,sa))}" aria-label="Measures" data-tip="Measures: drag the shaded area or its ends, or type a range such as 41-56. Type only the first measure to end it before the next section mark at its level"></label>`:'')+`<select data-ilev>${SECL.map(l=>l.n).map((n,k)=>`<option value="${k}"${(m.level??1)===k?' selected':''}>${n}</option>`).join('')}</select>`}
+  if(m.type==='sec'){const sa=mapped()&&secArea(S.score.id,S.sel.i,m);extra=(sa?`<label class="small">mm. <input data-irange class="rgi" value="${esc(spanText(S.score.id,sa))}" aria-label="Measures" data-tip="Measures: drag the shaded area or its ends, or type a range such as 41-56. Type only the first measure to end it before the next section mark at its level"></label>`:'')+`<select data-ilev>${lvOpts(lvOf(m).id,m.bare).map(o=>`<option value="${o.v}"${+o.v===lvOf(m).id?' selected':''}>${esc(o.t)}</option>`).join('')}</select>`}
   if(m.type==='hl'||m.type==='pen'){const ws=m.type==='hl'?[[6,'Thin'],[14,'Medium'],[24,'Thick'],[36,'Wide']]:[[.7,'Thin'],[1.4,'Medium'],[2.4,'Thick'],[3.6,'Heavy']];
     extra=`<select data-iw>${ws.map(([v,n])=>`<option value="${v}"${Math.abs(m.w-v)<.01?' selected':''}>${n}</option>`).join('')}${ws.some(([v])=>Math.abs(m.w-v)<.01)?'':`<option selected value="${m.w}">Custom</option>`}</select>`}
   if(m.type==='shp'){const ws=[[.8,'Thin'],[1.6,'Medium'],[2.6,'Thick'],[4,'Heavy']];
@@ -1312,7 +1332,7 @@ $('#insp').addEventListener('change',e=>{const t=e.target;if(!S.sel)return;
   if(t.hasAttribute('data-icad')){inspSet(x=>{if(t.checked){x.cad=1;delete x.ext}else{delete x.cad;delete x.ls}return x});return}
   if(t.hasAttribute('data-ilay')&&t.value)inspSet(x=>(x.layer=t.value,x),true);
   else if(t.hasAttribute('data-isize'))inspSet(x=>(x.size=+t.value,x));
-  else if(t.hasAttribute('data-ilev'))inspSet(x=>(x.level=+t.value,x));
+  else if(t.hasAttribute('data-ilev'))inspSet(x=>(x.level=+t.value,x.bare&&(x.lo=1),x));
   else if(t.hasAttribute('data-iw'))inspSet(x=>(x.w=+t.value,x));
   else if(t.hasAttribute('data-ikind'))inspSet(x=>(x.kind=t.value,x));
   else if(t.hasAttribute('data-iopen'))inspSet(x=>{if(t.value)x.open=t.value;else delete x.open;return x});});
@@ -1321,7 +1341,7 @@ function drawPage(i){
   if(S.sel?S.sel.i===i:inspOn)setTimeout(renderInsp,0);
   const svg=el.querySelector('svg');
   if(ghost&&ghost.ownerSVGElement===svg)ghost=null;
-  svg.innerHTML=mapSVG(i)+`<g class="sa0 secar">${secAreaSVG(i,0)}</g>`+marksOf(i).filter(m=>visibleLayer(m.layer)).map(markSVG).join('')+nbIcons(i)+(S.bsel?`<g class="bs">${bselSVG(i)}</g>`:'')+`<g class="sa1 secar">${secAreaSVG(i,1)}</g>`;
+  svg.innerHTML=mapSVG(i)+beatSVG(i)+`<g class="sa0 secar">${secAreaSVG(i,0)}</g>`+marksOf(i).filter(m=>visibleLayer(m.layer)).map(markSVG).join('')+nbIcons(i)+(S.bsel?`<g class="bs">${bselSVG(i)}</g>`:'')+`<g class="sa1 secar">${secAreaSVG(i,1)}</g>`;
   for(const g of svg.querySelectorAll('.rn,.txt'))fitRn(g);
   for(const g of svg.querySelectorAll('.sec'))fitSec(g);
 }
@@ -1337,6 +1357,16 @@ function redrawAll(){if(!S.score||!S.docs[S.score.id])return;for(let i=1;i<=S.do
 
 /* ---------- editing model ---------- */
 function setMarks(sid,i,arr){const mv=a=>JSON.stringify((a||[]).filter(m=>m.type==='sec'&&(m.level??1)===0)),ch=mapOf(sid)&&mv(S.pages[pk(sid,i)])!==mv(arr);S.pages[pk(sid,i)]=arr;if(ch){mapChanged();if(S.score&&S.score.id===sid)redrawAll()}if(S.score&&S.score.id===sid)drawPage(i);savePage(sid,i);nbFreshSoon();ftSoon()}
+/* a change to the lists of colors, features, groups and levels, together with the marks it touches: one step for Undo */
+const PKEYS=['labels','feats','groups','levels','lvTo','brLv'],projPart=()=>Object.fromEntries(PKEYS.map(k=>[k,clone(S.proj[k]??null)]));
+function projStep(fn){const a=projPart(),p=S.proj;asOne(()=>{fn();const b=projPart();if(JSON.stringify(a)!==JSON.stringify(b)&&S.score){S.undo.push({prj:1,sid:S.score.id,i:S.curPage,before:a,after:b,g:hg});S.redo=[]}});saveProject();projDrawn()}
+function projDrawn(){BRW.delete(S.pages);FT.D=null;renderTools();renderSide();redrawAll();if(S.score&&S.docs[S.score.id])renderInsp()}
+/* only what that step changed goes back, so a name typed since then stays */
+function projPut(h,key){const A=h[key==='before'?'after':'before'],B=h[key],p=S.proj,J=JSON.stringify,ar=x=>Array.isArray(x);
+  for(const k of PKEYS){if(J(A[k])===J(B[k]))continue;if(!ar(A[k])||!ar(B[k])||!ar(p[k])){if(B[k]==null)delete p[k];else p[k]=clone(B[k]);continue}
+    const by=L=>new Map(L.map(x=>[x.id,x])),a=by(A[k]),b=by(B[k]);p[k]=p[k].filter(x=>b.has(x.id)||!a.has(x.id));
+    B[k].forEach((x,i)=>{const o=a.get(x.id),c=p[k].find(q=>q.id===x.id);if(!o&&!c)p[k].splice(i,0,clone(x));else if(o&&c)for(const f of new Set([...Object.keys(o),...Object.keys(x)]))if(J(o[f])!==J(x[f])){if(x[f]===undefined)delete c[f];else c[f]=clone(x[f])}})}
+  saveProject();projDrawn()}
 let hg=0,hgN=0;const asOne=fn=>{if(hg)return fn();hg=++hgN;try{return fn()}finally{hg=0}};
 const mutate=(i,fn)=>mutateIn(S.score.id,i,fn);
 function mutateIn(sid,i,fn){
@@ -1353,9 +1383,9 @@ function syncLinks(){
 async function histStep(from,to,key){
   if(R.tap)return;const h=from.pop();if(!h)return;to.push(h);
   if(h.rec){const r=recBy(h.rec);if(!r)return;r.taps=clone(h[key]);if(probing())stopSound(.2);dropSeg();saveProject();tapsChanged();if(!recHere(r))await openScore(h.sid);R.pass=null;renderRec();return}
-  S.bsel=null;if(!h.map)setMarks(h.sid,h.i,clone(h[key]));if(h.g)while(from.length&&from[from.length-1].g===h.g){const q=from.pop();to.push(q);setMarks(q.sid,q.i,clone(q[key]))}
+  S.bsel=null;if(h.prj)projPut(h,key);else if(h.map){if(h.g)setLines(h.sid,h.i,clone(h[key]))}else setMarks(h.sid,h.i,clone(h[key]));if(h.g)while(from.length&&from[from.length-1].g===h.g){const q=from.pop();to.push(q);if(q.prj)projPut(q,key);else if(q.map)setLines(q.sid,q.i,clone(q[key]));else setMarks(q.sid,q.i,clone(q[key]))}
   if(!S.score||S.score.id!==h.sid){await openScore(h.sid)}
-  if(h.map)setLines(h.sid,h.i,clone(h[key]));S.sel=null,S.more=[];drawBsel();renderInsp();renderSideSoon();
+  if(h.map&&!h.g)setLines(h.sid,h.i,clone(h[key]));S.sel=null,S.more=[];drawBsel();renderInsp();renderSideSoon();
   if(Math.abs(S.curPage-h.i)>1)scrollToPage(h.i);
 }
 $('#undo').onclick=()=>histStep(S.undo,S.redo,'before');
@@ -1399,7 +1429,7 @@ let drag=null;
 $('#pages').addEventListener('pointerdown',e=>{
   const svg=e.target.closest('svg[data-i]');if(!svg||e.button>0)return;
   const i=+svg.dataset.i,p=svgPt(svg,e),t=S.tool;
-  if(t==='bar'){e.preventDefault();return barClick(i,p,e,svg)}
+  if(t==='bar'){e.preventDefault();return barClick(i,p,e,svg)}if(t==='beat'){e.preventDefault();return beatDown(i,p,e,svg)}
   const mk=e.target.closest('.mk');const mid=mk&&mk.dataset.id;
   if(mk&&mk.classList.contains('note')&&t!=='sel'&&t!=='erase'){e.preventDefault();return openNote(i,mid)}
   const ph=e.target.closest('[data-ph]');if(ph&&S.bsel&&(t==='sel'||t==='msr')){e.preventDefault();const [id,h]=ph.dataset.ph.split('|');return freeDown(e,svg,h,id)}
@@ -1461,6 +1491,7 @@ $('#pages').addEventListener('pointermove',e=>{
   else if(drag.k==='bars')barsMove(e);
   else if(drag.k==='free')freeMove(e);
   else if(drag.k==='secar')secarMove(e);
+  else if(drag.k==='beat')beatMove(p);
   else if(drag.k==='mline'){drag.cur=p;const a=drag.start;drag.tmp.innerHTML=`<rect class="ml q cur" x="${Math.min(a[0],p[0])}" y="${Math.min(a[1],p[1])}" width="${Math.abs(p[0]-a[0])}" height="${Math.abs(p[1]-a[1])}"/>`}
   else if(drag.k==='rn'){drag.cur=p;const sp=extSplit(S.score.id,drag.i,drag.start[0],drag.start[1],e);if(sp){drag.tmp.innerHTML=`<circle cx="${drag.start[0]}" cy="${drag.start[1]}" r="3" fill="#5a7896"/>`;extPreview(sp,drag.start[0],drag.start[1],'#5a7896',1,drag.i)}else{xtClear();updTemp()}}
   else if(drag.k==='box'||drag.k==='sec'){drag.cur=p;updTemp()}
@@ -1481,7 +1512,7 @@ function updTemp(){const a=drag.start,b=drag.cur,c=esc(S.tc[drag.k==='shp'?tcKey
   if(drag.k==='shp'){drag.tmp.setAttribute('class','mk shp');drag.tmp.innerHTML=shapeSVG({ds:S.shapeDash,kind:S.shape||'rect',open:S.shapeOpen||'',x1:a[0],y1:a[1],x2:b[0],y2:b[1],w:S.tw.shp},c,false);return}
   if(drag.k==='box')drag.tmp.innerHTML=`<rect class="boxr" x="${Math.min(a[0],b[0])}" y="${Math.min(a[1],b[1])}" width="${Math.abs(b[0]-a[0])}" height="${Math.abs(b[1]-a[1])}" fill="${c}"/>`;
   else if(drag.k==='rn')drag.tmp.innerHTML=`<circle cx="${a[0]}" cy="${a[1]}" r="3" fill="#5a7896"/><line x1="${a[0]}" y1="${a[1]}" x2="${Math.max(a[0],b[0])}" y2="${a[1]}" stroke="#5a7896" stroke-width="1.2" stroke-dasharray="3 2"/>`;
-  else drag.tmp.innerHTML=`<line x1="${a[0]}" y1="${a[1]}" x2="${a[0]}" y2="${Math.max(b[1],a[1]+4)}" stroke="${c}" stroke-width="${SECL[S.secLevel??1].sw}"/>`}
+  else drag.tmp.innerHTML=`<line x1="${a[0]}" y1="${a[1]}" x2="${a[0]}" y2="${Math.max(b[1],a[1]+4)}" stroke="${c}" stroke-width="${SECL[lvDef(S.secLevel??1).k].sw}"/>`}
 function eraseAt(e){
   const el=document.elementFromPoint(e.clientX,e.clientY);const mk=el&&el.closest('.mk');
   if(mk&&drag.svg.contains(mk)&&!drag.hit.has(mk.dataset.id)){drag.hit.add(mk.dataset.id);mk.remove()}}
@@ -1490,7 +1521,7 @@ async function endDrag(e){
   try{d.svg.releasePointerCapture(e.pointerId)}catch(x){}
   if(d.k==='secar'){loading(null);const m=findMark(d.pg,d.id),v=d.v;if(!d.moved||!m||!v){if(!d.moved&&d.h==='m'){S.sel=null,S.more=[];redrawAll()}else drawSecAr();return}
     const sid=S.score.id;commitSec(sid,d.pg,m,moveSec(sid,d.pg,m,v.a,d.v0.auto&&d.h==='a'?null:v.b));return}
-  if(d.k==='mline')return endLine(d);
+  if(d.k==='mline')return endLine(d);if(d.k==='beat')return beatUp(d);
   if(d.k==='bars')return barsUp(d);
   if(d.k==='free'){if(d.moved)commitFree(S.score.id,d.all[d.id].m.pid,d.cur);else if(d.lab){const m=findMark(d.i,d.id);if(m)editInline(d.i,m)}else txTwice(d.i,d.id);return}
   const tk=tcKey();const base={id:'m_'+uid(),layer:layerFor(S.tool,S.tc[tk]),color:S.tc[tk]};
@@ -1541,10 +1572,22 @@ const SECL=[
  {n:'Phrase',fs:7.8,sw:1.9,s:['Presentation','Continuation','Cadential','Antecedent','Consequent','Phrase a','Phrase b']},
  {n:'Idea / sub-phrase',fs:7.2,sw:1.4,s:['Basic idea','Contrasting idea','Cadential idea','Sub-phrase']},
  {n:'Motive / fragment',fs:6.8,sw:1.1,s:['Motive','Fragment','Liquidation']}];
-const LEVEL_FIELD=v=>({id:'level',label:'Level',type:'select',value:String(v),options:SECL.map((l,k)=>({v:String(k),t:l.n}))});
-function secDialog(title,label,level,del,range){const pr=dialog({title,fields:[{id:'label',label:'Label',value:label||'',ph:'Exposition'},LEVEL_FIELD(level),...(range?[{id:'mm',label:'Measures',value:range,ph:'41-56'}]:[])],ok:del?'Save':'Add',del:del?'Delete':null});
+/* levels: p.levels = [{id,n,at,k,b}] once you change them. id = what a mark's level holds, at = its place in the order, k = the look it borrows from SECL, b = made for brackets.
+   p.lvTo sends the marks of a removed level to another one; p.brLv puts a bracket's name on a level of your choice */
+const LVD=[...SECL.map((l,k)=>({id:k,n:l.n,at:k,k})),{id:10,n:'Form',at:6.1,k:3,b:1},{id:11,n:'Phrase parts',at:6.2,k:4,b:1},{id:12,n:'Ideas',at:6.3,k:5,b:1}],BLV={3:10,4:11,5:12,6:12};
+const levs=()=>[...(S.proj&&S.proj.levels||LVD)].sort((a,b)=>a.at-b.at);
+function lvDef(id){const L=S.proj&&S.proj.levels||LVD,T=S.proj&&S.proj.lvTo||{};let d=L.find(l=>l.id===id);for(let n=0;!d&&T[id]!=null&&n<20;n++){id=T[id];d=L.find(l=>l.id===id)}if(d)return d;const at=(LVD.find(l=>l.id===id)||LVD[3]).at;return[...L].sort((x,y)=>Math.abs(x.at-at)-Math.abs(y.at-at))[0]||LVD[1]}
+/* the level of a section mark; the name on a bracket goes with the brackets unless you chose a level for it */
+function lvId(m){const v=m.level??1;if(!m.bare||m.ls||m.lo)return v;const o=S.proj&&S.proj.brLv&&S.proj.brLv[lvKey(m.label)];return o??(BLV[v]??v)}
+const lvOf=m=>lvDef(lvId(m)),atOf=m=>lvOf(m).at,lvK=m=>lvOf(m).k,lvLook=m=>SECL[lvK(m)];
+const lvKey=t=>nameKey(t)||'#'+String(t||'').trim();
+const lvOpts=(cur,bare)=>levs().filter(l=>!l.b||bare||l.id===cur).map(l=>({v:String(l.id),t:l.n}));
+const LEVEL_FIELD=(v,bare)=>{const id=lvDef(+v).id;return{id:'level',label:'Level',type:'select',value:String(id),options:lvOpts(id,bare)}};
+/* names already used on a level of your own */
+const lvSugg=id=>{const d=lvDef(id);if(d.id<7&&SECL[d.id].n===d.n)return SECL[d.id].s;const U=[...new Set(allMarks('sec').filter(o=>!o.m.ls&&lvOf(o.m).id===d.id).map(o=>o.m.label))].filter(Boolean).slice(0,8);return U.length||d.id>12?U:SECL[d.k].s};
+function secDialog(title,label,level,del,range,bare){const pr=dialog({title,fields:[{id:'label',label:'Label',value:label||'',ph:'Exposition'},LEVEL_FIELD(level,bare),...(range?[{id:'mm',label:'Measures',value:range,ph:'41-56'}]:[])],ok:del?'Save':'Add',del:del?'Delete':null});
   const lab=$('#d_label'),sel=$('#d_level');if(lab&&sel){const box=document.createElement('div');box.className='sugg';
-    const fill=()=>{box.innerHTML=SECL[+sel.value].s.map(x=>`<button type="button">${esc(x)}</button>`).join('')};
+    const fill=()=>{box.innerHTML=lvSugg(+sel.value).map(x=>`<button type="button">${esc(x)}</button>`).join('')};
     box.onclick=e=>{const b=e.target.closest('button');if(b){lab.value=b.textContent;lab.focus()}};sel.after(box);sel.addEventListener('change',fill);fill()}
   return pr}
 const rnHint='Roman numerals: V65, I64, V43/V, viio7 (o or 0 = °, % = ø, b and # = flat and sharp). Chord symbols: Gdim7, G07, Bbmaj7, G/B. Both together: Dmin/i, Dmin i or i/Dmin puts the chord above the numeral. To extend a numeral over several measures, drag right with the numeral tool, or select it and drag its round handle.';
@@ -1570,9 +1613,9 @@ async function editNumeral(i,m){
   mutate(i,a=>a.map(x=>x.id===m.id?{...x,text:v.text.trim()||x.text,size:+v.size}:x));
 }
 async function editSection(i,m){
-  const sid=S.score.id,sp=mapped()?secSpan(sid,i,m):null,was=spanText(sid,sp),v=await secDialog('Section mark',m.label,m.level??1,true,was);
+  const sid=S.score.id,sp=mapped()?secSpan(sid,i,m):null,was=spanText(sid,sp),v=await secDialog('Section mark',m.label,lvId(m),true,was,m.bare);
   if(!v)return;if(v._del)return mutate(i,a=>a.filter(x=>x.id!==m.id));
-  const n={...m,label:v.label.trim()||m.label,level:+v.level},q=was&&v.mm.trim()!==was?parseSpan(sid,v.mm,sp.a):null;
+  const n={...m,label:v.label.trim()||m.label,level:+v.level,...(m.bare&&+v.level!==lvOf(m).id?{lo:1}:{})},q=was&&v.mm.trim()!==was?parseSpan(sid,v.mm,sp.a):null;
   commitSec(sid,i,m,q?moveSec(sid,i,n,q.a,q.b):{page:i,m:n});
 }
 
@@ -1661,8 +1704,8 @@ function labelsOrdered(p){const G=p.groups||[];const out=[];const ung=p.labels.f
   for(const g of G){const ls=p.labels.filter(l=>l.group===g.id);if(!ls.length)continue;if(out.length)out.push({sep:g.name});out.push(...ls.map(l=>({l,g:g.name})))}return out}
 const swTip=l=>l.name?l.name+': '+(l.n||l.c):(l.n||l.c);
 const labelOf=c=>{const l=S.proj.labels.find(x=>x.c===c);return l&&l.name||''};
-function applyToolClass(){const t=S.tool;viewer.classList.toggle('t-rn',t==='rn');viewer.classList.toggle('t-txt',t==='txt');viewer.classList.toggle('t-bar',t==='bar');viewer.classList.toggle('t-msr',t==='msr');viewer.classList.toggle('drawtool',!['sel','erase'].includes(t));viewer.classList.toggle('seltool',t==='sel');viewer.classList.toggle('erasetool',t==='erase');viewer.classList.toggle('scrolltool',t==='sel')}
-function setTool(t){if(IL){commitInline();closeInline()}if(t==='msr'&&S.score&&!mapped()){S.side='meas';openSide();renderSide();flashMsg('Find measures first');t='sel'}if(t!=='msr'&&t!=='sel')clearBsel();if(t==='msr'&&mapped())ensureRows(S.score.id,[S.curPage,S.curPage+1]);const was=S.tool;S.tool=t;hideGhost();if(t!=='sel'&&S.sel){S.sel=null,S.more=[];redrawAll()}renderTools();if((was==='bar')!==(t==='bar')){if(t!=='bar')S.mapCur=null;redrawAll();renderInsp();if(S.side==='meas')renderSide()}}
+function applyToolClass(){const t=S.tool;viewer.classList.toggle('t-rn',t==='rn');viewer.classList.toggle('t-txt',t==='txt');viewer.classList.toggle('t-bar',t==='bar');viewer.classList.toggle('t-beat',t==='beat');viewer.classList.toggle('t-msr',t==='msr');viewer.classList.toggle('drawtool',!['sel','erase'].includes(t));viewer.classList.toggle('seltool',t==='sel');viewer.classList.toggle('erasetool',t==='erase');viewer.classList.toggle('scrolltool',t==='sel')}
+function setTool(t){if(IL){commitInline();closeInline()}if(t==='msr'&&S.score&&!mapped()){S.side='meas';openSide();renderSide();flashMsg('Find measures first');t='sel'}if(t!=='msr'&&t!=='sel')clearBsel();if(t==='msr'&&mapped())ensureRows(S.score.id,[S.curPage,S.curPage+1]);const was=S.tool;S.tool=t;hideGhost();if(t!=='sel'&&S.sel){S.sel=null,S.more=[];redrawAll()}renderTools();if(was!==t&&[was,t].some(x=>x==='bar'||x==='beat')){if(t!=='bar')S.mapCur=null;redrawAll();renderInsp();if(S.side==='meas')renderSide()}}
 function layerFor(tool,color){
   const p=S.proj,ok=id=>id&&p.layers.some(l=>l.id===id);
   const lc=p.labels.find(l=>l.c===color);
@@ -1713,6 +1756,7 @@ addEventListener('keydown',e=>{
   if((e.key==='Delete'||e.key==='Backspace')&&S.sel){e.preventDefault();const g=byPage(withKids(selAll()));S.sel=null,S.more=[];asOne(()=>{for(const pg in g)mutate(+pg,a=>a.filter(m=>!g[pg].has(m.id)))});return}
   if(S.sel&&e.key.startsWith('Arrow')){e.preventDefault();const st=e.shiftKey?5:1;const dx=e.key==='ArrowLeft'?-st:e.key==='ArrowRight'?st:0,dy=e.key==='ArrowUp'?-st:e.key==='ArrowDown'?st:0;
     const g=byPage(selAll());for(const pg in g)mutate(+pg,a=>a.map(m=>{if(!g[pg].has(m.id))return m;const o=clone(m);moveMark(m,dx,dy);return fixSec(S.score.id,+pg,o,m)}));renderInsp();return}
+  if(S.tool==='beat'&&S.score&&e.key==='Escape'){setTool('sel');return}
   if(S.tool==='bar'&&S.score){const k=e.key;if(k==='ArrowRight'||k==='ArrowDown'){e.preventDefault();return stepDoubt(1)}if(k==='ArrowLeft'||k==='ArrowUp'){e.preventDefault();return stepDoubt(-1)}
     if(k==='Enter'&&!(tg&&tg.closest&&tg.closest('button,[tabindex]'))){e.preventDefault();return stepDoubt(1,true)}if(k==='Escape'){setTool('sel');return}}
   if(e.key==='Escape'&&S.sel){S.sel=null,S.more=[];redrawAll();return}
@@ -1768,7 +1812,7 @@ function renderSide(){
       for(const o of secs){if(o.sid!==last){last=o.sid;h+=`<h4>${esc(p.scores.find(s=>s.id===o.sid).name)}</h4>`}
         if(o.m.type==='rn'){h+=`<a class="lk" data-j="${esc(o.sid)}|${o.page}|${o.m.y}|${esc(o.m.id)}"><span class="lb">${ax(keyName(lastKey(o.m.text)))}</span><span class="pg">p. ${o.page}</span></a>`;continue}
         const ln=labelOf(o.m.color);const hid=!visibleLayer(o.m.layer);
-        h+=`<a class="l${o.m.level??1}" data-j="${esc(o.sid)}|${o.page}|${o.m.y1}|${esc(o.m.id)}"${hid?' style="opacity:.5" title="On a hidden layer"':''}><span class="bar" style="background:${esc(o.m.color)}"></span><span class="lb">${esc(o.m.label)}${ln?`<span class="mute small"> · ${esc(ln)}</span>`:''}</span><span class="pg">${(n=>n?n+' · ':'')(secRange(o.sid,o.page,o.m))}p. ${o.page}</span>${markIcon(o.sid,o.page,o.m)}</a>`}
+        h+=`<a class="l${lvK(o.m)}" data-j="${esc(o.sid)}|${o.page}|${o.m.y1}|${esc(o.m.id)}"${hid?' style="opacity:.5" title="On a hidden layer"':''}><span class="bar" style="background:${esc(o.m.color)}"></span><span class="lb">${esc(o.m.label)}${ln?`<span class="mute small"> · ${esc(ln)}</span>`:''}</span><span class="pg">${(n=>n?n+' · ':'')(secRange(o.sid,o.page,o.m))}p. ${o.page}</span>${markIcon(o.sid,o.page,o.m)}</a>`}
       h+='</div>'}
   }else if(S.side==='meas'){h=sideMeasures();
   }else if(S.side==='layers'){
@@ -1818,15 +1862,9 @@ $('#sidebody').addEventListener('click',async e=>{
   const wn=t.closest('[data-win]');if(wn){const [k,id]=wn.dataset.win.split('|');return openWindow(k,id)}
   const fs=t.closest('[data-fset]');if(fs){const [k,id]=fs.dataset.fset.split('|');if(k==='s')return editScore(id);return editFigure(id)}
   const fr=t.closest('[data-frm]');if(fr){const [k,id]=fr.dataset.frm.split('|');if(k==='s'){const x=p.scores.find(q=>q.id===id);if(x)removeScore(x)}else{const f=p.figures.find(q=>q.id===id);if(f)removeFigure(f)}return}
-  if(t.id==='newgroup'){p.groups=p.groups||[];const g={id:'g_'+uid(),name:'Theme '+(p.groups.length+1)};p.groups.push(g);saveProject();fxOpen('g:'+g.id);const q=document.querySelector('#sidebody [data-gname]');if(q){q.focus();q.select()}return}
+  if(t.id==='newgroup'){p.groups=p.groups||[];const g={id:'g_'+uid(),name:'Group '+(p.groups.length+1)};p.groups.push(g);saveProject();fxOpen('g:'+g.id);const q=document.querySelector('#sidebody [data-gname]');if(q){q.focus();q.select()}return}
   if(t.dataset.gdel){const id=t.dataset.gdel;p.groups=(p.groups||[]).filter(g=>g.id!==id);for(const l of p.labels)if(l.group===id)l.group='';for(const x of p.feats||[]){if(x.group===id)x.group='';if(x.on==='g:'+id)x.on=''}saveProject();renderSide();renderTools();return}
-  if(t.dataset.move!=null){const l=p.labels[+t.dataset.move];const others=p.labels.filter(x=>x!==l);if(!others.length)return;
-    const v=await dialog({title:`Move ${l.name||l.n||'this color'} to…`,fields:[{id:'to',label:'New color',type:'select',value:others[0].c,options:others.map(x=>({v:x.c,t:(x.n||x.c)+(x.name?' ('+x.name+')':'')}))},
-      {id:'name',label:'Also move the name',type:'select',value:l.name?'yes':'no',options:[{v:'yes',t:'Yes'},{v:'no',t:'No'}]}],ok:'Move'});
-    if(!v)return;const tl=p.labels.find(x=>x.c===v.to);if(!tl)return;recolor(l.c,tl.c);
-    if(v.name==='yes'&&l.name){tl.name=l.name;l.name='';if(l.layer&&!tl.layer){tl.layer=l.layer}}
-    saveProject();renderSide();renderTools();redrawAll();flashMsg('Moved');return}
-  if(t.dataset.shade!=null){const k=+t.dataset.shade,l=p.labels[k],dk=!!t.dataset.dark;p.labels.splice(k+1,0,{id:'c_'+uid(),c:uniqueColor(dk?darken(l.c,.35):lighten(l.c,.45)),n:(dk?'Darker ':'Lighter ')+(l.name||l.n||'shade'),name:l.name?l.name+(dk?' (dark)':' (light)'):'',layer:l.layer});saveProject();renderSide();renderTools();return}
+  if(t.dataset.shade!=null){addShade(p.labels[+t.dataset.shade],!!t.dataset.dark);return}
   if(t.dataset.cdel!=null){const k=+t.dataset.cdel,l=p.labels[k];if(!await confirmDlg('Remove this color?','Marks already drawn in it stay on the score, without a label.','Remove'))return;p.labels.splice(k,1);saveProject();renderSide();renderTools();return}
   if(t.dataset.pal){const [F,T]=t.dataset.pal==='muted'?[BRIGHT,MUTED]:[MUTED,BRIGHT];
     for(const l of p.labels){const ix=F.findIndex(x=>x.c===l.c);if(ix<0||p.labels.some(x=>x.c===T[ix].c))continue;recolor(l.c,T[ix].c);if(!l.n||l.n===F[ix].n)l.n=T[ix].n;l.c=T[ix].c}
@@ -1857,6 +1895,24 @@ $('#sidebody').addEventListener('input',e=>{const t=e.target;if(t.dataset.gname&
 function darken(hex,f){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n&255].map(v=>Math.round(v*(1-f)));return'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
 function lighten(hex,f){const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n&255].map(v=>Math.round(v+(255-v)*f));return'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
 function uniqueColor(c){const used=new Set(S.proj.labels.map(l=>l.c));let n=parseInt(c.slice(1),16);while(used.has('#'+n.toString(16).padStart(6,'0')))n=(n+1)%0x1000000;return'#'+n.toString(16).padStart(6,'0')}
+/* a lighter or darker color opens its own panel. It keeps the group, kind and layer. Outside a theme it starts as a variant of the color it came from; inside a theme it stands beside it, like B1 and B2 */
+function addShade(l,dk){const p=S.proj,g=groupOf(p,l.group),n={id:'c_'+uid(),c:uniqueColor(dk?darken(l.c,.35):lighten(l.c,.45)),n:(dk?'Darker ':'Lighter ')+(l.name||l.n||'shade'),name:l.name?l.name+(dk?' (dark)':' (light)'):'',layer:l.layer||'',group:g?g.id:'',...(l.kind?{kind:l.kind}:{}),...(l.name&&!(g&&gKind(g)==='theme')?{of:l.of&&featBy(l.of)?l.of:l.id,tg:[]}:{})};
+  projStep(()=>p.labels.splice(p.labels.indexOf(l)+1,0,n));fxOpen(n.id);const q=document.querySelector('#sidebody [data-lab]');if(q&&innerWidth>820){q.focus();q.select()}}
+/* Change color: another color for a feature and all its marks */
+function ccOpen(at,f){const p=S.proj,b=(c,t)=>`<button class="ccs" data-cc="${esc(c)}" style="background:${esc(c)}" data-tip="${esc(tipText(t))}" aria-label="${esc(t)}"></button>`,u=c=>uniqueColor(c),L=p.labels.filter(l=>l.c!==f.c);
+  tagOpen(at,{cc:f.id,html:`<h4>In use</h4>${labelsOrdered({...p,labels:L}).filter(q=>q.l).map(({l})=>b(l.c,l.name||l.n||l.c)).join('')}<h4>New</h4>`+[['Lighter',u(lighten(f.c,.45))],['Darker',u(darken(f.c,.35))]].map(([t,c])=>`<button data-cc="${c}"><i class="fxi" style="background:${c}"></i> ${t}</button>`).join('')+`<label class="ccp"><input type="color" value="${esc(f.c)}" aria-label="Any color"> Any color…</label>`})}
+async function colorTo(id,nc){const p=S.proj,f=featBy(id);nc=nc.toLowerCase();if(!f||nc===f.c)return;const old=f.c,ix=featIx(),o=p.labels.find(l=>l.c===nc&&l!==f.l),pre=p.id+'__',each=fn=>{for(const k in S.pages)if(k.startsWith(pre))for(const m of S.pages[k])fn(m)};
+  let n=0,mine=0;each(m=>{if(m.color===nc)n++;if(m.color===old)mine++});let join=false;
+  if(f.l&&o){if(o.name){join=true;if(!await confirmDlg(`Combine ${f.name} and ${o.name}?`,`This color is ${o.name}. ${mine===1?'1 mark becomes':mine+' marks become'} ${o.name}, and ${f.name} leaves the list.`,'Combine'))return}
+    else if(n&&!await confirmDlg('Use this color?',`${n===1?'1 mark already has':n+' marks already have'} it and would become ${f.name}.`,'Use it'))return}
+  if(S.proj!==p)return;const F=new Set(featList().map(q=>q.id)),hit=f.l?m=>m.ft===f.id||m.color===old&&!(m.ft&&(m.ft==='-'||F.has(m.ft))):m=>{const q=ix.raw(m);return!!q&&q.id===f.id};
+  projStep(()=>{for(const k of Object.keys(S.pages))if(k.startsWith(pre)&&S.pages[k].some(hit)){const [,sid,pg]=k.split('__');mutateIn(sid,+pg,a=>a.map(m=>{if(!hit(m))return m;const q={...m,color:nc};if(f.l&&q.ft===f.id)delete q.ft;return q}))}
+    if(!f.l){f.x.on=nc;return}
+    for(const x of p.feats||[])if(x.on===old)x.on=nc;
+    if(join){p.labels.splice(p.labels.indexOf(f.l),1);for(const x of[...p.labels,...(p.feats||[])]){for(const k of['of','rel'])if(x[k]===f.id)x[k]=o.id;if(x.of===o.id&&(x===o||o.of)){if(x!==o&&o.of)x.of=o.of;else delete x.of}if(x.rel===x.id)delete x.rel}}
+    else{if(o){[o.c,o.n,f.l.n]=[old,f.l.n,o.n]}else{const q=[...BRIGHT,...MUTED].find(x=>x.c===nc);f.l.n=q?q.n:f.l.name?'':f.l.n}f.l.c=nc}
+    for(const t in S.tc)if(S.tc[t]===old)S.tc[t]=nc});
+  if(join)fxOpen(o.id);flashMsg(join?'Combined':'Color changed')}
 function recolor(oldC,newC){
   const p=S.proj;for(const x of p.feats||[])if(x.on===oldC)x.on=newC;
   for(const [k,arr] of Object.entries(S.pages)){if(!k.startsWith(p.id+'__')||!arr.some(m=>m.color===oldC))continue;const [,sid,pg]=k.split('__');setMarks(sid,+pg,arr.map(m=>m.color===oldC?{...m,color:newC}:m))}
@@ -1864,9 +1920,6 @@ function recolor(oldC,newC){
   S.undo=[];S.redo=[];
 }
 $('#sidebody').addEventListener('change',e=>{const t=e.target,p=S.proj;if(!p)return;
-  if(t.dataset.lc!=null){const l=p.labels[+t.dataset.lc];const nc=t.value.toLowerCase();if(nc===l.c)return;
-    if(p.labels.some(x=>x!==l&&x.c===nc)){flashMsg('That color is already in the list');t.value=l.c;return}
-    const old=l.c;l.c=nc;recolor(old,nc);saveProject();renderTools();renderSide();return}
   if(t.dataset.llay!=null){p.labels[+t.dataset.llay].layer=t.value;saveProject();return}
   if(t.dataset.tlay){p.toolLayers[t.dataset.tlay]=t.value;saveProject();return}
 });
@@ -1978,7 +2031,7 @@ async function findMeasures(sid){
   const map=out.map((lines,page)=>({page,lines:lines||[]})).filter(g=>g&&g.page&&g.lines.length);
   if(!(old&&old.map.some(g=>g.lines.some(l=>l.print))))usePrinted(map);else for(const g of map)for(const l of g.lines)delete l.cand;
   if(!(old&&old.map.some(g=>g.lines.some(l=>l.names))))tidyNames(map);
-  S.maps[sid]={pages:n,sizes:d.sizes,show:old?old.show:'',map,...(old&&old.gone?{gone:old.gone}:{})};saveMap(sid);
+  const bk=old?beatsTake(sid):[];S.maps[sid]={pages:n,sizes:d.sizes,show:old?old.show:'',map,...(old&&old.beats?{beats:true}:{}),...(old&&old.gone?{gone:old.gone}:{})};mapChanged();if(bk.length)beatsPut(sid,bk,true);saveMap(sid);
   const N=numbering(sid).lines.reduce((a,e)=>a+e.nums.length,0),q=doubts(sid).length;
   refreshMap();flashMsg(N?`${N} measures. ${q?q+(q===1?' line':' lines')+' to check':'Nothing to check'}${bad?`. ${bad} pages could not be read`:''}`:'No measures found')}
 function refreshMap(){S.bsel=null;mapChanged();if(!S.proj)return;redrawAll();renderSide();renderInsp();$('#mgrp').hidden=!(S.score&&mapOf(S.score.id));S.curPage=S.curPage||1;updatePageNum()}
@@ -2002,7 +2055,7 @@ function mapSVG(i){
 function setLines(sid,i,lines){S.bsel=null;const m=mapOf(sid);if(!m)return;m.map=m.map.filter(g=>g.page!==i);if(lines.length){m.map.push({page:i,lines});m.map.sort((a,b)=>a.page-b.page)}
   m.gone=(m.gone||[]).filter(x=>x!==i);if(!lines.length)m.gone.push(i);if(!m.gone.length)delete m.gone;saveMap(sid);if(S.score&&S.score.id===sid)redrawAll();renderInsp();renderSideSoon()}
 function editMap(i,fn){const sid=S.score.id,before=clone(linesOf(sid,i)),after=fn(clone(before));if(!after||JSON.stringify(before)===JSON.stringify(after))return;
-  S.undo.push({map:1,sid,i,before,after});if(S.undo.length>200)S.undo.shift();S.redo=[];setLines(sid,i,after)}
+  S.undo.push({map:1,sid,i,before,after,...(hg?{g:hg}:{})});if(S.undo.length>200)S.undo.shift();S.redo=[];setLines(sid,i,after)}
 function barClick(i,p,e,svg){
   const sid=S.score.id;if(!mapOf(sid))return;const [W,H]=S.docs[sid].sizes[i-1],x=p[0]/W,y=p[1]/H,mn=e.target.closest&&e.target.closest('[data-mn]');
   if(mn){const [l,k]=mn.dataset.mn.split('|').map(Number);return measureDlg(i,l,k)}
@@ -2015,9 +2068,9 @@ function barClick(i,p,e,svg){
     const b=best(l.bars);if(b>=0){const last=b===l.bars.length-1;const q=l.bars.splice(b,1);if(last&&!l.tail)l.tail=true;l.maybe=(l.maybe||[]).concat(q);shiftSets(l,b+2,-1);return a}
     const w=best(l.maybe||[]);let nb;if(w>=0)nb=l.maybe.splice(w,1)[0];else{const lean=(l.left[2]-l.left[0])/2,f=(x-l.left[0])/((l.right[0]-l.left[0])||1),ty=l.left[1]+(l.right[1]-l.left[1])*f,by=l.left[3]+(l.right[3]-l.left[3])*f;nb=[x-lean,ty,x+lean,by].map(v=>Math.round(v*1e5)/1e5)}
     if(l.maybe&&!l.maybe.length)delete l.maybe;
-    l.bars.push(nb);l.bars.sort((u,v)=>u[0]-v[0]);const k=l.bars.indexOf(nb);if(l.tail&&k===l.bars.length-1&&l.right[0]-nb[0]<.012)l.tail=false;else shiftSets(l,k+2,1);return a})}
+    l.bars.push(nb);l.bars.sort((u,v)=>u[0]-v[0]);const k=l.bars.indexOf(nb);if(l.tail&&k===l.bars.length-1&&l.right[0]-nb[0]<.012){l.tail=false;if(l.bt)delete l.bt[k+1]}else shiftSets(l,k+2,1);return a})}
 /* numbers you typed stay with their measure when a barline before them is added or removed */
-function shiftSets(l,k,d){if(!l.sets)return;const o={};for(const [q,v] of Object.entries(l.sets)){const n=+q;if(d<0&&n===k)continue;o[n>=k?n+d:n]=v}if(Object.keys(o).length)l.sets=o;else delete l.sets}
+function shiftSets(l,k,d){shiftBeats(l,k,d);if(!l.sets)return;const o={};for(const [q,v] of Object.entries(l.sets)){const n=+q;if(d<0&&n===k)continue;o[n>=k?n+d:n]=v}if(Object.keys(o).length)l.sets=o;else delete l.sets}
 async function measureDlg(i,li,k){
   const sid=S.score.id,e=(numbering(sid).by[i]||[])[li];if(!e)return;const l=e.line,cur=e.nums[k-1],n=lineCount(l);
   const v=await dialog({title:`Page ${i}, line ${li+1}`,fields:[{id:'num',label:'Number of this measure',value:cur??'',type:'number',hint:'Counting continues from here. Use 0 for a pickup.'},{id:'cnt',label:'Measures on this line',value:n,type:'number',hint:'Change this when a measure continues from the line above.'}],del:'Not music',extra:l.sets&&l.sets[k]!=null?'Count automatically':null});
@@ -2042,6 +2095,73 @@ function mapBar(){
   const q=doubts(sid),c=S.mapCur,at=c?q.findIndex(e=>e.page===c.i&&e.l===c.l):-1,e=at>=0?q[at]:null;el.hidden=false;
   el.innerHTML=`<b>${e?`Page ${e.page}, line ${e.l+1}`:'Barlines'}</b><span class="small">${e?esc(whyText(e)):q.length?q.length+(q.length===1?' line':' lines')+' to check':'All lines checked'}</span>${e?'<button data-mb="ok" data-tip="Nothing to fix on this line" data-key="Enter">Looks right</button>':''}${q.length?'<button data-mb="prev" aria-label="Previous line to check" data-tip="Previous line to check" data-key="←">‹</button><button data-mb="next" aria-label="Next line to check" data-tip="Next line to check" data-key="→">›</button>':''}<button class="ghost" data-mb="close" title="Done (Esc)">✕</button>`}
 $('#insp').addEventListener('click',e=>{const b=e.target.closest('[data-mb]');if(!b)return;const k=b.dataset.mb;if(k==='ok')stepDoubt(1,true);else if(k==='next')stepDoubt(1);else if(k==='prev')stepDoubt(-1);else setTool('sel')});
+
+/* ---- beats ----
+   A line of music keeps, by measure on that line: ts {k:{s:'2/2',n}} = a time signature from there on (n = beats in a measure when it is not
+   the usual number), nb {k:share} = how much of a full measure this one holds, bt {k:{n,x:{beat:x}}} = where beats stand on the page,
+   counted in n, and bq {k:1} = read from a scan and worth a look. */
+const beatsIn=t=>{const a=+t.split('/')[0];return a>3&&a%3===0?a/3:a};
+function readTs(t){t=String(t||'').trim().toLowerCase();if(t==='c')return'4/4';if(['c|','¢','cut','cut c','cut time'].includes(t))return'2/2';const q=/^(\d{1,2})\s*\/\s*(\d{1,2})$/.exec(t);return q&&+q[1]>0&&[1,2,4,8,16,32].includes(+q[2])?+q[1]+'/'+ +q[2]:null}
+/* for each measure {s,n,f,st,at}: st = the beat it starts on, from 0 (pickups start late), at = the measure with the time signature. null without one */
+function meters(sid){const N=numbering(sid),Z=strips(sid);if(N.met)return N.met;const part=z=>{const l=N.lines[z.row].line;return l.nb&&l.nb[z.r+1]!=null?l.nb[z.r+1]:1};let c=null,sh=true,sg=null,fresh=true;const snap=f=>Math.round(f*c.n*1e3)/1e3/c.n;
+  return N.met=Z.map((z,k)=>{const l=N.lines[z.row].line,own=l.ts&&l.ts[z.r+1],f=part(z);
+    /* a new movement needs its own; numbers that only jump back, as in a trio, carry on */
+    if(z.seg!==sg){if(z.num<=1)c=null;sh=fresh=true;sg=z.seg}
+    if(own)c={s:own.s,n:own.n||beatsIn(own.s),at:k};if(!c)return null;
+    let pick=f>0&&f<1&&sh;
+    /* a first measure cut in two by a repeat sign: the first half is no pickup */
+    if(pick&&fresh){let j=k+1;while(Z[j]&&Z[j].seg===z.seg&&!part(Z[j]))j++;if(Z[j]&&Z[j].seg===z.seg&&Math.abs(f+part(Z[j])-1)<.01){pick=false;fresh=false;return{...c,f:snap(f),st:0,pick}}}
+    if(f>0){sh=f<1&&!pick;fresh=false}return{...c,f:snap(f),st:pick?c.n-snap(f)*c.n:0,pick}})}
+/* the beats of a measure: b = the count, q = how far into the measure (0 to 1), x = its place on the page */
+function beatsOf(sid,k){const M=meters(sid)[k];if(!M||!(M.f>0))return[];const z=strips(sid)[k],l=numbering(sid).lines[z.row].line,len=M.f*M.n,out=[],kn=l.bt&&l.bt[z.r+1],w=z.x1-z.x0,A=[[M.st,z.x0+(z.r?0:Math.min(.09,w*.45))]];
+  if(kn)for(const [b,x] of Object.entries(kn.x)){const p=(b-1)*M.n/kn.n;if(p>=M.st-1e-6&&p<M.st+len-1e-6&&x>z.x0&&x<z.x1){if(p<M.st+1e-6)A[0][1]=x;else A.push([p,x])}}
+  A.sort((a,b)=>a[0]-b[0]);A.push([M.st+len,z.x1]);
+  for(let p=Math.ceil(M.st-1e-6);p<M.st+len-1e-6;p++){let j=0;while(j<A.length-2&&A[j+1][0]<=p+1e-6)j++;const [u,v]=[A[j],A[j+1]];out.push({b:p+1,q:(p-M.st)/len,x:p===0?z.x0:u[1]+(v[1]-u[1])*(p-u[0])/(v[0]-u[0])})}
+  return out}
+const beatQs=sid=>strips(sid).map((z,k)=>[z,k]).filter(([z])=>{const l=numbering(sid).lines[z.row].line;return l.bq&&l.bq[z.r+1]}).map(a=>a[1]);
+function beatSVG(i){const sid=S.score&&S.score.id,m=sid&&mapOf(sid),ed=S.tool==='beat';if(!m||!ed&&!m.beats||!S.docs[sid])return'';const [W,H]=S.docs[sid].sizes[i-1],fs=r1(W*.0135);let h='';
+  strips(sid).forEach((z,k)=>{if(z.page!==i)return;const l=numbering(sid).lines[z.row].line,y=z.top*H-W*.007,y2=z.bot*H+W*.007;if(ed&&l.bq&&l.bq[z.r+1])h+=`<rect class="q" x="${r1(z.x0*W)}" y="${r1(y)}" width="${r1((z.x1-z.x0)*W)}" height="${r1(y2-y)}"/>`;
+    const nums=S.tool!=='bar'&&(m.show==='all'||m.show&&!z.r);
+    for(const o of beatsOf(sid,k)){const on=drag&&drag.k==='beat'&&drag.m===k&&drag.b===o.b,x=r1((on?drag.x:o.x)*W);h+=`<line class="${on?'ax':o.b===1?'one':''}" x1="${x}" y1="${r1(y)}" x2="${x}" y2="${r1(y2)}"/>`;if(o.b>1||!nums)h+=`<text x="${x}" y="${r1(y-W*.002)}" font-size="${fs}">${o.b}</text>`}});
+  return`<g class="bts">${h}</g>`}
+/* a measure cut in two or joined to its neighbor starts afresh; a time signature moves with its measure */
+function shiftBeats(l,k,d){for(const f of['ts','nb','bt','bq']){if(!l[f])continue;const o={};for(const [q,v] of Object.entries(l[f])){const n=+q;if(f!=='ts'&&(n===k-1||d<0&&n===k))continue;if(d<0&&n===k){if(!l.ts[k-1])o[k-1]=v;continue}o[n>=k?n+d:n]=v}if(Object.keys(o).length)l[f]=o;else delete l[f]}}
+const putKey=(l,f,k,v)=>{if(v==null){if(l[f]){delete l[f][k];if(!Object.keys(l[f]).length)delete l[f]}}else l[f]={...(l[f]||{}),[k]:v}};
+function beatEdit(k,fn){const sid=S.score.id,z=strips(sid)[k],e=numbering(sid).lines[z.row];editMap(z.page,a=>{fn(a[e.l],z.r+1);return a})}
+const num2=v=>String(Math.round(v*100)/100);
+async function beatDlg(k){const sid=S.score.id,z=strips(sid)[k];if(!z)return;const M=meters(sid)[k],l=numbering(sid).lines[z.row].line,c=z.r+1,own=l.ts&&l.ts[c],ver=mapVer;
+  const v=await dialog({title:'Measure '+z.num,fields:[{id:'s',label:'Time signature from here on',value:own?own.s:'',ph:M?M.s:'3/4'},{id:'n',label:'Beats in a full measure',value:M?num2(M.n):'',ph:'Automatic'},...(M?[{id:'h',label:'Beats in this measure',value:num2(M.f*M.n),hint:'Lower for a pickup, or a measure split by a repeat.'}]:[])],extra:l.bt&&l.bt[c]?'Space evenly':null});
+  if(!v||!S.score||S.score.id!==sid||mapVer!==ver)return;if(v._extra)return beatEdit(k,(l,c)=>{putKey(l,'bt',c);putKey(l,'bq',c)});
+  const t=v.s.trim(),s=t?readTs(t):null,n0=v.n.trim(),n=n0?Math.round(+n0):0;if(t&&!s)return flashMsg('Type it like 3/4 or 6/8');if(n0&&!(n>=1&&n<=32))return flashMsg('Beats: a number from 1 to 32');
+  const same=M&&n===M.n,usual=q=>!n||same&&(!own||own.s!==q)||n===beatsIn(q)?{s:q}:{s:q,n},h=M?+v.h:0,hs=M&&v.h.trim()!==num2(M.f*M.n);if(hs&&!(h>=0&&h<=64&&v.h.trim()))return flashMsg('Beats in this measure: a number, such as 1');
+  asOne(()=>{if(!s&&M&&!own&&n&&!same)beatEdit(M.at,(l,c)=>putKey(l,'ts',c,n===beatsIn(M.s)?{s:M.s}:{s:M.s,n}));
+    beatEdit(k,(l,c)=>{putKey(l,'ts',c,s?usual(s):null);if(hs){const u=s&&usual(s),f=h/(u?u.n||beatsIn(u.s):n||M.n);putKey(l,'nb',c,Math.abs(f-1)<1e-6?null:Math.round(f*1e5)/1e5)}putKey(l,'bq',c)})})}
+function beatDown(i,p,e,svg){const sid=S.score.id,[W,H]=S.docs[sid].sizes[i-1],x=p[0]/W,k=stripAt(sid,i,x,p[1]/H,.03);if(k<0)return;const tol=e.pointerType==='touch'?.014:.007;let b=null,d=tol;
+  for(const o of beatsOf(sid,k))if(o.b>1){const v=Math.abs(o.x-x);if(v<d){d=v;b=o}}if(!b)return beatDlg(k);
+  drag={k:'beat',i,svg,m:k,b:b.b,x:b.x,x0:x,from:b.x,moved:false};svg.setPointerCapture(e.pointerId);drawPage(i)}
+function beatMove(p){const sid=S.score.id,W=S.docs[sid].sizes[drag.i-1][0],z=strips(sid)[drag.m],B=beatsOf(sid,drag.m),j=B.findIndex(o=>o.b===drag.b),x=p[0]/W;if(Math.abs(x-drag.x0)>.0015)drag.moved=true;if(!drag.moved)return;
+  drag.x=Math.min((B[j+1]?B[j+1].x:z.x1)-.002,Math.max((j?B[j-1].x:z.x0)+.002,drag.from+x-drag.x0));drawPage(drag.i)}
+function beatUp(d){if(!d.moved)return drawPage(d.i);const sid=S.score.id,M=meters(sid)[d.m];beatEdit(d.m,(l,c)=>{const o=l.bt&&l.bt[c],w=Math.round(d.x*1e5)/1e5;if(o&&o.n%M.n===0)putKey(l,'bt',c,{n:o.n,x:{...o.x,[(d.b-1)*o.n/M.n+1]:w}});
+    else{const x={};if(o)for(const q of beatsOf(sid,d.m))if(q.b>1)x[q.b]=Math.round(q.x*1e5)/1e5;putKey(l,'bt',c,{n:M.n,x:{...x,[d.b]:w}})}putKey(l,'bq',c)})}
+function beatBar(){const el=$('#insp'),sid=S.score&&S.score.id;if(!sid||!mapOf(sid)){el.hidden=true;return}const n=beatQs(sid).length;el.hidden=false;
+  el.innerHTML=`<b>Beats</b>${n?`<span class="small">${n===1?'1 measure':n+' measures'} to check</span><button data-bb="next" data-tip="Next measure to check">›</button>`:''}<button class="ghost" data-bb="close" title="Done (Esc)">✕</button>`}
+let beatCur=-1;$('#insp').addEventListener('click',e=>{const b=e.target.closest('[data-bb]');if(!b)return;if(b.dataset.bb==='close')return setTool('sel');const L=beatQs(S.score.id),k=L.find(q=>q>beatCur)??L[0];if(k!=null)goBeat(k)});
+function goBeat(k){beatCur=k;const sid=S.score.id,z=strips(sid)[k];if(z)scrollToPage(z.page,Math.max(1,z.top*S.docs[sid].sizes[z.page-1][1]-60))}
+/* beats as a list of measures found by their place on the page, so they fit any map with the same barlines */
+function beatsTake(sid){const N=numbering(sid);return strips(sid).map(z=>{const l=N.lines[z.row].line,c=z.r+1,o={p:z.page,y:(z.top+z.bot)/2,x0:z.x0,x1:z.x1};for(const f of['ts','nb','bt','bq'])if(l[f]&&l[f][c]!=null)o[f]=l[f][c];return o}).filter(o=>'ts'in o||'nb'in o||'bt'in o||'bq'in o)}
+function beatsPut(sid,L,clear){const N=numbering(sid),Z=strips(sid);if(clear)for(const e of N.lines)for(const f of['ts','nb','bt','bq'])delete e.line[f];let got=0;
+  for(const o of L){const on=Z.filter(z=>z.page===o.p&&o.y>z.top&&o.y<z.bot),z=on.find(z=>Math.abs(z.x0-o.x0)<.012&&Math.abs(z.x1-o.x1)<.012),l=q=>N.lines[q.row].line;if(z){got++;for(const f of['nb','bt','bq'])if(o[f]!=null)putKey(l(z),f,z.r+1,clone(o[f]))}
+    if(o.ts){const m=(o.x0+o.x1)/2,q=z||on.find(z=>m>z.x0&&m<z.x1);if(q)putKey(l(q),'ts',q.r+1,clone(o.ts))}}return got}
+const okBeat={ts:v=>v&&readTs(v.s)&&(v.n==null||v.n>=1&&v.n<=32)?{s:readTs(v.s),...(v.n?{n:Math.round(v.n)}:{})}:null,nb:v=>Number.isFinite(v)&&v>=0&&v<=64?v:null,bq:v=>v?1:null,
+  bt:v=>{if(!v||!(v.n>=1&&v.n<=64)||!v.x||typeof v.x!=='object')return null;const x={};for(const [b,q] of Object.entries(v.x))if(+b>=1&&+b<=999&&Number.isFinite(q)&&q>=0&&q<=1)x[+b]=q;return{n:Math.round(v.n),x}}};
+async function openBeats(sid,j){if(!mapOf(sid))return flashMsg('Find measures first');const d=S.docs[sid];if(!Array.isArray(j.measures))throw new Error('the file is damaged');if(j.pages&&j.pages!==d.sizes.length)throw new Error(`these beats are for a PDF with ${j.pages} pages, and this one has ${d.sizes.length}`);
+  const L=j.measures.filter(o=>o&&['p','y','x0','x1'].every(k=>Number.isFinite(o[k]))).map(o=>{const q={p:o.p,y:o.y,x0:o.x0,x1:o.x1};for(const f in okBeat)if(o[f]!=null){const v=okBeat[f](o[f]);if(v!=null)q[f]=v}return q});
+  if(beatsTake(sid).length&&!await confirmDlg('Replace the beats?','The time signatures and beats here now will be replaced by the file.','Replace'))return;
+  const n=beatsPut(sid,L,true);mapOf(sid).beats=true;S.undo=S.undo.filter(h=>!(h.map&&h.sid===sid));S.redo=S.redo.filter(h=>!(h.map&&h.sid===sid));saveMap(sid);refreshMap();const q=beatQs(sid).length;flashMsg(n?`Beats in ${n} measures${q?`, ${q} to check`:''}`:'No measures match this file')}
+function beatSide(sid){const m=mapOf(sid),Z=strips(sid),M=meters(sid),N=numbering(sid);let sg=null;const T=[];Z.forEach((z,k)=>{const o=M[k],first=z.seg!==sg&&z.num<=1;sg=z.seg;if(o?o.at===k:first)T.push([k,z,o])});
+  return`<h4>Beats</h4><div class="rule"><span>Beats</span><select data-bshow><option value="">Hidden</option><option value="1"${m.beats?' selected':''}>Shown</option></select></div><div class="row" style="flex-wrap:wrap"><button data-mm="beat" class="${S.tool==='beat'?'pri':''}" data-tip="Edit beats: drag a beat to move it. Click a measure to set its time signature or its number of beats">${S.tool==='beat'?'Done':'Edit beats'}</button><button data-mm="open" data-tip="Beats that Claude read from the score">Open beats file</button></div>`
+    +T.map(([k,z,o])=>`<div class="nl" data-bts="${k}" tabindex="0"><div class="h"><b${o?'':' class="mute"'}>${o?esc(o.s):'No time signature'}</b><span class="pg">p. ${z.page}, m. ${z.num}</span></div>${o?`<div class="t small mute">${num2(o.n)} beats</div>`:''}</div>`).join('')}
+$('#sidebody').addEventListener('click',e=>{const b=e.target.closest('[data-bts]');if(!b||!S.score)return;const k=+b.dataset.bts;if(innerWidth<=820)setSide(false);goBeat(k);beatDlg(k)});
 
 /* go to a measure */
 function goMeasure(sid,n,seg){
@@ -2074,15 +2194,16 @@ function readMapFile(j,pages){
       if(Number.isFinite(l.print))o.print=l.print;
       if(!('sets' in l)&&!('print' in l)&&Number.isFinite(l.first)&&l.first!==run)sets[1]=l.first;
       if(Object.keys(sets).length)o.sets=sets;
+      for(const f in okBeat)if(l[f]&&typeof l[f]==='object')for(const [k,v] of Object.entries(l[f]))if(+k>=1){const w=okBeat[f](v);if(w!=null)putKey(o,f,+k,w)}
       if(Array.isArray(l.flags)&&l.flags.length)o.flags=l.flags.map(f=>String(f).slice(0,120));if(Array.isArray(l.maybe)&&l.maybe.length&&l.maybe.every(q))o.maybe=l.maybe;
       if(l.fixed||j.checked)o.fixed=true;if(l.ok||j.checked)o.ok=true;lines.push(o);
       const n=lineCount(o);for(let k=1;k<=n;k++){if(sets[k]!=null)run=sets[k];else if(k===1&&o.print)run=o.print;run++}}
     if(lines.length)map.push({page,lines})}
   return{pages,show:'',map:map.sort((a,b)=>a.page-b.page),...(j.checked?{checked:true}:{})}}
 $('#mapfile').onchange=async e=>{const f=e.target.files&&e.target.files[0],s=S.score,d=s&&S.docs[s.id];if(!f||!d)return;
-  try{const m=readMapFile(JSON.parse(await f.text()),d.sizes.length),old=mapOf(s.id);
+  try{const j=JSON.parse(await f.text());if(j&&j.format==='score-annotator-beats')return await openBeats(s.id,j);const m=readMapFile(j,d.sizes.length),old=mapOf(s.id);
     if(old&&!await confirmDlg('Replace the measure map?','The barlines and numbers here now will be replaced by the file.','Replace'))return;
-    if(old)m.show=old.show;m.sizes=d.sizes;S.maps[s.id]=m;S.undo=S.undo.filter(h=>!(h.map&&h.sid===s.id));S.redo=S.redo.filter(h=>!(h.map&&h.sid===s.id));S.mapCur=null;saveMap(s.id);refreshMap();
+    if(old){m.show=old.show;if(old.beats)m.beats=true}m.sizes=d.sizes;S.maps[s.id]=m;S.undo=S.undo.filter(h=>!(h.map&&h.sid===s.id));S.redo=S.redo.filter(h=>!(h.map&&h.sid===s.id));S.mapCur=null;saveMap(s.id);refreshMap();
     flashMsg(`${numbering(s.id).lines.reduce((a,x)=>a+x.nums.length,0)} measures`)}
   catch(x){flashMsg('Could not open: '+(x instanceof SyntaxError?'this is not a measure map':x&&x.message||x))}};
 
@@ -2095,7 +2216,7 @@ function sideMeasures(){
   h+=`<p class="small mute" style="margin:0 0 8px">${tot} measures${m.checked?', checked by Claude':''}</p>`;
   h+=`<div class="rule"><span>Numbers</span><select data-mshow><option value="">Hidden</option><option value="line"${m.show==='line'?' selected':''}>Each line</option><option value="all"${m.show==='all'?' selected':''}>Every measure</option></select></div>`;
   h+=`<div class="row"><button data-mm="edit" class="${S.tool==='bar'?'pri':''}" data-tip="Edit barlines: click to add or remove a barline. Click a number to change it. Drag across a line the finder missed.">${S.tool==='bar'?'Done':'Edit barlines'}</button></div>`;
-  h+=`<h4>To check</h4>`+(q.length?q.map(e=>`<div class="nl" data-ml="${e.page}|${e.l}" tabindex="0"><div class="h"><b>Page ${e.page}, line ${e.l+1}</b><span class="pg">${e.nums.length?'m. '+e.nums[0]:''}</span></div><div class="t small mute">${esc(whyText(e))}</div></div>`).join(''):'<p class="empty-side small">Nothing left to check.</p>');
+  h+=beatSide(s.id)+`<h4>To check</h4>`+(q.length?q.map(e=>`<div class="nl" data-ml="${e.page}|${e.l}" tabindex="0"><div class="h"><b>Page ${e.page}, line ${e.l+1}</b><span class="pg">${e.nums.length?'m. '+e.nums[0]:''}</span></div><div class="t small mute">${esc(whyText(e))}</div></div>`).join(''):'<p class="empty-side small">Nothing left to check.</p>');
   const seen={},IL=[];N.lines.forEach((e,row)=>{const n=(e.line.rows||[]).length;if(!n)return;const nm=namesFor(s.id,row);if(e.line.names||!nm&&!seen[n])IL.push({e,row,n,nm:e.line.names});seen[n]=1});
   h+='<h4>Instruments</h4>'+(IL.length?IL.map(q=>`<div class="nl" data-mnm="${q.row}" tabindex="0"><div class="h"><b>${q.n} ${q.n===1?'staff':'staves'}</b><span class="pg">p. ${q.e.page}, line ${q.e.l+1}</span></div><div class="t small mute">${q.nm?esc(short([...new Set(q.nm.filter(Boolean))].join(', '),90)):'Not named'}</div></div>`).join(''):`<div class="row"><button data-mnm="${Math.max(0,N.lines.findIndex(e=>e.page>=S.curPage))}">Name staves</button></div>`);
   const o=S.proj.scores.filter(x=>x.id!==s.id&&mapOf(x.id));if(o.length)h+='<h4>Same measure in</h4>'+o.map(x=>`<div class="row"><button data-msame="${esc(x.id)}">${esc(x.name)}</button></div>`).join('');
@@ -2109,10 +2230,12 @@ $('#sidebody').addEventListener('click',async e=>{
   if(k==='stop'){if(S.finding)S.finding.stop=true;b.disabled=true;return}
   if(k==='open'){const f=$('#mapfile');f.value='';return f.click()}
   if(k==='edit'){if(innerWidth<=820)setSide(false);return setTool(S.tool==='bar'?'sel':'bar')}
+  if(k==='beat'){if(innerWidth<=820)setSide(false);return setTool(S.tool==='beat'?'sel':'beat')}
   if(k==='save'){if(!await downloadFile(fileBase(s.name)+'.measures.json',new TextEncoder().encode(JSON.stringify(mapFile(s.id))),'application/json'))flashMsg('The download did not start');return}
   if(k==='del'){if(!await confirmDlg('Remove the measure map?','The barlines, numbers and fixes for this PDF will be removed.','Remove'))return;
-    delete S.maps[s.id];S.undo=S.undo.filter(h=>!(h.map&&h.sid===s.id));S.redo=S.redo.filter(h=>!(h.map&&h.sid===s.id));S.mapCur=null;saveMap(s.id);if(S.tool==='bar')setTool('sel');refreshMap()}});
-$('#sidebody').addEventListener('change',e=>{if(e.target.hasAttribute('data-mshow')&&S.score){const m=mapOf(S.score.id);if(m){m.show=e.target.value;saveMap(S.score.id);redrawAll()}}});
+    delete S.maps[s.id];S.undo=S.undo.filter(h=>!(h.map&&h.sid===s.id));S.redo=S.redo.filter(h=>!(h.map&&h.sid===s.id));S.mapCur=null;saveMap(s.id);if(S.tool==='bar'||S.tool==='beat')setTool('sel');refreshMap()}});
+$('#sidebody').addEventListener('change',e=>{if(e.target.hasAttribute('data-mshow')&&S.score){const m=mapOf(S.score.id);if(m){m.show=e.target.value;saveMap(S.score.id);redrawAll()}}
+  else if(e.target.hasAttribute('data-bshow')&&S.score){const m=mapOf(S.score.id);if(m){if(e.target.value)m.beats=true;else delete m.beats;saveMap(S.score.id);redrawAll()}}});
 
 /* ---------- select measures, then mark ---------- */
 /* S.bsel={a,b,pid}: first and last measure, counted through the whole PDF, and the passage they belong to.
@@ -2122,7 +2245,7 @@ S.bsel=null;
 const mapped=()=>S.score&&S.docs[S.score.id]&&mapOf(S.score.id);
 function strips(sid){const N=numbering(sid);if(N.strips)return N.strips;const out=[];
   N.lines.forEach((e,row)=>{const l=e.line,xs=[l.left,...l.bars,...(l.tail?[l.right]:[])],neg=Math.min(0,l.adj||0),top=Math.min(l.left[1],l.right[1]),bot=Math.max(l.left[3],l.right[3]),n=e.nums;if(!n.length)return;
-    for(let r=0;r<xs.length-1;r++){const k=r+neg,q=Math.max(0,Math.min(k,n.length-1));out.push({page:e.page,row,x0:(xs[r][0]+xs[r][2])/2,x1:(xs[r+1][0]+xs[r+1][2])/2,top,bot,num:k<0?n[0]+k:n[q],seg:e.segs[q]})}});
+    for(let r=0;r<xs.length-1;r++){const k=r+neg,q=Math.max(0,Math.min(k,n.length-1));out.push({page:e.page,row,r,x0:(xs[r][0]+xs[r][2])/2,x1:(xs[r+1][0]+xs[r+1][2])/2,top,bot,num:k<0?n[0]+k:n[q],seg:e.segs[q]})}});
   return N.strips=out}
 /* measure under a point (shares of the page); near: how far above or below a line still counts */
 function stripAt(sid,page,x,y,near=1){const Z=strips(sid);let row=-1,bd=near;
@@ -2282,6 +2405,7 @@ const cmpOpen=()=>!$('#cmp').hidden;
 try{S.cmpPref=JSON.parse(localStorage.getItem('sa_cmp')||'{}')}catch(e){S.cmpPref={}}
 function cmpSet(){if(C.kind==='g')return themePlaces(groupFeats(C.c));if(C.kind==='s')return allSecs().filter(s=>s.key===C.c).map(secPlace);
   if(C.kind==='x')return C.items.map(i=>{if(i.id){const s=secList(i.sid).find(s=>s.id===i.id);return s&&secPlace(s)}const M=areaList(i.sid).filter(o=>i.fs.includes(o.f)&&o.v.a<=i.b&&o.v.b>=i.a);return M.length?{...placeOf(i.sid,i.key,i.a,i.b,M),name:i.name}:null}).filter(Boolean);
+  if(C.kind==='r'){const F=featList(),f=F.find(f=>f.id===C.c),P=placesAll();return f?[f,...fxRel(f,F)].flatMap(q=>fxPlaces(q,P).filter(g=>g.area).map(g=>({...g,name:q.name}))):[]}
   return(placesAll(C.c)[C.c]||[]).filter(g=>g.area)}
 async function openCompare(c,pick,kind='c',items){if(kind==='c'){const f=featBy(c);if(!f)return;c=f.of||f.id}if(!C||C.c!==c||C.kind!==kind||kind==='x'||C.p!==S.proj.id)C={p:S.proj.id,kind,c,items,sid:'',only:false,pick:new Set(),shift:{},all:false,stack:false,chg:false,tag:'',marks:true,z:1,...S.cmpPref};if(pick)C.pick.add(pick);
   $('#cmpback').hidden=true;S.sel=null;S.more=[];$('#cmp').hidden=false;$('#cmpb').scrollTo(0,0);cmpHead();$('#cmpb').innerHTML='<p class="mute" style="padding:0 18px">Opening…</p>';
@@ -2289,7 +2413,7 @@ async function openCompare(c,pick,kind='c',items){if(kind==='c'){const f=featBy(
   const pages={};for(const g of cmpSet())if(g.v)(pages[g.sid]=pages[g.sid]||[]).push(...pagesOf(g.sid,g.v.a,g.v.b));
   await Promise.all(Object.keys(pages).map(id=>ensureRows(id,pages[id])));if(C===me&&cmpOpen()&&S.proj===proj)drawCompare()}
 function closeCompare(back){cmpStop();$('#cmp').hidden=true;syncRec();$('#cmpb').innerHTML='';if(cmpIO)cmpIO.disconnect();cmpSeq++;const b=$('#cmpback');b.hidden=!back;if(back)b.firstElementChild.textContent='‹ Compare '+cmpName();else redrawAll()}
-const cmpName=()=>{if(C.kind==='g'){const g=(S.proj.groups||[]).find(g=>g.id===C.c);return g?g.name:'theme'}if(C.kind==='s'){const q=secNames().find(q=>q.key===C.c);return q?q.name:'sections'}if(C.kind==='x')return C.items.length+' passages';const f=featBy(C.c);return f?f.name:'feature'};
+const cmpName=()=>{if(C.kind==='g'){const g=(S.proj.groups||[]).find(g=>g.id===C.c);return g?g.name:'theme'}if(C.kind==='s'){const q=secNames().find(q=>q.key===C.c);return q?q.name:'sections'}if(C.kind==='x')return C.items.length+' passages';if(C.kind==='r'){const F=featList(),f=F.find(f=>f.id===C.c);return f?[f,...fxRel(f,F)].map(q=>q.name).join(' and '):'features'}const f=featBy(C.c);return f?f.name:'feature'};
 /* show only the places with one change */
 function cmpTagPick(L){const n={};let no=0;for(const g of L){const T=placeTags(g);if(!T.length)no++;for(const t of T)n[t]=(n[t]||0)+1}const K=Object.keys(n).sort((a,b)=>(a==='?')-(b==='?')||n[b]-n[a]);if(C.tag&&!(C.tag==='-'?no:n[C.tag]))C.tag='';if(!K.length)return'';
   return`<select data-ctag aria-label="Change"><option value="">All places</option>${K.map(t=>`<option value="${esc(t)}"${C.tag===t?' selected':''}>${esc(t==='?'?'Unsure':t)} (${n[t]})</option>`).join('')}${no?`<option value="-"${C.tag==='-'?' selected':''}>Unchanged (${no})</option>`:''}</select>`}
@@ -2297,15 +2421,15 @@ const placeTags=g=>g.tg||(C.kind==='g'?(ix=>[...new Set(g.list.filter(o=>AREA[o.
 function cmpHead(){C.ix=null;const P=placesAll(),n=c=>(P[c]||[]).filter(g=>g.area).length,L=C.L=cmpSet(),ids=[...new Set(L.map(g=>g.sid))];if(C.sid&&!ids.includes(C.sid))C.sid='';for(const k of C.pick)if(!L.some(g=>g.key===k))C.pick.delete(k);if(!C.pick.size)C.only=false;
   const on=(k,t,tip)=>`<label class="ck" data-tip="${tip}"><input type="checkbox" data-cset="${k}"${C[k]?' checked':''}>${t}</label>`;
   const G=(S.proj.groups||[]).filter(g=>groupFeats(g.id).some(n)),FL=featList().filter(f=>n(f.id)),Q=secNames().filter(q=>q.n>1||C.kind==='s'&&q.key===C.c),kb=(k,t,ok)=>`<button data-ck="${k}" class="${C.kind===k?'on':''}"${ok?'':' disabled'}>${t}</button>`;
-  const pick=C.kind==='c'?null:C.kind==='x'?'':`<select data-cwhat aria-label="${C.kind==='g'?'Theme':'Section'}">${(C.kind==='g'?G.map(g=>[g.id,g.name]):Q.map(q=>[q.key,`${q.name} (${q.n})`])).map(([v,t])=>`<option value="${esc(v)}"${v===C.c?' selected':''}>${esc(t)}</option>`).join('')}</select>`;
-  $('#cmph').innerHTML=`<b>${esc(cmpName())}</b><span class="fa">${kb('c','Motif',FL.length)}${kb('g','Theme',G.length)}${kb('s','Section',Q.length)}</span>${pick??`<span class="cs">${FL.map(f=>`<button class="sw${f.id===C.c?' on':''}${f.shape&&f.shape!=='fill'?' swo':''}" data-cmpc="${esc(f.id)}" style="${f.shape&&f.shape!=='fill'?'border-color':'background'}:${esc(f.c)}" data-tip="${esc(f.name.replace(/:/g,''))}: ${n(f.id)} ${n(f.id)===1?'passage':'passages'}" aria-label="${esc(f.name)}"></button>`).join('')}</span>`}`
+  const pick=C.kind==='c'?null:C.kind==='x'||C.kind==='r'?'':`<select data-cwhat aria-label="${C.kind==='g'?'Group':'Section'}">${(C.kind==='g'?G.map(g=>[g.id,g.name]):Q.map(q=>[q.key,`${q.name} (${q.n})`])).map(([v,t])=>`<option value="${esc(v)}"${v===C.c?' selected':''}>${esc(t)}</option>`).join('')}</select>`;
+  $('#cmph').innerHTML=`<b>${esc(cmpName())}</b><span class="fa">${kb('c','Motif',FL.length)}${kb('g','Group',G.length)}${kb('s','Section',Q.length)}</span>${pick??`<span class="cs">${FL.map(f=>`<button class="sw${f.id===C.c?' on':''}${f.shape&&f.shape!=='fill'?' swo':''}" data-cmpc="${esc(f.id)}" style="${f.shape&&f.shape!=='fill'?'border-color':'background'}:${esc(f.c)}" data-tip="${esc(f.name.replace(/:/g,''))}: ${n(f.id)} ${n(f.id)===1?'passage':'passages'}" aria-label="${esc(f.name)}"></button>`).join('')}</span>`}`
     +(ids.length>1?`<select data-csid aria-label="PDF"><option value="">All PDFs</option>${ids.map(i=>`<option value="${esc(i)}"${C.sid===i?' selected':''}>${esc(S.proj.scores.find(s=>s.id===i).name)}</option>`).join('')}</select>`:'')
     +`<select data-call aria-label="Staves"><option value="">Marked staves</option><option value="1"${C.all?' selected':''}>All staves</option></select>`
     +(L.length>1?(C.kind==='c'||C.kind==='g'?on('chg','Changes','Changes: the original on top, then every place in score order with what is different about it'):'')+on('stack','Stack','Stack: four measures of each passage, one under the other'):'')+on('marks','Marks','Marks: show your marks on the music')
     +cmpTagPick(L)+(cmpPlayable().length>1?'<button data-cplay data-tip="Play all: hear these passages one after another">Play all</button>':'')+`<span class="czz"><button class="tb" data-cz="-1" aria-label="Smaller">−</button><button class="tb" data-cz="1" aria-label="Larger">+</button></span>`
     +(C.pick.size?`<button data-conly>${C.only?'Show all '+L.length:'Show ticked ('+C.pick.size+')'}</button>`:'')+`<button class="ghost" data-cx data-tip="Close" data-key="Esc" aria-label="Close">✕</button>`}
 /* the key and the section a measure falls in, from numerals and section marks */
-function cmpPlaces(sid){const K=[],Q=[],N=[];if(!mapOf(sid))return{K,Q,N};const pre=pk(sid,'');for(const [k,arr] of Object.entries(S.pages))if(k.startsWith(pre))for(const m of arr){const pg=+k.slice(pre.length);if(m.type==='rn'){const v=coverOf(sid,[{page:pg,m}]),k=lastKey(m.text);if(v){N.push({a:v.a,x:m.x,k,n:String(m.text).split(/[:=]/).pop().trim()});if(k)K.push({a:v.a,x:m.x,k,t:keyName(k)})}}else if(m.type==='sec'&&m.label){const v=secSpan(sid,pg,m);if(v&&!m.ls)Q.push({a:v.a,b:v.b,lv:m.level??1,t:m.label})}}
+function cmpPlaces(sid){const K=[],Q=[],N=[];if(!mapOf(sid))return{K,Q,N};const pre=pk(sid,'');for(const [k,arr] of Object.entries(S.pages))if(k.startsWith(pre))for(const m of arr){const pg=+k.slice(pre.length);if(m.type==='rn'){const v=coverOf(sid,[{page:pg,m}]),k=lastKey(m.text);if(v){N.push({a:v.a,x:m.x,k,n:String(m.text).split(/[:=]/).pop().trim()});if(k)K.push({a:v.a,x:m.x,k,t:keyName(k)})}}else if(m.type==='sec'&&m.label){const v=secSpan(sid,pg,m);if(v&&!m.ls)Q.push({a:v.a,b:v.b,lv:atOf(m),t:m.label})}}
   K.sort((a,b)=>a.a-b.a||a.x-b.x);N.sort((a,b)=>a.a-b.a||a.x-b.x);
   /* a capital letter is often written for minor too: the tonics up to the next key decide */
   for(const q of K)if(q.k[0]===q.k[0].toUpperCase()){let i=N.findIndex(n=>n.k===q.k&&n.a===q.a&&n.x===q.x),d=0;for(let j=i;j<N.length&&(j===i||!N[j].k);j++){const w=/^(I|i)(?![IVivx])/.exec(N[j].n);if(w)d+=w[1]==='i'?1:-1}if(d>0)q.t=q.t.replace(/major$/,'minor')}
@@ -2527,7 +2651,7 @@ function pastePassage(){const q=S.clip.psg;if(!mapped()){flashMsg('Find measures
 /* ---------- recordings ---------- */
 /* p.recs=[{id,sid,name,ref,size,type,dur,taps}]. A tap is {t,p,x,y,n,j}: seconds into the recording, then the page and a point inside
    the measure (shares of the page), so taps stay put when barlines are fixed. n = how many measures the tap was meant to cover, j = you
-   clicked this measure while tapping, so the players jumped here. Taps are kept in the order they are heard. */
+   clicked this measure while tapping, so the players jumped here. bt = beats moved by hand. Taps are kept in the order they are heard. */
 const A=new Audio();A.preload='auto';for(const k of['preservesPitch','webkitPreservesPitch','mozPreservesPitch'])if(k in A)A[k]=true;
 const R={id:null,url:null,state:'off',at:0,from:0,follow:true,tap:null,row:null,pass:null,ctx:null,gain:null,seq:0,rate:1,missing:false,raw:null,seg:null,loop:false,queue:null,loading:null};
 const V={pps:0,t0:0,w:800,h:104,pan:false,sel:-1,key:null,drag:null,peaks:{}};
@@ -2550,6 +2674,14 @@ function tapLine(r){
     const step=b?(e-a.t)/c:Math.min((e-a.t)/c,out.length?out[out.length-1].e-out[out.length-1].t:2);
     for(let m=0;m<c;m++)out.push({t:a.t+step*m,e:m===c-1?e:a.t+step*(m+1),k:a.k+m,i:a.i,m})});
   tlc[r.id]={Z,taps:r.taps,dur:r.dur,out};return out}
+/* when the beats of line i are heard: {b,q,t}. They divide the measure evenly, between the ones you moved: tap.bt = [[q,share of the measure's time]] */
+function beatTimes(r,i,L=tapLine(r)){const e=L[i],M=e&&meters(r.sid)[e.k];if(!M)return[];if(e.bz&&e.bz.M===M)return e.bz.v;const len=e.e-e.t,p=L[i-1],pm=p&&meters(r.sid)[p.k];let end=len;
+  /* the last chord rings on: its beats keep the tempo before it */
+  if(!L[i+1]&&pm&&pm.f>0)end=Math.min(len,(p.e-p.t)*(M.f*M.n)/(pm.f*pm.n));
+  const A=[[0,0]];if(!e.m)for(const a of[...((r.taps[e.i]||{}).bt||[])].sort((x,y)=>x[0]-y[0]))if(a[1]>A[A.length-1][1]&&a[1]<1&&a[0]>0&&a[0]<1)A.push(a);const z=A[A.length-1];A.push([1,Math.max(end/len,z[1]+.01)]);
+  const v=beatsOf(r.sid,e.k).map(o=>{let j=0;while(j<A.length-2&&A[j+1][0]<=o.q+1e-6)j++;const [u,w]=[A[j],A[j+1]];return{b:o.b,q:o.q,t:e.t+len*(u[1]+(w[1]-u[1])*(o.q-u[0])/(w[0]-u[0]))}});e.bz={M,v};return v}
+/* the beat sounding at t in the PDF on screen: {b,x} */
+function beatNow(r,sid,e,t){if(!e||e.h!==e.hz)return null;const B=beatTimes(r,e.h??tapLine(r).indexOf(e));let g=null;for(const o of B)if(o.t<=t+1e-3)g=o;if(!g)return null;const o=beatsOf(sid,e.k).find(q=>q.b===g.b);return{b:g.b,x:o?o.x:null}}
 /* the stretches of a PDF where the numbers run on, usually its movements: {a,b,n,last}, n = the number in its Movement mark, 0 without one */
 function recParts(sid){const Z=strips(sid),P=[];Z.forEach((z,k)=>{const q=P[P.length-1];if(!q||Z[k-1].seg!==z.seg)P.push({a:k,b:k,n:0,last:z.num});else{q.b=k;q.last=Math.max(q.last,z.num)}});
   for(const o of allMarks('sec'))if(o.sid===sid&&(o.m.level??1)===0){const v=secSpan(sid,o.page,o.m),q=v&&P.find(x=>v.a>=x.a&&v.a<=x.b);if(q&&!q.n)q.n=nbNorm(o.m.label||'').split(' ').map(nbNum).find(Boolean)||0}return P}
@@ -2674,7 +2806,7 @@ function renderRec(){const el=$('#rec');if(el.hidden||!S.score)return;const sid=
   if(!r){el.innerHTML='<button data-ra="add">Add recording</button>'+(!others.length?'':!mapOf(sid)?`<button data-ra="meas" data-tip="Find measures: this PDF can then follow a recording from another one">Find measures</button>`:`<select data-rr aria-label="Follow another PDF's recording"><option value="">Follow…</option>${others.map(x=>`<option value="${esc(x.id)}">${nm(x)}</option>`).join('')}</select>`);return}
   if(T)el.innerHTML=`<button class="pri tapb" data-ra="tap"></button><span class="nx"></span><button data-ra="back" data-tip="Take back the last tap" data-key="Backspace">Take back</button>${T.over?'':`<label class="small mute" for="revery">Tap every</label>`}<select id="revery"${T.over?' hidden':''} data-rn data-tip="Tap every: use 2, 4 or 8 measures only where the meter and tempo hold. Go back to 1 before a repeat">${[1,2,4,8].map(n=>`<option value="${n}"${T.every===n?' selected':''}>${n===1?'measure':n+' measures'}</option>`).join('')}</select>${sp}<span class="tm"></span><button data-ra="done" data-key="Esc" data-tip="Stop tapping">Done</button>`;
   else{const n=(r.taps||[]).length;
-    el.innerHTML=(R.missing?`<button data-ra="find" data-tip="This recording is not stored on this device: choose the same file again">Choose file</button>`:`<button class="tb" data-ra="play" data-key="Space"></button><input type="range" min="0" max="${r.dur||0}" step=".01" aria-label="Position"><span class="tm"></span>`)
+    el.innerHTML=(R.missing?`<button data-ra="find" data-tip="This recording is not stored on this device: choose the same file again">Choose file</button>`:`<button class="tb" data-ra="play" data-key="Space"></button><input type="range" min="0" max="${r.dur||0}" step=".01" aria-label="Position"><span class="tm"></span><span class="mb" hidden></span>`)
     +`<span class="sg" hidden></span><span class="ps" hidden></span><button data-ra="follow" hidden data-tip="Follow the music again">Follow</button>${sp}`
     +(R.missing?'':`<button data-ra="sync"${n?'':' class="pri"'} data-tip="${n?'Tap over: while the music plays, your taps replace the old ones. The rest stays':'Tap along with the recording to sync it to the score'}">Tap</button><button class="tb${waveOn()?' on':''}" data-ra="wave" aria-pressed="${waveOn()}" aria-label="Waveform" data-tip="Waveform: drag a line to move a measure"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></button>`)
     +`<select data-rr aria-label="Recording">${L.map(x=>`<option value="${esc(x.id)}"${x===r?' selected':''}>${nm(x)}</option>`).join('')}${others.length?`<optgroup label="Follow">${others.map(x=>`<option value="${esc(x.id)}">${nm(x)}</option>`).join('')}</optgroup>`:''}${L.some(x=>x.sid!==sid)?`<option value="-">${recsOf(sid).length?'Only this PDF’s own':'None'}</option>`:''}<option value="+">Add recording…</option></select><button class="ghost" data-ra="edit" title="Recording settings" aria-label="Recording settings">⋯</button>`}
@@ -2707,17 +2839,20 @@ $('#rec').addEventListener('input',e=>{if(e.target.type==='range'){R.drag=true;R
 function putBox(cls,sid,k){let el=document.querySelector('#pages .'+cls);const z=k!=null&&S.score&&S.score.id===sid?strips(sid)[k]:null,pg=z&&pageEl(z.page);if(!pg){if(el)el.remove();return}
   if(!el){el=document.createElement('div');el.className=cls}if(el.parentNode!==pg)pg.appendChild(el);const key=k+'|'+z.x0+'|'+z.x1+'|'+z.top+'|'+z.bot;if(el.dataset.k===key)return;el.dataset.k=key;
   const p=.006;el.style.cssText=`left:${z.x0*100}%;width:${(z.x1-z.x0)*100}%;top:${(z.top-p)*100}%;height:${(z.bot-z.top+p*2)*100}%`}
+function putBeat(sid,k,x){let el=document.querySelector('#pages .beatl');const z=x!=null&&S.score&&S.score.id===sid?strips(sid)[k]:null,pg=z&&pageEl(z.page);if(!pg){if(el)el.remove();return}if(!el){el=document.createElement('div');el.className='beatl'}if(el.parentNode!==pg)pg.appendChild(el);
+  const key=k+'|'+x;if(el.dataset.k===key)return;el.dataset.k=key;el.style.left=x*100+'%';el.style.top=(z.top-.006)*100+'%';el.style.height=(z.bot-z.top+.012)*100+'%'}
 function bringIn(sid,k){const z=strips(sid)[k],el=z&&pageEl(z.page);if(!el)return;const h=el.offsetHeight,t=el.offsetTop+z.top*h,b=el.offsetTop+z.bot*h,vt=viewer.scrollTop,vh=viewer.clientHeight,o={};
   if(t<vt+8||b>vt+vh-8||t>vt+vh*.6)o.top=Math.max(0,t-Math.min(64,Math.max(12,(vh-(b-t))/2)));
   const w=el.offsetWidth,l=el.offsetLeft+z.x0*w,q=el.offsetLeft+z.x1*w,vl=viewer.scrollLeft,vw=viewer.clientWidth;if(l<vl||q>vl+vw)o.left=Math.max(0,l-40);
   if('top'in o&&Math.abs(o.top-vt)<2)delete o.top;if('top'in o||'left'in o)viewer.scrollTo({top:o.top??vt,left:o.left??vl,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 /* the measure on screen for line i of the waveform */
 function viewK(r,i){const e=timeline(r)[i];if(!e)return null;const k=S.score.id===r.sid?e.k:recMatch(r.sid,S.score.id).to[e.k];return k>=0?k:null}
-function paintRec(){const r=recNow();if(!r||!recOpen()||!recHere(r)){putBox('play');putBox('nextm');paintDone();return}
+function paintRec(){const r=recNow();if(!r||!recOpen()||!recHere(r)){putBox('play');putBox('nextm');putBeat();paintDone();return}
   const T=R.tap,on=R.state==='play';let t=on||T&&T.on?heard():R.at;if(on&&!T&&(t<R.from||R.moving))t=R.from;
   const vs=S.score.id,L=timeline(r,vs),g=eventAt(L,t),k=T?tapSpot(r,T,L,g,t):V.drag&&V.drag.i!=null?viewK(r,V.drag.i):g>=0?L[g].k:null;
   const cue=T&&T.next!=null&&(T.j||!T.over&&(!r.taps.length||T.fresh||T.every>1));putBox('play',vs,T&&!T.on?null:k);putBox('nextm',r.sid,cue?T.next:null);
   if(T){const el=$('#rec .nx'),x=cue&&(T.j||T.fresh||!r.taps.length)?'Tap at '+mName(r.sid,T.next):!T.over&&T.next==null?'End of the score':k!=null?mName(r.sid,k):'';if(el&&el.textContent!==x)el.textContent=x;if(document.getElementsByClassName('done').length!==R.nDone)paintDone()}
+  const bn=!T&&g>=0&&!V.drag?beatNow(r,vs,L[g],t):null;putBeat(vs,k,bn&&(on||t>L[g].t+.01)?bn.x:null);const mb=$('#rec .mb');if(mb){const x=!T&&g>=0?mName(vs,L[g].k)+(bn?' · '+bn.b:''):'';mb.hidden=!x;if(mb.textContent!==x)mb.textContent=x}
   V.lit=T&&T.on?k:null;drawWave(r,timeline(r),t,on||T&&T.on);
   if(on&&!T&&R.follow&&k!=null){const z=strips(vs)[k],zoom=viewer.scrollWidth>viewer.clientWidth+4,key=z.row+(zoom?'|'+k:'');if(key!==R.row){R.row=key;bringIn(vs,k)}}
   if(R.pass&&!R.seg&&on&&k!=null&&k!==R.pass.k&&t>R.from+.3){R.pass=null;recButtons()}
@@ -2755,8 +2890,8 @@ addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-p
 function noteSpan(sid,page,m){const q=/^\D*(\d+)(?:\D+(\d+))?\D*$/.exec(m.measures||''),sz=sizesOf(sid);if(!q||!mapOf(sid))return null;const Z=strips(sid),c=sz&&sz[page-1]?stripAt(sid,page,m.x/sz[page-1][0],m.y/sz[page-1][1]):-1,sg=c>=0?Z[c].seg:0,a=c>=0&&Z[c].num===+q[1]?c:findNum(sid,+q[1],sg);if(a<0)return null;
   let b=a;if(q[2]&&+q[2]!==+q[1]){b=-1;for(let k=a;k<Z.length;k++)if(Z[k].num===+q[2]){b=k;break}if(b<0)return null}return{a,b}}
 /* a section runs to its last measure, or to the next section of its level or higher */
-function secPlay(sid,page,m){const v=secSpan(sid,page,m);if(!v||v.b!=null)return v;const Z=strips(sid),lv=m.level??1;let b=v.a;while(b+1<Z.length&&Z[b+1].seg===Z[v.a].seg)b++;
-  for(const o of allMarks('sec'))if(o.sid===sid&&o.m.id!==m.id&&!o.m.ls&&(o.m.level??1)<=lv){const w=secSpan(sid,o.page,o.m);if(w&&w.a>v.a&&w.a<=b)b=w.a-1}return{a:v.a,b}}
+function secPlay(sid,page,m){const v=secSpan(sid,page,m);if(!v||v.b!=null)return v;const Z=strips(sid),lv=atOf(m);let b=v.a;while(b+1<Z.length&&Z[b+1].seg===Z[v.a].seg)b++;
+  for(const o of allMarks('sec'))if(o.sid===sid&&o.m.id!==m.id&&!o.m.ls&&atOf(o.m)<=lv){const w=secSpan(sid,o.page,o.m);if(w&&w.a>v.a&&w.a<=b)b=w.a-1}return{a:v.a,b}}
 function markIcon(sid,page,m){if(!recsFor(sid).length||!mapOf(sid))return'';const v=m.type==='note'?noteSpan(sid,page,m):m.type==='sec'?secPlay(sid,page,m):coverOf(sid,[{page,m}]);return v?playIcon(sid,v.a,v.b):''}
 /* Compare: light the measure being heard */
 function cmpLit(){ftLit();const old=document.querySelector('#cmpb .cc.lit');let el=null;if(cmpOpen()&&R.seg&&R.state==='play'){const r=recNow(),L=timeline(r,R.seg.sid),g=eventAt(L,Math.max(R.from,heard())),row=g>=0&&L[g].k<=R.seg.b&&document.querySelector(`#cmpb [data-pl="${CSS.escape(R.seg.key)}"]`);if(row)el=document.querySelector(`#cmpb .cc[data-r="${row.closest('.cr').dataset.r}"][data-k="${L[g].k-R.seg.a}"]`)}
@@ -2768,7 +2903,7 @@ function cmpStop(){if(!R.id)return;R.queue=null;++playSeq;stopSound(.3);dropSeg(
 let fixT=0;
 function tapsChanged(){ftSoon();renderSideSoon();clearTimeout(fixT);fixT=setTimeout(()=>{if(S.score&&S.docs[S.score.id])renderInsp()},130)}
 /* a new selection on the page shows its line in the waveform */
-function recSel(){const r=recNow(),v=S.bsel;if(!r||R.tap||!v||!recHere(r)){if(V.key){V.key=null;paintRec()}return}const key=r.id+'|'+v.a;if(V.key===key)return paintRec();V.key=key;
+function recSel(){const r=recNow(),v=S.bsel;if(!r||R.tap||!v||!recHere(r)){if(V.key){V.key=null;paintRec()}return}const key=r.id+'|'+v.a;if(V.key===key)return paintRec();V.key=key;V.bt=null;
   const L=timeline(r),t=R.at,a=S.score.id===r.sid?v.a:recMatch(r.sid,S.score.id).first[v.a];let j=-1;L.forEach((e,i)=>{if(viewK(r,i)===a&&(j<0||Math.abs(e.t-t)<Math.abs(L[j].t-t)))j=i});V.sel=j;if(j>=0&&R.state!=='play'){V.pan=true;V.t0=L[j].t-V.w/V.pps*.4}paintRec()}
 const tapPoint=z=>{const w=z.x1-z.x0,q=v=>Math.round(v*1e5)/1e5;return{p:z.page,x:q(z.x0+Math.min(w*.3,.02)),y:q((z.top+z.bot)/2)}};
 /* give measures i0 to i1 (places in the timeline) a tap each: {taps,lo,hi} with lo and hi their places in the new list */
@@ -2781,7 +2916,7 @@ function shiftAll(d){const r=recNow(),n=r&&r.taps.length;if(!n)return;d=Math.max
 const roomFor=(r,L,i)=>[i>0?L[i-1].t+.05:0,(i<L.length-1?L[i+1].t:r.dur||1e9)-.05];
 function moveLine(i,t,tag){const r=recNow(),L=timeline(r);if(!L[i])return;const [a,b]=roomFor(r,L,i);t=ms3(Math.min(b,Math.max(a,t)));if(Math.abs(t-L[i].t)<.0015)return;
   const o=ownTaps(r,i,i),on=R.state==='play'&&!probing();putTaps(r,o.taps.map((x,q)=>q===o.lo?{...x,t}:x),tag);V.sel=i;V.pan=!on;if(!on)R.seg={probe:true,t,e:Math.min(t+1.2,r.dur||1e9)};R.follow=on&&R.follow;playFrom(t);V.pan=!on}
-function dropLine(i){const r=recNow(),e=timeline(r)[i];if(!e||e.m)return;putTaps(r,r.taps.filter((_,q)=>q!==e.i));V.sel=-1;paintRec()}
+function dropLine(i){const r=recNow(),e=timeline(r)[i];if(!e||e.m)return;putTaps(r,r.taps.filter((_,q)=>q!==e.i));V.sel=-1;V.bt=null;paintRec()}
 
 /* the waveform. V: pps = pixels a second, t0 = the time at the left edge, pan = moved by hand, sel = the chosen line */
 const waveOn=()=>lsGet('sa_wave')!=='0';
@@ -2810,7 +2945,7 @@ async function loadPeaks(r){const st=WV.querySelector('.st'),say=()=>{const q=V.
   me.busy=false;say();paintRec()}
 function drawWave(r,L,t,on){if(!WV.isConnected||WV.parentNode.hidden)return;const w=WV.clientWidth,h=WV.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);if(!w)return;
   if(wc.width!==Math.round(w*dpr)||wc.height!==Math.round(h*dpr)){wc.width=Math.round(w*dpr);wc.height=Math.round(h*dpr)}
-  if(V.id!==r.id){V.id=r.id;V.pps=0;V.sel=-1;V.pan=V.many=V.set=false;V.key=null;V.t0=0}
+  if(V.id!==r.id){V.id=r.id;V.bt=null;V.pps=0;V.sel=-1;V.pan=V.many=V.set=false;V.key=null;V.t0=0}
   if(!V.pps||!V.set&&L.length>3&&!V.many){const n=L.length;V.many=n>3;const len=n>3?(L[n-1].t-L[0].t)/(n-1):2;V.pps=Math.min(260,Math.max(18,w/(len*(w<600?4:7))))}
   V.w=w;V.h=h;const W=w/V.pps,D=V.drag;if(!D&&!V.pan){if(on)V.t0=t-W*.3;else if(t<V.t0||t>V.t0+W*.95)V.t0=t-W*.3}
   V.t0=Math.max(-.02*W,Math.min(V.t0,Math.max(0,(r.dur||0)-W*.5)));
@@ -2819,20 +2954,30 @@ function drawWave(r,L,t,on){if(!WV.isConnected||WV.parentNode.hidden)return;cons
   const q=V.peaks[r.id],pk=q&&q.pk;c.fillStyle=cs.color;if(pk){c.globalAlpha=.6;const s0=Math.floor(V.t0*V.pps/3);for(let n=s0;n<=s0+w/3+1;n++){const a=n*3/V.pps,b=(n+1)*3/V.pps;let m=0;for(let i=Math.max(0,Math.floor(a*PK));i<Math.max(Math.floor(b*PK),Math.floor(a*PK)+1)&&i<pk.length;i++)if(pk[i]>m)m=pk[i];const y=Math.max(.5,m/255*half);c.fillRect(X(a),mid-y,2,y*2)}c.globalAlpha=1}
   /* a line for each measure: solid where you tapped, thin where it was filled in */
   const Z=strips(r.sid);c.font='600 12px '+cs.fontFamily;c.textAlign='center';let last=-99,hot=null,li=-1;if(V.lit!=null)L.forEach((e,i)=>{if(e.k===V.lit&&(li<0||Math.abs(e.t-t)<Math.abs(L[li].t-t)))li=i});const line=(e,x,am)=>{c.fillStyle=am?'#f59300':cs.outlineColor;c.globalAlpha=e.m&&!am?.45:1;c.fillRect(x-(am?1.5:.75),top-2,am?3:1.5,h);const n=String(Z[e.k]?Z[e.k].num:''),bw=Math.max(22,c.measureText(n).width+10);if(am||x-last>bw+3){c.beginPath();if(c.roundRect)c.roundRect(x-bw/2,2,bw,18,5);else c.rect(x-bw/2,2,bw,18);c.fill();c.fillStyle=am?'#1c1d21':cs.backgroundColor;c.fillText(n,x,15.5);last=x}c.globalAlpha=1};
-  L.forEach((e,i)=>{const at=D&&D.i===i?D.t:e.t,x=X(at);if(x<-30||x>w+30)return;if(R.tap?i===li:i===V.sel){hot=[e,x];return}line(e,x,false)});if(hot)line(hot[0],hot[1],true);
+  const bh=V.bt&&V.bt.i<L.length?V.bt:null;c.font='500 11px '+cs.fontFamily;L.forEach((e,i)=>{if(e.e<V.t0||e.t>V.t0+W)return;const B=beatTimes(r,i,L);if(B.length<2||(e.e-e.t)*V.pps/B.length<9)return;for(const o of B){if(!o.q)continue;const on=D&&D.b?D.i===i&&D.b===o.b:!R.tap&&bh&&bh.i===i&&bh.b===o.b,x=X(on&&D&&D.b?D.t:o.t);c.fillStyle=on?'#f59300':cs.outlineColor;c.globalAlpha=on?1:.5;c.fillRect(x-(on?1.25:.5),top+(on?0:12),on?2.5:1,h);if((e.e-e.t)*V.pps/B.length>=24){c.globalAlpha=on?1:.8;c.fillText(o.b,x,on?top-4:top+8)}}});c.globalAlpha=1;c.font='600 12px '+cs.fontFamily;
+  L.forEach((e,i)=>{const at=D&&D.i===i&&!D.b?D.t:e.t,x=X(at);if(x<-30||x>w+30)return;if(R.tap?i===li:i===V.sel&&!bh){hot=[e,x];return}line(e,x,false)});if(hot)line(hot[0],hot[1],true);
   c.fillStyle=cs.color;c.fillRect(X(t)-1,0,2,h)}
 const wvLine=(x,tol)=>{const L=timeline(recNow());let j=-1,d=tol;L.forEach((e,i)=>{const v=Math.abs((e.t-V.t0)*V.pps-x);if(v<d||v===d&&i===V.sel){d=v;j=i}});return j};
-wc.addEventListener('pointerdown',e=>{const r=recNow();if(!r||e.button>0||V.drag)return;const x=e.offsetX,i=R.tap?-1:wvLine(x,e.pointerType==='touch'?18:8);wc.setPointerCapture(e.pointerId);V.drag={id:e.pointerId,x,x0:e.clientX,v0:V.t0,moved:false,i:i<0?null:i,t:i<0?0:timeline(r)[i].t};if(i>=0){V.sel=i;V.drag.from=V.drag.t;const k=viewK(r,i);if(k!=null)bringIn(S.score.id,k)}paintRec()});
-wc.addEventListener('pointermove',e=>{const D=V.drag,r=recNow();if(!r)return;if(!D){wc.style.cursor=!R.tap&&wvLine(e.offsetX,8)>=0?'ew-resize':'default';return}if(D.id!==e.pointerId)return;const dx=e.clientX-D.x0;if(Math.abs(dx)>2)D.moved=true;if(!D.moved)return;
-  if(D.i!=null){const L=timeline(r),[a,b]=roomFor(r,L,D.i);D.t=L[D.i]?Math.min(b,Math.max(a,D.from+dx/V.pps)):D.t}else{V.pan=true;V.t0=D.v0-dx/V.pps}paintRec()});
+/* the beat line at x, when they are far enough apart to pick one */
+const wvBeat=(x,tol)=>{const r=recNow(),L=timeline(r),t=V.t0+x/V.pps,i=eventAt(L,t+tol/V.pps);if(i<0)return null;const B=beatTimes(r,i,L);if(B.length<2||(L[i].e-L[i].t)*V.pps/B.length<9)return null;let g=null,d=tol;for(const o of B)if(o.q){const v=Math.abs((o.t-V.t0)*V.pps-x);if(v<d){d=v;g={i,b:o.b,t:o.t}}}return g};
+function beatRoom(r,i,b){const L=timeline(r),B=beatTimes(r,i,L),j=B.findIndex(o=>o.b===b);return[(j>0?B[j-1].t:L[i].t)+.03,(B[j+1]?B[j+1].t:L[i].e)-.03]}
+/* t null: back to even */
+function moveBeat(i,b,t,tag){const r=recNow(),L=timeline(r),e=L[i],o=e&&beatTimes(r,i,L).find(q=>q.b===b);if(!o)return;if(t!=null){const [lo,hi]=beatRoom(r,i,b);t=Math.min(hi,Math.max(lo,t));if(hi<lo||Math.abs(t-o.t)<.0015)return}
+  const w=ownTaps(r,i,i),old=e.m?[]:(r.taps[e.i].bt||[]),bt=old.filter(a=>Math.abs(a[0]-o.q)>1e-4);if(t!=null)bt.push([Math.round(o.q*1e5)/1e5,Math.round((t-e.t)/(e.e-e.t)*1e5)/1e5]);else if(bt.length===old.length)return;bt.sort((x,y)=>x[0]-y[0]);
+  putTaps(r,w.taps.map((x,q)=>{if(q!==w.lo)return x;const y={...x};if(bt.length)y.bt=bt;else delete y.bt;return y}),tag);V.sel=i;V.bt={i,b};const at=t??beatTimes(r,i).find(q=>q.b===b).t,on=R.state==='play'&&!probing();if(!on)R.seg={probe:true,t:at,e:Math.min(at+1.2,r.dur||1e9)};R.follow=on&&R.follow;playFrom(at);V.pan=!on}
+wc.addEventListener('pointerdown',e=>{const r=recNow();if(!r||e.button>0||V.drag)return;const x=e.offsetX,tol=e.pointerType==='touch'?18:8,i=R.tap?-1:wvLine(x,tol),bt=R.tap?null:wvBeat(x,tol);
+  if(bt&&(i<0||Math.abs((bt.t-V.t0)*V.pps-x)<Math.abs((timeline(r)[i].t-V.t0)*V.pps-x))){wc.setPointerCapture(e.pointerId);V.drag={id:e.pointerId,x,x0:e.clientX,v0:V.t0,moved:false,i:bt.i,b:bt.b,t:bt.t,from:bt.t};V.sel=bt.i;V.bt={i:bt.i,b:bt.b};const k=viewK(r,bt.i);if(k!=null)bringIn(S.score.id,k);return paintRec()}V.bt=null;wc.setPointerCapture(e.pointerId);V.drag={id:e.pointerId,x,x0:e.clientX,v0:V.t0,moved:false,i:i<0?null:i,t:i<0?0:timeline(r)[i].t};if(i>=0){V.sel=i;V.drag.from=V.drag.t;const k=viewK(r,i);if(k!=null)bringIn(S.score.id,k)}paintRec()});
+wc.addEventListener('pointermove',e=>{const D=V.drag,r=recNow();if(!r)return;if(!D){wc.style.cursor=!R.tap&&(wvLine(e.offsetX,8)>=0||wvBeat(e.offsetX,8))?'ew-resize':'default';return}if(D.id!==e.pointerId)return;const dx=e.clientX-D.x0;if(Math.abs(dx)>2)D.moved=true;if(!D.moved)return;
+  if(D.b){const [a,b]=beatRoom(r,D.i,D.b);D.t=Math.min(b,Math.max(a,D.from+dx/V.pps))}else if(D.i!=null){const L=timeline(r),[a,b]=roomFor(r,L,D.i);D.t=L[D.i]?Math.min(b,Math.max(a,D.from+dx/V.pps)):D.t}else{V.pan=true;V.t0=D.v0-dx/V.pps}paintRec()});
 const waveUp=e=>{const D=V.drag;if(!D||D.id!==e.pointerId)return;V.drag=null;const r=recNow();if(!r||e.type!=='pointerup')return paintRec();
-  if(D.i!=null){if(D.moved)moveLine(D.i,D.t);else if(R.state!=='play'||probing()){cutSound();dropSeg();R.at=R.from=D.t;A.currentTime=D.t}}
+  if(D.i!=null){if(D.moved)D.b?moveBeat(D.i,D.b,D.t):moveLine(D.i,D.t);else if(R.state!=='play'||probing()){cutSound();dropSeg();R.at=R.from=D.t;A.currentTime=D.t}}
   else if(!D.moved&&!R.tap)seekTo(Math.max(0,Math.min(r.dur||0,V.t0+D.x/V.pps)));paintRec()};
 wc.addEventListener('pointerup',waveUp);wc.addEventListener('pointercancel',waveUp);
 wc.addEventListener('wheel',e=>{e.preventDefault();if(e.ctrlKey||e.metaKey)return zoomWave(Math.exp(-e.deltaY/200),e.offsetX);V.pan=true;V.t0+=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/V.pps;paintRec()},{passive:false});
 function zoomWave(f,x=V.w*.4){const at=V.t0+x/V.pps;V.set=true;V.pps=Math.min(800,Math.max(4,V.pps*f));V.t0=at-x/V.pps;if(R.state!=='play')V.pan=true;paintRec()}
 WV.addEventListener('click',e=>{const b=e.target.closest('[data-wz]');if(b)zoomWave(b.dataset.wz>0?1.5:1/1.5)});
 wc.addEventListener('keydown',e=>{const r=recNow();if(!r||R.tap||e.ctrlKey||e.metaKey||e.altKey)return;const L=timeline(r),k=e.key;if(!L[V.sel]||!['ArrowLeft','ArrowRight','Delete','Backspace'].includes(k))return;e.preventDefault();e.stopPropagation();
+  if(V.bt){const o=beatTimes(r,V.bt.i,L).find(q=>q.b===V.bt.b);if(o)return moveBeat(V.bt.i,V.bt.b,k[0]==='A'?o.t+(k==='ArrowLeft'?-1:1)*(e.shiftKey?.05:.01):null,'beat'+V.bt.i+'|'+V.bt.b)}
   if(k[0]==='A')moveLine(V.sel,L[V.sel].t+(k==='ArrowLeft'?-1:1)*(e.shiftKey?.05:.01),'line'+V.sel);else dropLine(V.sel)});
 new ResizeObserver(()=>paintRec()).observe(WV);
 
@@ -2924,10 +3069,14 @@ const SHN={fill:['Shaded box','Shaded boxes'],rect:['Box','Boxes'],ellipse:['Cir
 const markShape=m=>m.type==='shp'?m.kind||'fill':m.type==='box'?'fill':m.type;
 const groupOf=(p,id)=>(p.groups||[]).find(g=>g.id===id);
 /* every feature in a project, theme by theme: {id,name,un,c,shape,group,kind,def,l|x}, l = the color it comes from, x = the entry in p.feats */
-function featList(p=S.proj){const out=[],X=[...(p.feats||[])],G=p.groups||[],lab=l=>{out.push({id:l.id,name:l.name||l.n||'Color',un:!l.name,c:l.c,shape:'',group:groupOf(p,l.group)?l.group:'',kind:l.kind||'',def:l.def||'',of:l.of||'',tg:l.tg||[],l});for(let k=0;k<X.length;)if(X[k].on===l.c&&(X[k].group||'')===(l.group||''))one(X.splice(k,1)[0]);else k++},
-    one=x=>{const g=/^g:/.test(x.on)&&p.labels.find(l=>'g:'+l.group===x.on),h=p.labels.find(l=>l.group&&l.group===x.group);out.push({id:x.id,name:x.name||'Feature',un:!x.name,c:x.on[0]==='#'?x.on:g?g.c:h?h.c:'#777777',shape:x.shape,group:groupOf(p,x.group)?x.group:'',kind:x.kind||'',def:x.def||'',of:x.of||'',tg:x.tg||[],x})};
+function featList(p=S.proj){const out=[],X=[...(p.feats||[])],G=p.groups||[],lab=l=>{out.push({id:l.id,name:l.name||l.n||'Color',un:!l.name,c:l.c,shape:'',group:groupOf(p,l.group)?l.group:'',kind:l.kind||'',def:l.def||'',of:l.of||'',rel:l.rel||'',tg:l.tg||[],l});for(let k=0;k<X.length;)if(X[k].on===l.c&&(X[k].group||'')===(l.group||''))one(X.splice(k,1)[0]);else k++},
+    one=x=>{const g=/^g:/.test(x.on)&&p.labels.find(l=>'g:'+l.group===x.on),h=p.labels.find(l=>l.group&&l.group===x.group);out.push({id:x.id,name:x.name||'Feature',un:!x.name,c:x.on[0]==='#'?x.on:g?g.c:h?h.c:'#777777',shape:x.shape,group:groupOf(p,x.group)?x.group:'',kind:x.kind||'',def:x.def||'',of:x.of||'',rel:x.rel||'',tg:x.tg||[],x})};
   for(const g of G){for(const l of p.labels)if(l.group===g.id)lab(l);for(let k=0;k<X.length;)if(X[k].group===g.id&&X[k].on[0]!=='#')one(X.splice(k,1)[0]);else k++}
-  for(const l of p.labels)if(!groupOf(p,l.group))lab(l);X.forEach(one);/* a changed form points at an original that is there and is not a changed form itself */const O=new Map(out.map(f=>[f.id,f.of]));for(const f of out)if(f.of&&(f.of===f.id||!O.has(f.of)||O.get(f.of)))f.of='';return out}
+  for(const l of p.labels)if(!groupOf(p,l.group))lab(l);X.forEach(one);/* a changed form points at an original that is there and is not a changed form itself */const O=new Map(out.map(f=>[f.id,f.of]));for(const f of out)if(f.of&&(f.of===f.id||!O.has(f.of)||O.get(f.of)))f.of='';for(const f of out)if(f.rel&&(f.of||f.rel===f.id||!O.has(f.rel)))f.rel='';return out}
+/* what a group holds: 'theme' (one theme and its parts), 'set' (motifs that are not a theme) or 'other'. Until you choose, a name like "Motifs" says it */
+const gKind=g=>g.type||(/\b(motifs|motives|fragments|figures|ideas)\b/i.test(g.name||'')?'set':'theme'),GKN=[['theme','Theme'],['set','Set of motifs'],['other','Other']];
+/* features on equal footing with this one */
+const fxRel=(f,F)=>F.filter(q=>q.id!==f.id&&(f.rel===q.id||q.rel===f.id));
 /* returns a function from a mark to its feature, or null for a plain mark; a changed form counts as the original (raw gives the form itself, tags its changes, own the ones that come with its color). The narrowest match wins: color and shape, theme and shape, any color and shape, color */
 function featIx(p=S.proj,rule){const L=featList(p),id=new Map(L.map(f=>[f.id,f])),col=new Map(),nar=new Map();for(const f of L)if(f.l)col.set(f.c,f);else if(f.x.on){const k=f.x.on+'|'+f.shape;if(!nar.has(k))nar.set(k,f)}
   const raw=m=>{if(!rule&&m.ft){if(m.ft==='-')return null;const f=id.get(m.ft);if(f)return f}const s='|'+markShape(m),b=col.get(m.color);return nar.get(m.color+s)||b&&b.group&&nar.get('g:'+b.group+s)||nar.get('*'+s)||(m.tx&&brKind(m)?null:b)||null},fn=m=>{const f=raw(m);return f&&f.of?id.get(f.of)||f:f};
@@ -2935,7 +3084,7 @@ function featIx(p=S.proj,rule){const L=featList(p),id=new Map(L.map(f=>[f.id,f])
 const featBy=(id,p=S.proj)=>featList(p).find(f=>f.id===id||f.l&&f.c===id);
 const groupFeats=id=>featList().filter(f=>f.group===id).map(f=>f.id);
 /* names on the sections, read as one when they mean the same: [{key,name,lv,L}] */
-function formNames(){const G=new Map(),none=[],doubt=[];for(const o of [...allMarks('sec'),...brNamed()]){const t=o.m.label||'',k=nameKey(t);if(/\?/.test(t))doubt.push(o);if(!k){if(!o.br&&!/\d/.test(t))none.push(o);continue}if(!G.has(k))G.set(k,{key:k,name:t.replace(/\s*\([^)]*\)\s*$/,''),lv:o.m.level??1,ls:o.m.ls||'',L:[]});if(!o.m.ls)G.get(k).ls='';G.get(k).L.push(o)}return{names:[...G.values()],none,doubt}}
+function formNames(){const G=new Map(),none=[],doubt=[];for(const o of [...allMarks('sec'),...brNamed()]){const t=o.m.label||'',k=nameKey(t);if(/\?/.test(t))doubt.push(o);if(!k){if(!o.br&&!/\d/.test(t))none.push(o);continue}if(!G.has(k))G.set(k,{key:k,name:t.replace(/\s*\([^)]*\)\s*$/,''),lv:atOf(o.m),lid:lvOf(o.m).id,ls:o.m.ls||'',L:[]});if(!o.m.ls)G.get(k).ls='';G.get(k).L.push(o)}return{names:[...G.values()],none,doubt}}
 const FKINDS=['Motif','Idea','Phrase','Section'];
 const kindsUsed=()=>{const s=new Set(FKINDS);for(const p of[...S.projects.filter(p=>p.id!==S.proj.id),S.proj])for(const x of[...(p.labels||[]),...(p.feats||[]),...(p.groups||[])])if(x.kind)s.add(x.kind);return[...s]};
 
@@ -2964,17 +3113,21 @@ function sideFeatures(){const p=S.proj,F=featList(),PL=placesAll(),N=formNames()
   const n=f=>fxPlaces(f,PL).length||'',row=f=>`<div class="lblk fxr${f.of?' fxv':''}" ${f.l?`data-lk="${p.labels.indexOf(f.l)}"`:''}>${f.l?'<span class="grip" draggable="true" title="Drag to reorder or move into a group">⠿</span>':'<span class="grip" style="visibility:hidden">⠿</span>'}<button data-fx="${esc(f.id)}">${fxIcon(f)}<span class="${f.un?'mute':''}">${esc(f.name)}</span><em>${n(f)}</em></button></div>`,
     head=(k,t,c)=>`<button class="fxt" data-fxo="${esc(k)}" aria-expanded="${!fxShut(k)}" aria-label="${esc(t)}">${fxShut(k)?'▸':'▾'}</button>`;
   h+='<h4 class="fxh">Themes and motifs</h4>';
-  for(const g of p.groups||[]){const L=fxUnder(F.filter(f=>f.group===g.id));h+=`<div class="ghd fxg" data-gid="${esc(g.id)}" data-gdrag="1"><span class="grip" draggable="true" title="Drag to reorder groups">⠿</span>${head(g.id,g.name)}<button data-fx="g:${esc(g.id)}">${L[0]?fxIcon({...L[0],shape:''}):''}<span>${esc(g.name)}</span><em>${L.reduce((t,f)=>t+(f.of?0:n(f)||0),0)||''}</em></button></div>`+(fxShut(g.id)?'':L.map(row).join('')||'<p class="empty-side small gempty">Drag colors here</p>')}
+  for(const g of p.groups||[]){const L=fxUnder(F.filter(f=>f.group===g.id));h+=`<div class="ghd fxg" data-gid="${esc(g.id)}" data-gdrag="1"><span class="grip" draggable="true" title="Drag to reorder groups">⠿</span>${head(g.id,g.name)}<button data-fx="g:${esc(g.id)}">${L[0]&&gKind(g)!=='set'?fxIcon({...L[0],shape:''}):''}<span>${esc(g.name)}</span><em>${L.reduce((t,f)=>t+(f.of?0:n(f)||0),0)||''}</em></button></div>`+(fxShut(g.id)?'':L.map(row).join('')||'<p class="empty-side small gempty">Drag colors here</p>')}
   const U=fxUnder(F.filter(f=>!f.group));if((p.groups||[]).length&&U.length)h+=`<div class="ghd fxg" data-gid="">${head('',"Ungrouped")}<span class="mute">Ungrouped</span></div>`;if(!fxShut(''))h+=U.map(row).join('');
-  h+='<div class="row" style="margin-top:8px;flex-wrap:wrap"><button id="newcolor">+ Color</button><button id="newgroup">+ Theme</button></div>';
-  if(N.names.length){h+='<h4 class="fxh">Form</h4>';for(let lv=0;lv<7;lv++){const L=N.names.filter(q=>q.lv===lv&&!q.ls);if(!L.length)continue;const k='lv'+lv;h+=`<div class="ghd fxg">${head(k,SECL[lv].n)}<button data-fxo="${k}"><span>${esc(SECL[lv].n)}</span><em>${L.reduce((t,q)=>t+q.L.length,0)}</em></button></div>`;if(!fxShut(k))h+=L.map(q=>`<div class="fxr"><button data-fx="s:${esc(q.key)}"><i class="fxi" style="background:${esc(brCol(q.L[0].m))}"></i><span>${esc(q.name)}</span><em>${q.L.length}</em></button></div>`).join('')}}
+  h+='<div class="row" style="margin-top:8px;flex-wrap:wrap"><button id="newcolor">+ Color</button><button id="newgroup">+ Group</button></div>';
+  if(N.names.length){h+='<h4 class="fxh">Form</h4>';for(const lv of levs()){const L=N.names.filter(q=>q.lid===lv.id&&!q.ls);if(!L.length)continue;const k='lv'+lv.id;h+=`<div class="ghd fxg">${head(k,lv.n)}<button data-fxo="${k}"><span>${esc(lv.n)}</span><em>${L.reduce((t,q)=>t+q.L.length,0)}</em></button></div>`;if(!fxShut(k))h+=L.map(q=>`<div class="fxr"><button data-fx="s:${esc(q.key)}"><i class="fxi" style="background:${esc(brCol(q.L[0].m))}"></i><span>${esc(q.name)}</span><em>${q.L.length}</em></button></div>`).join('')}}
   const CD=cadList();if(CD.length)h+=(N.names.length?'':'<h4 class="fxh">Form</h4>')+`<div class="ghd fxg"><span style="width:20px"></span><button data-fx="r:cad"><span>Cadences</span><em>${CD.length}</em></button></div>`;
   const LB=[...N.names.filter(q=>q.ls).map(q=>['s:'+q.key,q]),...tagNames().map(q=>['t:'+q.key,q])];if(LB.length)h+='<h4 class="fxh">Labels</h4>'+LB.map(([id,q])=>`<div class="fxr"><button data-fx="${esc(id)}"><i class="fxi" style="background:${esc(brCol(q.L[0].m))}"></i><span>${esc(q.name)}</span><em>${q.L.length}</em></button></div>`).join('');
   const R=toReview(F,PL,N);if(R.length)h+=`<h4 class="fxh">To review</h4>`+R.map(r=>`<div class="fxq"><div>${r.f?fxIcon(r.f):''}<span>${esc(r.t)}<small>${esc(r.s)}</small></span></div><div class="fxb">${r.b.map(([a,t])=>`<button class="small" data-fxa="${esc(a)}" data-k="${esc(r.k)}">${t}</button>`).join('')}${r.b[0][0]==='ok'?'':`<button class="ghost small" data-fxa="ok" data-k="${esc(r.k)}" data-tip="Leave it as it is" aria-label="Leave it as it is">×</button>`}</div></div>`).join('');
-  h+='<div class="row" style="margin-top:14px"><button class="ghost small" id="fxsets" data-tip="Label sets: words for one period, timeline rows for keys and scales, and bracket colors">Label sets…</button></div>';
+  h+='<div class="row" style="margin-top:14px"><button class="ghost small" id="fxsets" data-tip="Label sets: words for one period, timeline rows for keys and scales, and bracket colors">Label sets…</button><button class="ghost small" id="fxlevs" data-tip="Levels: name, order, add and remove the levels of the form">Levels…</button></div>';
   const hasB=p.labels.some(l=>BRIGHT.some(x=>x.c===l.c)),hasM=p.labels.some(l=>MUTED.some(x=>x.c===l.c));
   if(hasB||hasM)h+=`<div class="row small" style="margin-top:14px;flex-wrap:wrap">${hasM?'<button class="ghost small" data-pal="bright">Switch to the bright palette</button>':''}${hasB?'<button class="ghost small" data-pal="muted">Switch to the muted palette</button>':''}</div>`;
   return h}
+/* Relation: a variant of an original (A and A′), or related to another on equal footing */
+function relFld(f,F){const p=S.proj,V=F.filter(q=>q.of===f.id),R=fxRel(f,F),mode=f.rel?'rel':f.of?'of':FX.rm||(V.length?'rel':'of'),cur=mode==='rel'?f.rel:f.of,go=q=>`<button class="ghost small" data-fx="${esc(q.id)}">${fxIcon(q)}${esc(q.name)}</button>`,back=R.filter(q=>q.id!==f.rel);
+  return`<div class="fxf"><label>Relation</label><div><span class="fa fxs"><button data-frm="of" class="${mode==='of'?'on':''}" aria-pressed="${mode==='of'}"${V.length?' disabled':''} data-tip="Variant of: ${V.length?'it has variants of its own, so it is an original':'a changed form of an original, A′ next to A'}">Variant of</button><button data-frm="rel" class="${mode==='rel'?'on':''}" aria-pressed="${mode==='rel'}" data-tip="Related to: both on equal footing">Related to</button></span>
+    <select data-fxof="${mode}" aria-label="${mode==='rel'?'Related to':'Variant of'}"><option value="">Nothing</option>${[...(p.groups||[]),{id:'',name:'Ungrouped'}].map(g=>{const L=F.filter(q=>q.id!==f.id&&!q.un&&q.group===g.id&&(mode==='rel'||!q.of));return L.length?`<optgroup label="${esc(g.name)}">${L.map(q=>`<option value="${esc(q.id)}"${q.id===cur?' selected':''}>${esc(q.name)}</option>`).join('')}</optgroup>`:''}).join('')}</select>${cur?tagButton(f.tg,'data-fxtg'):''}${back.length?`<div class="small mute fxm">Related</div>${back.map(go).join('')}`:''}${V.length?`<div class="small mute fxm">Variants</div>${V.map(go).join('')}`:''}</div></div>`}
 function featDetail(F,PL,N){const p=S.proj,id=FX.id,back='<button class="ghost small fxback" data-fxa="back">‹ Features</button>',fld=(t,x)=>`<div class="fxf"><label>${t}</label><div>${x}</div></div>`,
     def=(v)=>fld('Definition',`<textarea data-fxd rows="3" placeholder="Your own words" aria-label="Definition">${esc(v||'')}</textarea>`),
     kinds=v=>fld('Kind',`<select data-fxk aria-label="Kind"><option value=""></option>${[...new Set([...kindsUsed(),v])].filter(Boolean).map(k=>`<option${k===v?' selected':''}>${esc(k)}</option>`).join('')}<option value="+">Other…</option></select>`),
@@ -2983,26 +3136,30 @@ function featDetail(F,PL,N){const p=S.proj,id=FX.id,back='<button class="ghost s
   if(id==='r:unsure'){const L=unsureIn(PL);return L.length?back+'<h3 class="fxn">Marks you are unsure about</h3>'+colorPlaces('',L):null}
   if(/^r:/.test(id)){const L=N[id.slice(2)];return L&&L.length?back+`<h3 class="fxn">${id==='r:none'?'Sections without a name':'Section names with a ?'}</h3>`+list(L):null}
   if(/^s:/.test(id)){const q=N.names.find(q=>'s:'+q.key===id);if(!q)return null;const sp=[...new Set(q.L.map(o=>o.m.label))];
-    return back+`<h3 class="fxn">${esc(q.name)}</h3>`+fld('Name',`<input type="text" data-fxsn value="${esc(q.name)}" aria-label="Name">`)+fld('Kind',esc([...new Set(q.L.map(o=>SECL[o.m.level??1].n))].join(', ')))+(sp.length>1?fld('Written as',esc(sp.join(', '))):'')+def((p.secDefs||{})[q.key])
+    return back+`<h3 class="fxn">${esc(q.name)}</h3>`+fld('Name',`<input type="text" data-fxsn value="${esc(q.name)}" aria-label="Name">`)+fld('Level',esc([...new Set(q.L.map(o=>lvOf(o.m).n))].join(', ')))+(sp.length>1?fld('Written as',esc(sp.join(', '))):'')+def((p.secDefs||{})[q.key])
       +`<div class="fxb">${q.L.length>1&&q.L.some(o=>mapOf(o.sid))?`<button data-cmps1="${esc(q.key)}">Compare</button>`:''}</div><h4 class="fxh">${q.L.length} ${q.L.length===1?'place':'places'}</h4>`+list(q.L)}
   if(/^g:/.test(id)){const g=groupOf(p,id.slice(2));if(!g)return null;const L=F.filter(f=>f.group===g.id),k=L.reduce((t,f)=>t+(f.of?0:(PL[f.id]||[]).length),0);
-    return back+`<h3 class="fxn">${esc(g.name)}</h3>`+fld('Name',`<input type="text" data-gname="${esc(g.id)}" value="${esc(g.name)}" aria-label="Name">`)+def(g.def)+`<div class="fxb">${k?`<button data-cmpg="${esc(g.id)}" data-tip="Compare: every passage of this theme, all its motifs together">Compare</button><button data-fxa="tl">Show on timeline</button>`:''}<button class="ghost" data-gdel="${esc(g.id)}" data-tip="Remove theme: its colors and marks stay">Remove</button></div><h4 class="fxh">Motifs</h4>`
-      +(L.map(f=>`<div class="fxr"><button data-fx="${esc(f.id)}">${fxIcon(f)}<span>${esc(f.name)}</span><em>${fxPlaces(f,PL).length||''}</em></button></div>`).join('')||'<p class="empty-side small">None yet.</p>')}
+    return back+`<h3 class="fxn">${esc(g.name)}</h3>`+fld('Name',`<input type="text" data-gname="${esc(g.id)}" value="${esc(g.name)}" aria-label="Name">`)+fld('This is a',`<span class="fa fxs">${GKN.map(([v,t])=>`<button data-gty="${v}" class="${gKind(g)===v?'on':''}" aria-pressed="${gKind(g)===v}"${v==='set'?' data-tip="Set of motifs: each motif has its own row on the timeline"':v==='theme'?' data-tip="Theme: its parts share one row, and brackets can take its color"':''}>${t}</button>`).join('')}</span>`)+def(g.def)+`<div class="fxb">${k?`<button data-cmpg="${esc(g.id)}" data-tip="Compare: every passage of this group, all its motifs together">Compare</button><button data-fxa="tl">Show on timeline</button>`:''}<button class="ghost" data-gdel="${esc(g.id)}" data-tip="Remove group: its colors and marks stay">Remove</button></div><h4 class="fxh">${gKind(g)==='theme'?'Parts':'Motifs'}</h4>`
+      +(fxUnder(L).map(f=>`<div class="fxr${f.of?' fxv':''}"><button data-fx="${esc(f.id)}">${fxIcon(f)}<span>${esc(f.name)}</span><em>${fxPlaces(f,PL).length||''}</em></button></div>`).join('')||'<p class="empty-side small">None yet.</p>')}
   const f=F.find(f=>f.id===id);if(!f)return null;const l=f.l,x=f.x,k=l?p.labels.indexOf(l):-1,P=fxPlaces(f,PL),gs=`<select ${l?`data-lgrp="${k}"`:'data-fxg'} aria-label="Part of"><option value="">Nothing</option>${(p.groups||[]).map(g=>`<option value="${esc(g.id)}"${f.group===g.id?' selected':''}>${esc(g.name)}</option>`).join('')}</select>`;
-  let h=back+`<h3 class="fxn">${fxIcon(f)}${esc(f.name)}</h3>`+fld('Name',l?`<input type="text" data-lab="${k}" value="${esc(l.name)}" placeholder="${esc(l.n||'Unnamed')}" aria-label="Name">`:`<input type="text" data-fxn value="${esc(x.name)}" aria-label="Name">`)+fld('Part of',gs)+(F.some(q=>q.of===f.id)?'':fld('Changed form of',`<select data-fxof aria-label="Changed form of"><option value="">Nothing</option>${[...(p.groups||[]),{id:'',name:'Ungrouped'}].map(g=>{const L=F.filter(q=>q.id!==f.id&&!q.of&&!q.un&&q.group===g.id);return L.length?`<optgroup label="${esc(g.name)}">${L.map(q=>`<option value="${esc(q.id)}"${q.id===f.of?' selected':''}>${esc(q.name)}</option>`).join('')}</optgroup>`:''}).join('')}</select>${f.of?tagButton(f.tg,'data-fxtg'):''}`))+kinds(f.kind);
+  const colF=f=>fld('Color',`<div class="fxl"><i class="fxi big" style="background:${esc(f.c)}"></i><button data-fcc data-tip="Change color: all its marks change with it. Pick one in use or make a new one">Change color…</button></div>`);
+  let h=back+`<h3 class="fxn">${fxIcon(f)}${esc(f.name)}</h3>`+fld('Name',l?`<input type="text" data-lab="${k}" value="${esc(l.name)}" placeholder="${esc(l.n||'Unnamed')}" aria-label="Name">`:`<input type="text" data-fxn value="${esc(x.name)}" aria-label="Name">`)+(l||x.on[0]==='#'?colF(f):'')+fld('Group',gs)+relFld(f,F)+kinds(f.kind);
   if(l){const nar=F.filter(q=>q.x&&q.x.on===l.c),cnt={},ix=featIx();for(const g of P)for(const o of g.list){const s=markShape(o.m);const q=ix.raw(o.m);if(q&&q.id===f.id)cnt[s]=(cnt[s]||0)+1}const free=Object.keys(SHN).filter(s=>!nar.some(q=>q.shape===s));
-    h+=fld('Looks like',`<div class="fxl"><input type="color" class="cpick" data-lc="${k}" value="${esc(l.c)}" aria-label="Color"><span>${nar.length?'Any other shape':'Any shape'}</span></div>${nar.map(q=>`<button class="ghost small" data-fx="${esc(q.id)}">${fxIcon(q)}${esc(SHN[q.shape]?SHN[q.shape][1]:'')}: ${esc(q.name)}</button>`).join('')}<select data-fxs aria-label="Separate a shape"><option value="">Separate a shape…</option>${free.map(s=>`<option value="${s}">${SHN[s][1]}${cnt[s]?` (${cnt[s]})`:''}</option>`).join('')}</select>`)}
+    h+=fld('Which marks',`<div class="fxl"><span>${nar.length?'Any other shape in this color':'Any shape in this color'}</span></div>${nar.map(q=>`<button class="ghost small" data-fx="${esc(q.id)}">${fxIcon(q)}${esc(SHN[q.shape]?SHN[q.shape][1]:'')}: ${esc(q.name)}</button>`).join('')}<select data-fxs aria-label="Separate a shape"><option value="">Separate a shape…</option>${free.map(s=>`<option value="${s}">${SHN[s][1]}${cnt[s]?` (${cnt[s]})`:''}</option>`).join('')}</select>`)}
   else{const g=f.group&&groupOf(p,f.group),on=[...labelsOrdered(p).filter(q=>q.l).map(({l})=>[l.c,l.name||l.n||l.c]),...(p.groups||[]).map(q=>['g:'+q.id,'Any color in '+q.name]),['*','Any color'],['','Only marks I pick']];if(x.on[0]==='#'&&!on.some(o=>o[0]===x.on))on.unshift([x.on,x.on]);
-    h+=fld('Looks like',`<select data-fxon aria-label="Color">${on.map(([v,t])=>`<option value="${esc(v)}"${v===x.on?' selected':''}>${esc(t)}</option>`).join('')}</select>${x.on?`<select data-fxsh aria-label="Shape">${Object.entries(SHN).map(([s,t])=>`<option value="${s}"${s===x.shape?' selected':''}>${t[0]}</option>`).join('')}</select>`:''}`)}
+    h+=fld('Which marks',`<select data-fxon aria-label="Color">${on.map(([v,t])=>`<option value="${esc(v)}"${v===x.on?' selected':''}>${esc(t)}</option>`).join('')}</select>${x.on?`<select data-fxsh aria-label="Shape">${Object.entries(SHN).map(([s,t])=>`<option value="${s}"${s===x.shape?' selected':''}>${t[0]}</option>`).join('')}</select>`:''}`)}
   h+=def(f.def);
   if(l)h+=fld('Layer',`<select data-llay="${k}" aria-label="Layer"><option value="">Any layer</option>${p.layers.map(q=>`<option value="${esc(q.id)}"${l.layer===q.id?' selected':''}>${esc(q.name)}</option>`).join('')}</select>`);
-  h+=`<div class="fxb">${P.length>1||f.of&&P.length?`<button data-cmp="${esc(f.of||f.id)}">Compare</button>`:''}${P.some(g=>g.v)?'<button data-fxa="tl">Show on timeline</button>':''}</div>`;
-  h+=l?`<div class="fxb"><button class="ghost small" data-shade="${k}" data-tip="Add a lighter shade">+ Lighter</button><button class="ghost small" data-shade="${k}" data-dark="1" data-tip="Add a darker shade">+ Darker</button><button class="ghost small" data-move="${k}" data-tip="Move every mark in this color to another color">Move marks…</button>${p.labels.length>1?`<button class="ghost small" data-cdel="${k}">Remove</button>`:''}</div>`:'<div class="fxb"><button class="ghost small" data-fxa="del">Remove</button></div>';
+  h+=`<div class="fxb">${P.length>1||f.of&&P.length?`<button data-cmp="${esc(f.of||f.id)}">Compare</button>`:''}${fxRel(f,F).length?`<button data-cmpr="${esc(f.id)}" data-tip="Compare related: this and what it is related to, together">Compare related</button>`:''}${P.some(g=>g.v)?'<button data-fxa="tl">Show on timeline</button>':''}</div>`;
+  h+=l?`<div class="fxb"><button class="ghost small" data-shade="${k}" data-tip="Lighter: a new color in the same group">+ Lighter</button><button class="ghost small" data-shade="${k}" data-dark="1" data-tip="Darker: a new color in the same group">+ Darker</button>${p.labels.length>1?`<button class="ghost small" data-cdel="${k}">Remove</button>`:''}</div>`:'<div class="fxb"><button class="ghost small" data-fxa="del">Remove</button></div>';
   return h+`<h4 class="fxh">${P.length} ${P.length===1?'place':'places'}</h4><div class="cwl" style="padding-left:0">${colorPlaces(f.id,P)}</div>`}
-const fxOpen=id=>{FX.id=id;S.side='colors';openSide();renderSide();$('#sidebody').scrollTop=0;const i=document.querySelector('#sidebody [data-lab],#sidebody [data-fxn]');if(i&&innerWidth>820&&featBy(id)&&featBy(id).un)i.focus()};
+const fxOpen=id=>{if(FX.id!==id)FX.rm=null;FX.id=id;S.side='colors';openSide();renderSide();$('#sidebody').scrollTop=0;const i=document.querySelector('#sidebody [data-lab],#sidebody [data-fxn]');if(i&&innerWidth>820&&featBy(id)&&featBy(id).un)i.focus()};
 const fxSave=()=>{saveProject();renderSide();renderTools();if(S.score&&S.docs[S.score.id])renderInsp()};
 function newFeat(o){const p=S.proj,x={id:'f_'+uid(),name:'',on:'',shape:'',group:'',kind:'',def:'',...o};(p.feats=p.feats||[]).push(x);return x}
-$('#sidebody').addEventListener('click',e=>{const p=S.proj,b=e.target.closest('button');if(!b||!p||S.side!=='colors')return;const d=b.dataset;if(b.id==='fxsets')return setsOpen(b);
+$('#sidebody').addEventListener('click',e=>{const p=S.proj,b=e.target.closest('button');if(!b||!p||S.side!=='colors')return;const d=b.dataset;if(b.id==='fxsets')return setsOpen(b);if(b.id==='fxlevs')return lvOpen();
+  if('fcc'in d){const f=featBy(FX.id);if(f)ccOpen(b,f);return}if(d.cmpr)return openCompare(d.cmpr,null,'r');
+  if(d.gty){const g=fxItem();if(g)projStep(()=>{g.type=d.gty});return}
+  if(d.frm){const x=fxItem(),f=featBy(FX.id);if(!x||!f)return;FX.rm=d.frm;const [a,z]=d.frm==='rel'?['of','rel']:['rel','of'];if(f[a])projStep(()=>{const t=featBy(f[a]);delete x[a];x[z]=z==='of'&&t.of?t.of:t.id;if(x[z]===x.id)delete x[z];if(z==='of'&&!(x.tg&&x.tg.length))x.tg=['Varied']});else renderSide();return}
   if('fxtg'in d){const x=fxItem();if(x)tagOpen(b,{sure:1,get:()=>x.tg||[],set:(t,on)=>{x.tg=(x.tg||[]).filter(q=>q!==t).concat(on?[t]:[]);b.textContent=tagText(x.tg)||'Change…'},done:fxSave});return}
   if(d.fx)return fxOpen(d.fx);if(d.fxo!=null){FX.shut[d.fxo]=!fxShut(d.fxo);return renderSide()}if(d.cmps1)return openCompare(d.cmps1,null,'s');
   const a=d.fxa;if(!a)return;if(a==='back'){FX.id=null;return renderSide()}
@@ -3011,14 +3168,14 @@ $('#sidebody').addEventListener('click',e=>{const p=S.proj,b=e.target.closest('b
   if(a.startsWith('split:')){const [,id,s]=a.split(':'),f=featBy(id);if(!f)return;const x=newFeat({name:f.name+' ('+SHN[s][1].toLowerCase()+')',on:f.c,shape:s,group:f.group});fxSave();return fxOpen(x.id)}
   if(a.startsWith('vary:')){const [,id,to,tag]=a.split(':'),f=featBy(id),x=f&&(f.l||f.x);if(x){x.of=to;x.tg=[tag];fxSave();flashMsg(f.name+' now counts as '+featBy(to).name)}return}
   if(a==='del'){p.feats=(p.feats||[]).filter(x=>x.id!==FX.id);FX.id=null;return fxSave()}
-  if(a==='tl'){const f=featBy(FX.id),id=f&&f.of||FX.id;lsSet('sa_ft','1');FT.hi=id;if(f&&f.group)FT.open[f.group]=true;FT.D=null;ftSync();const r=document.querySelector('#ftb .fr.hi');if(r)r.scrollIntoView({block:'nearest'})}});
+  if(a==='tl'){const f=featBy(FX.id),id=f&&f.of||FX.id;lsSet('sa_ft','1');if(f&&f.group)FT.open[f.group]=true;FT.hi=f&&f.group?f.id:id;if(p.ftHide){const k=f?f.group?'g:'+f.group:'c:'+id:id;p.ftHide=p.ftHide.filter(x=>x!==k)}FT.D=null;ftSync();const r=document.querySelector('#ftb .fr.hi');if(r)r.scrollIntoView({block:'nearest'})}});
 const fxItem=()=>{const p=S.proj,id=FX.id||'';if(/^g:/.test(id))return groupOf(p,id.slice(2));const f=featBy(id);return f&&(f.l||f.x)};
 $('#sidebody').addEventListener('input',e=>{const t=e.target,p=S.proj;if(!p||!FX.id)return;
   if('fxd'in t.dataset){if(/^s:/.test(FX.id)){p.secDefs=p.secDefs||{};const k=FX.id.slice(2);if(t.value.trim())p.secDefs[k]=t.value.slice(0,2000);else delete p.secDefs[k]}else{const x=fxItem();if(x)x.def=t.value.slice(0,2000)}saveProject()}
   else if('fxn'in t.dataset){const x=fxItem();if(x){x.name=t.value.slice(0,40);saveProject()}}});
 $('#sidebody').addEventListener('change',async e=>{const t=e.target,d=t.dataset,p=S.proj;if(!p||!FX.id)return;const x=fxItem();
   if('fxk'in d&&x){let v=t.value;if(v==='+'){const r=await dialog({title:'Kind',fields:[{id:'k',label:'Name',ph:'Cadence'}],ok:'Add'});if(!r||!r.k.trim())return renderSide();v=r.k.trim().slice(0,30)}x.kind=v;fxSave()}
-  else if('fxof'in d&&x){if(t.value){x.of=t.value;if(!(x.tg&&x.tg.length))x.tg=[(tagWord(x.name)||[0,'Varied'])[1]]}else{delete x.of;delete x.tg}fxSave()}
+  else if('fxof'in d&&x){projStep(()=>{const rel=d.fxof==='rel';delete x.of;delete x.rel;if(!t.value)delete x.tg;else if(rel)x.rel=t.value;else{x.of=t.value;if(!(x.tg&&x.tg.length))x.tg=[(tagWord(x.name)||[0,'Varied'])[1]]}})}
   else if('fxg'in d&&x){x.group=t.value;fxSave()}
   else if('fxon'in d&&x){x.on=t.value;if(x.on&&!x.shape)x.shape='ellipse';fxSave()}
   else if('fxsh'in d&&x){x.shape=t.value;fxSave()}
@@ -3073,7 +3230,7 @@ addEventListener('keydown',e=>{if(TP&&e.key==='Escape'){e.preventDefault();e.sto
 $('#insp').addEventListener('click',e=>{const b=e.target.closest('[data-itg]');if(!b)return;e.stopImmediatePropagation();const sid=S.score.id,L=pickedMarks().map(o=>({sid,...o})),now=()=>L.map(o=>findMark(o.page,o.m.id)).filter(Boolean),ix=featIx();if(!L.length)return;
   tagOpen(b,{get:()=>markTags(now()),fix:L.length?ix.own(L[0].m):[],set:(t,on)=>{setTag(L,t,on);renderInsp();const n=$('#insp [data-itg]');if(n&&TP)TP.at=n}})},true);
 /* the part of the form a passage falls in: the movement and the section inside it */
-function partOf(sid,g){if(!g.v)return'';const L=secList(sid).filter(s=>s.lv<=1&&s.a<=g.v.a&&s.b>=g.v.a&&s.m.label),m=L.filter(s=>s.lv===0).pop(),s=L.filter(s=>s.lv===1).pop();return[m&&m.m.label,s&&s.m.label].filter(Boolean).join(' · ')}
+function partOf(sid,g){if(!g.v)return'';const L=secList(sid).filter(s=>s.lk<=1&&s.a<=g.v.a&&s.b>=g.v.a&&s.m.label),m=L.filter(s=>s.lv===0).pop(),s=L.filter(s=>s.lv>0).pop();return[m&&m.m.label,s&&s.m.label].filter(Boolean).join(' · ')}
 /* what differs from the original, read off the marks: key, length, instruments */
 function changeFacts(g,o,I){if(!g.v||!o||!o.v||g===o)return[];const k=cmpContext(I(g.sid),g.v.a,g.v.b)[1],k0=cmpContext(I(o.sid),o.v.a,o.v.b)[1],n=measCount(g.sid,g.v.a,g.v.b)-measCount(o.sid,o.v.a,o.v.b),i=insText(g.sid,g.v.st),i0=insText(o.sid,o.v.st);
   return[k&&k0&&k!==k0?`${k}, was ${k0}`:'',n?`${nMeas(Math.abs(n))} ${n>0?'longer':'shorter'}`:'',i&&i!==i0?i:''].filter(Boolean)}
@@ -3093,7 +3250,7 @@ function stackDy(sid,a,b,st,skip){let dy=0;const Q=rangeBoxes(sid,a,b,st);for(co
 function formParts(sid,a,b,st,{label,kind,lv,ds,dy=0,fg,color,ls}){const pid='q_'+uid(),layer=layerFor('sec',color);
   return partsFor(sid,a,b,pid,{color,layer,kind,w:lv<=3?1.6:1.2,dy,ft:'-',...(ds?{ds:1}:{})},st).concat(placeSec(sid,a,b,{id:'m_'+uid(),layer,color,type:'sec',sv:2,level:lv,label,pid,bare:1,...(fg?{fg}:{}),...(ls?{ls}:{})}))}
 /* names sit on the line, in the middle of the first part, so three rows fit between two systems */
-function placeBare(next){const P=next.filter(o=>isPart(o.m));return next.map(o=>{if(!o.m.bare)return o;const p=P.find(q=>q.page===o.page);if(!p)return o;const m=p.m;return{page:o.page,m:{...o.m,lx:r1((m.x1+m.x2)/2-o.m.x),ly:r1(Math.min(m.y1,m.y2)+(o.m.tp==='above'?-3:o.m.tp==='in'?SECL[Math.max(0,Math.min(6,o.m.level??1))].fs+2:2.6)-o.m.y1)}}}).filter(o=>!o.m.bare||P.length)}
+function placeBare(next){const P=next.filter(o=>isPart(o.m));return next.map(o=>{if(!o.m.bare)return o;const p=P.find(q=>q.page===o.page);if(!p)return o;const m=p.m;return{page:o.page,m:{...o.m,lx:r1((m.x1+m.x2)/2-o.m.x),ly:r1(Math.min(m.y1,m.y2)+(o.m.tp==='above'?-3:o.m.tp==='in'?lvLook(o.m).fs+2:2.6)-o.m.y1)}}}).filter(o=>!o.m.bare||P.length)}
 const formColor=()=>{const v=S.bsel,b=v&&v.pid&&passage(S.score.id,v.pid).find(o=>isPart(o.m));return b?b.m.color:S.tc.sec};
 function addForm(k){const v=S.bsel,sid=S.score.id,st=v.st,Z=strips(sid),M=[];for(let i=v.a;i<=v.b;i++){const l=M[M.length-1];if(l&&Z[i].num===Z[l[1]].num&&Z[i].seg===Z[l[1]].seg)l[1]=i;else M.push([i,i])}
   const F=FORMS[k],n=M.length;if(n<4)return flashMsg('Select at least 4 measures');const h=n>>1,fg='g_'+uid(),color=formColor(),d0=stackDy(sid,v.a,v.b,st),out=[],put=(i,j,label,kind,lv,row)=>out.push(...formParts(sid,M[i][0],M[j][1],st,{label,kind,lv,dy:d0-row*FROW,fg,color}));
@@ -3112,6 +3269,8 @@ function joinForm(sid,pid,o,n){if(!o||!n||o.a===n.a&&o.b===n.b)return;const me=p
 function removeForm(){const v=S.bsel,sid=S.score.id,me=passage(sid,v.pid).find(o=>o.m.fg);if(!me)return;const L=allMarks('sec').filter(x=>x.sid===sid&&x.m.fg===me.m.fg);clearBsel();asOne(()=>{for(const x of L)putPassage(sid,x.m.pid,[])})}
 function formOpen(at){const v=S.bsel,fg=v.pid&&passage(S.score.id,v.pid).some(o=>o.m.fg),sec=(t,h)=>`<h4>${t}</h4>${h}`,b=(a,t,tip)=>`<button data-fm="${a}"${tip?` data-tip="${esc(tip)}"`:''}>${esc(t)}</button>`;
   tagOpen(at,{html:sec('Phrase forms',FORMS.map((f,k)=>b('f'+k,f[0],f[0]+': '+[f[1],f[2]].map(p=>p[0].toLowerCase()).join(', then ')+'. Drag an end to move where they meet')).join(''))+sec('One mark',ONES.map((f,k)=>b('o'+k,f[0],f[0]+': '+(f[3]?'dashed '+f[1]:f[1]))).join(''))+sec('Cadence at the end',CADS.map(([c,t],k)=>b('c'+k,c,c+': '+t)).join('')+b('c+','Other…'))+setMenu()+(fg?sec('','<button data-fm="x" class="del">Remove this whole form</button>'):'')})}
+$('#tgpop').addEventListener('click',e=>{const b=TP&&TP.cc&&e.target.closest('[data-cc]');if(!b)return;e.stopImmediatePropagation();const id=TP.cc;tagClose();colorTo(id,b.dataset.cc)},true);
+$('#tgpop').addEventListener('change',e=>{if(!TP||!TP.cc||e.target.type!=='color')return;const id=TP.cc;tagClose();colorTo(id,e.target.value)});
 $('#tgpop').addEventListener('click',e=>{if(!e.target.closest('[data-fsets]'))return;e.stopImmediatePropagation();const at=TP.at;tagClose();setsOpen(at)},true);
 $('#tgpop').addEventListener('click',async e=>{const b=e.target.closest('[data-fm]');if(!b)return;e.stopImmediatePropagation();const a=b.dataset.fm,k=a.slice(1);tagClose();if(!S.bsel)return;
   if(a==='x')return removeForm();if(a[0]==='f')return addForm(+k);if(a[0]==='o')return addOne(+k);
@@ -3175,20 +3334,20 @@ const BROLES=[[/\bcompound basic idea\b|\bc\.? ?b\.? ?i\b\.?/i,'Compound basic i
 /* {label,lv} from the text; two names together stay as they were typed */
 function brRole(t){let s=String(t||'').replace(/\s*\n\s*/g,', ');const raw=s.trim(),hit=[];for(const [re,n,lv] of BROLES)if(re.test(s)){hit.push([n,lv]);s=s.replace(re,' ')}return hit.length===1?{label:hit[0][0],lv:hit[0][1]}:{label:raw,lv:hit.length?Math.min(...hit.map(h=>h[1])):5}}
 /* brackets with text, in the shape of section marks: {sid,page,m,br} */
-function brNamed(sid){const out=[];for(const k in S.pages)if(k.startsWith(S.proj.id+'__')){const [,s,pg]=k.split('__');if(sid&&s!==sid)continue;for(const m of S.pages[k]||[])if(m.tx&&brKind(m)){const r=brRole(m.tx);if(r.label)out.push({sid:s,page:+pg,br:m,m:{...m,label:r.label,level:r.lv}})}}return out}
+function brNamed(sid){const out=[];for(const k in S.pages)if(k.startsWith(S.proj.id+'__')){const [,s,pg]=k.split('__');if(sid&&s!==sid)continue;for(const m of S.pages[k]||[])if(m.tx&&brKind(m)){const r=brRole(m.tx);if(r.label)out.push({sid:s,page:+pg,br:m,m:{...m,label:r.label,level:(S.proj.brLv||{})[lvKey(r.label)]??BLV[r.lv]}})}}return out}
 const brSpan=(sid,page,m)=>m.pid?passageRange(sid,m.pid):coverOf(sid,[{page,m}]);
 
 /* colors by theme: mark id -> color, worked out again a moment after anything changes */
 const BRW=new WeakMap();let brT=0;
 const brCol=m=>S.proj&&S.proj.brt&&!m.oc&&(brKind(m)||m.bare)&&brMap().get(m.id)||m.color;
 function brMap(){let q=BRW.get(S.pages);if(!q){q=brCalc();if(q.size)BRW.set(S.pages,q)}return q}
-function brCalc(){const out=new Map(),p=S.proj,G=(p.groups||[]).map(g=>({k:nameKey(g.name),c:(p.labels.find(l=>l.group===g.id)||{}).c})).filter(g=>g.c),L=new Map(p.labels.map(l=>[l.c,l])),main=l=>l.group&&(p.labels.find(q=>q.group===l.group)||l).c||l.c;
+function brCalc(){const out=new Map(),p=S.proj,TH=new Set((p.groups||[]).filter(g=>gKind(g)==='theme').map(g=>g.id)),G=(p.groups||[]).filter(g=>TH.has(g.id)).map(g=>({k:nameKey(g.name),c:(p.labels.find(l=>l.group===g.id)||{}).c})).filter(g=>g.c),L=new Map(p.labels.map(l=>[l.c,l])),main=l=>TH.has(l.group)&&(p.labels.find(q=>q.group===l.group)||l).c||l.c;
   for(const s of p.scores){if(!mapOf(s.id)||!sizesOf(s.id))continue;const P=new Map();for(const k in S.pages)if(k.startsWith(pk(s.id,'')))for(const m of S.pages[k]||[])if(brKind(m)||m.bare){const id=m.pid||m.id;if(!P.has(id))P.set(id,[]);P.get(id).push({page:+k.slice(pk(s.id,'').length),m})}
-    if(!P.size)continue;const Q=secList(s.id).filter(q=>!q.br&&q.lv>0&&q.lv<=3&&!q.m.bare&&!q.m.ls).sort((a,b)=>b.lv-a.lv||b.a-a.a);let A=null;
+    if(!P.size)continue;const Q=secList(s.id).filter(q=>!q.br&&q.lv>0&&q.lk<=3&&!q.m.bare&&!q.m.ls).sort((a,b)=>b.lv-a.lv||b.a-a.a);let A=null;
     const byName=k=>{const g=k&&G.find(g=>g.k&&(k===g.k||k.startsWith(g.k)&&/^([a-h]\b| )/.test(k.slice(g.k.length))));return g&&g.c},byColor=c=>{const l=L.get(c);return l&&(l.group||l.name)?main(l):null};
     for(const M of P.values()){const v=brSpan(s.id,M[0].page,M[0].m);if(!v)continue;let c=null;for(const q of Q)if(q.a<=v.a&&q.b>=v.a&&(c=byName(q.key)||byColor(q.m.color)))break;
       /* no section says it: the theme with the most highlights over these measures */
-      if(!c){A=A||areaList(s.id).filter(o=>!brKind(o.m));const n={};for(const o of A){const w=Math.min(v.b,o.v.b)-Math.max(v.a,o.v.a)+1,l=w>0&&L.get(o.m.color);if(l&&l.group){const t=main(l);n[t]=(n[t]||0)+w}}c=(Object.entries(n).sort((a,b)=>b[1]-a[1])[0]||[])[0]}
+      if(!c){A=A||areaList(s.id).filter(o=>!brKind(o.m));const n={};for(const o of A){const w=Math.min(v.b,o.v.b)-Math.max(v.a,o.v.a)+1,l=w>0&&L.get(o.m.color);if(l&&TH.has(l.group)){const t=main(l);n[t]=(n[t]||0)+w}}c=(Object.entries(n).sort((a,b)=>b[1]-a[1])[0]||[])[0]}
       if(c)for(const o of M)out.set(o.m.id,c)}}
   return out}
 function brSoon(){if(!S.proj||!S.proj.brt)return;clearTimeout(brT);brT=setTimeout(()=>{if(!S.proj||!S.proj.brt)return;if(drag)return brSoon();const a=BRW.get(S.pages)||new Map(),b=brCalc(),D=new Set();for(const id of new Set([...a.keys(),...b.keys()]))if(a.get(id)!==b.get(id))D.add(id);if(!D.size)return;BRW.set(S.pages,b);brDraw(D)},110)}
@@ -3239,11 +3398,11 @@ function pieceW(sid){const N=numbering(sid),Z=strips(sid);if(N.pw)return N.pw;co
 const measCount=(sid,a,b)=>{const w=pieceW(sid);let t=0;for(let k=a;k<=b;k++)t+=w[k];return Math.max(1,Math.round(t))};
 /* every section mark in a PDF with the measures it runs over: {id,page,m,a,b,lv,key}. Without a last measure it runs to the next one of its level or higher */
 function secList(sid){if(!mapOf(sid)||!sizesOf(sid))return[];const Z=strips(sid),L=[],end=[];for(let k=Z.length-1;k>=0;k--)end[k]=k+1<Z.length&&Z[k+1].seg===Z[k].seg?end[k+1]:k;
-  for(const o of allMarks('sec'))if(o.sid===sid){const v=secSpan(sid,o.page,o.m);if(v)L.push({id:o.m.id,sid,page:o.page,m:o.m,a:v.a,b:v.b,lv:Math.max(0,Math.min(6,o.m.level??1)),key:nameKey(o.m.label)})}
-  for(const o of brNamed(sid)){const v=brSpan(sid,o.page,o.m);if(v)L.push({id:o.m.id,sid,page:o.page,m:o.m,a:v.a,b:v.b,lv:o.m.level,key:nameKey(o.m.label),br:o.br})}
+  for(const o of allMarks('sec'))if(o.sid===sid){const v=secSpan(sid,o.page,o.m);if(v)L.push({id:o.m.id,sid,page:o.page,m:o.m,a:v.a,b:v.b,lv:atOf(o.m),lid:lvOf(o.m).id,lk:lvK(o.m),key:nameKey(o.m.label)})}
+  for(const o of brNamed(sid)){const v=brSpan(sid,o.page,o.m);if(v)L.push({id:o.m.id,sid,page:o.page,m:o.m,a:v.a,b:v.b,lv:atOf(o.m),lid:lvOf(o.m).id,lk:lvK(o.m),key:nameKey(o.m.label),br:o.br})}
   L.sort((p,q)=>p.a-q.a||p.lv-q.lv);for(const s of L)if(s.b==null){s.b=end[s.a];for(const o of L)if(!o.m.ls&&!o.br&&o.lv<=s.lv&&o.a>s.a&&o.a<=s.b)s.b=o.a-1}return L}
 /* every highlight and shape in a PDF with the measures and staves it covers */
-function areaList(sid){const out=[],pre=pk(sid,''),ix=featIx();if(!mapOf(sid)||!sizesOf(sid))return out;for(const [k,arr] of Object.entries(S.pages))if(k.startsWith(pre))for(const m of arr)if(AREA[m.type]){const page=+k.slice(pre.length),v=coverOf(sid,[{page,m}]);if(v){const f=ix(m);out.push({sid,page,m,v,f:f&&f.id,tg:ix.tags(m)})}}
+function areaList(sid){const out=[],pre=pk(sid,''),ix=featIx();if(!mapOf(sid)||!sizesOf(sid))return out;for(const [k,arr] of Object.entries(S.pages))if(k.startsWith(pre))for(const m of arr)if(AREA[m.type]){const page=+k.slice(pre.length),v=coverOf(sid,[{page,m}]);if(v){const f=ix(m);const w=ix.raw(m);out.push({sid,page,m,v,f:f&&f.id,r:w&&w.id,tg:ix.tags(m)})}}
   return out.sort((p,q)=>p.v.a-q.v.a||p.page-q.page)}
 const groupCols=id=>S.proj.labels.filter(l=>l.group===id).map(l=>l.c);
 /* marks in measures a to b as one passage */
@@ -3251,7 +3410,7 @@ function placeOf(sid,key,a,b,M){const Z=strips(sid),st={};for(const o of M)for(c
   const f=M[0];return{sid,key,c:f.m.color,area:true,list:M.map(o=>({sid,page:o.page,m:o.m})),v:{a,b,st},page:f.page,y:markBox(f.m)?.[1]??0,f:f.f,fs:[...new Set(M.map(o=>o.f))].filter(Boolean)}}
 /* a theme's passages: neighboring marks of any of its features, cut where a new section starts */
 function themePlaces(fs){const out=[];for(const s of S.proj.scores){if(!mapOf(s.id)){const P=placesAll();for(const c of fs)out.push(...(P[c]||[]).filter(g=>g.area&&g.sid===s.id));continue}
-    const M=areaList(s.id).filter(o=>fs.includes(o.f)),on=new Set();for(const o of M)for(let k=o.v.a;k<=o.v.b;k++)on.add(k);const cut=new Set(secList(s.id).filter(q=>q.lv<=3&&!q.br).map(q=>q.a)),K=[...on].sort((x,y)=>x-y),runs=[];
+    const M=areaList(s.id).filter(o=>fs.includes(o.f)),on=new Set();for(const o of M)for(let k=o.v.a;k<=o.v.b;k++)on.add(k);const cut=new Set(secList(s.id).filter(q=>q.lk<=3&&!q.br&&!q.m.bare).map(q=>q.a)),K=[...on].sort((x,y)=>x-y),runs=[];
     for(const k of K){const r=runs[runs.length-1],gap=r&&k-r[1]<=2;if(gap&&!cut.has(k)&&!(k-r[1]===2&&cut.has(k-1)))r[1]=k;else runs.push([k,k])}
     for(const [a,b] of runs)out.push(placeOf(s.id,'g|'+s.id+'|'+a,a,b,M.filter(o=>o.v.a<=b&&o.v.b>=a)))}
   return out}
@@ -3261,18 +3420,49 @@ const allSecs=()=>S.proj.scores.flatMap(s=>secList(s.id));
 function secNames(){const G=new Map();for(const s of allSecs())if(s.key){if(!G.has(s.key))G.set(s.key,{key:s.key,name:s.m.label.replace(/\s*\([^)]*\)\s*$/,''),n:0,lv:s.lv});G.get(s.key).n++}return[...G.values()]}
 const sameName=(sid,m)=>{const k=nameKey(m.label);return k?allSecs().filter(s=>s.key===k).length:0};
 
+/* ---------- levels: your own names and order ---------- */
+/* a set kept for other projects */
+const lvSaved=()=>{try{const q=JSON.parse(lsGet('sa_levels')||'null');return q&&Array.isArray(q.levels)&&q.levels.some(l=>l.id===0)?q:{}}catch(e){return{}}};
+/* what is on each level: id -> [{k,name,S:[section marks],B:[brackets]}] */
+function lvUse(){const G=new Map();for(const o of[...allMarks('sec'),...brNamed()]){if(o.m.ls)continue;const id=lvOf(o.m).id,k=lvKey(o.m.label);if(!G.has(id))G.set(id,new Map());const q=G.get(id);if(!q.has(k))q.set(k,{k,name:String(o.m.label||'').replace(/\s*\([^)]*\)\s*$/,'')||'No name',S:[],B:[]});q.get(k)[o.br||o.m.bare&&!o.m.lo?'B':'S'].push(o)}return new Map([...G].map(([id,q])=>[id,[...q.values()]]))}
+const lvEdit=fn=>{projStep(()=>{const p=S.proj;if(!p.levels)p.levels=clone(LVD);fn(p)});ftSoon();lvDraw()};
+/* a name goes to another level, from one level or from all of them */
+function lvMove(k,from,to){const U=lvUse(),T=[...U].filter(([id])=>id!==to&&(from==null||id===from)).flatMap(([,L])=>L.filter(q=>q.k===k)),W=T.flatMap(q=>q.S);if(!T.length)return;
+  lvEdit(p=>{const by={};for(const o of W)(by[o.sid+'|'+o.page]=by[o.sid+'|'+o.page]||new Set()).add(o.m.id);for(const w in by){const [sid,pg]=w.split('|');mutateIn(sid,+pg,a=>a.map(m=>by[w].has(m.id)?{...m,level:to,...(m.bare?{lo:1}:{})}:m))}if(T.some(q=>q.B.length))p.brLv={...(p.brLv||{}),[k]:to}})}
+function lvHtml(){const U=lvUse(),L=levs(),on=new Map();for(const [id,Q] of U)for(const q of Q)on.set(q.k,(on.get(q.k)||[]).concat(id));
+  return L.map((l,i)=>{const Q=U.get(l.id)||[];return`<div class="lvr" data-lvr="${l.id}"><div><input type="text" value="${esc(l.n)}" data-lvn="${l.id}" aria-label="Name of level ${i+1}" maxlength="40">${l.id===0?'':`<button type="button" class="tb" data-lvu="${l.id}|-1" aria-label="Move ${esc(l.n)} up"${i<2?' disabled':''}>↑</button><button type="button" class="tb" data-lvu="${l.id}|1" aria-label="Move ${esc(l.n)} down"${i===L.length-1?' disabled':''}>↓</button><button type="button" class="tb ghost" data-lvx="${l.id}" aria-label="Remove ${esc(l.n)}" data-tip="Remove this level">×</button>`}</div>${Q.length?`<div class="lvn">${Q.map(q=>{const n=q.S.length+q.B.length,two=on.get(q.k).length>1;return`<button type="button" draggable="true" data-lvk="${esc(q.k)}" data-from="${l.id}" class="${two?'two':''}" data-tip="${esc(tipText(q.name))}: ${two?'also on '+esc(on.get(q.k).filter(x=>x!==l.id).map(x=>tipText(lvDef(x).n)).join(' and '))+'. ':''}Drag it to another level, or click">${esc(q.name)}<em>${n}</em></button>`}).join('')}</div>`:''}</div>`}).join('')
+    +`<div class="lvb"><button type="button" data-lva="add">+ Level</button><button type="button" data-lva="keep" data-tip="Use in other projects: new projects start with these levels">Use in other projects</button>${lvSaved().levels&&JSON.stringify(lvSaved().levels)!==JSON.stringify(S.proj.levels||null)?'<button type="button" data-lva="take" data-tip="Use my saved levels: the set you kept from another project">Use my saved levels</button>':''}${ftOn()&&levelClash(ftData())?'<button type="button" data-lva="fix" data-tip="Fix levels: the same name is at two levels, which can cut the higher one short">Fix levels…</button>':''}</div>`}
+function lvDraw(){const b=document.querySelector('.dlg.wide .body');if(b){const y=b.parentElement.scrollTop;b.innerHTML=lvHtml();b.parentElement.scrollTop=y}}
+function lvOpen(){tagClose();const pr=dialog({title:'Levels',html:lvHtml(),ok:'Done',cancel:null}),f=$('#dlgf');f.classList.add('wide');document.activeElement.blur();const pick=(b,h)=>tagOpen(b,{html:h}),to=(a,x)=>levs().filter(l=>l.id!==x).map(l=>`<button type="button" data-lvt="${a}|${l.id}">${esc(l.n)}</button>`).join('');
+  let dk=null;f.addEventListener('dragstart',e=>{const b=e.target.closest('[data-lvk]');if(b){dk=[b.dataset.lvk,+b.dataset.from];e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',b.textContent)}});
+  const row=e=>dk&&e.target.closest('[data-lvr]'),off=()=>f.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));
+  f.addEventListener('dragover',e=>{const q=row(e);off();if(q){e.preventDefault();q.classList.add('over')}});f.addEventListener('dragend',()=>{dk=null;off()});
+  f.addEventListener('drop',e=>{const q=row(e);if(!q)return;e.preventDefault();const [k,a]=dk,t=+q.dataset.lvr;dk=null;off();if(t!==a)lvMove(k,a,t)});
+  f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.lvn!=null){e.preventDefault();e.target.blur()}});
+  f.addEventListener('change',e=>{const id=e.target.dataset.lvn,v=e.target.value.trim();if(id==null)return;if(!v){e.target.value=lvDef(+id).n;return}lvEdit(p=>{p.levels.find(l=>l.id===+id).n=v})});
+  f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+    if(d.lvk!=null){const k=d.lvk,a=+d.from,two=[...lvUse()].filter(([,L])=>L.some(q=>q.k===k)).length>1;LVP={k,a};return pick(b,`<h4>Move to</h4>${to('m',a)}${two?`<h4>It is on more than one level</h4><button type="button" data-lvt="all|${a}">Bring them all here</button>`:''}`)}
+    if(d.lvu){const [id,n]=d.lvu.split('|').map(Number);return lvEdit(p=>{const L=levs(),at=L.map(l=>l.at),i=L.findIndex(l=>l.id===id),j=i+n;if(j<1||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];L.forEach((l,q)=>{p.levels.find(x=>x.id===l.id).at=at[q]})})}
+    if(d.lvx){const id=+d.lvx,n=(lvUse().get(id)||[]).reduce((t,q)=>t+q.S.length+q.B.length,0);LVP={x:id};if(!n)return lvDrop(id,levs().filter(l=>l.id!==id).sort((x,y)=>Math.abs(x.at-lvDef(id).at)-Math.abs(y.at-lvDef(id).at))[0].id);return pick(b,`<h4>Move its ${n===1?'mark':n+' marks'} to</h4>${to('x',id)}`)}
+    if(d.lva==='add'){const id=100+Math.floor(Math.random()*1e9);lvEdit(p=>{p.levels.push({id,n:'New level',at:Math.max(...p.levels.map(l=>l.at))+1,k:4})});const i=f.querySelector(`[data-lvn="${id}"]`);if(i){i.focus();i.select()}return}
+    if(d.lva==='keep'){lsSet('sa_levels',JSON.stringify({levels:S.proj.levels||clone(LVD),...(S.proj.lvTo?{lvTo:S.proj.lvTo}:{}),...(S.proj.brLv?{brLv:S.proj.brLv}:{})}));flashMsg('New projects start with these levels');return lvDraw()}
+    if(d.lva==='take')return lvEdit(p=>{Object.assign(p,clone(lvSaved()))});
+    if(d.lva==='fix'){f.requestSubmit();setTimeout(fixLevels,0)}});return pr}
+let LVP=null;const lvDrop=(id,to)=>lvEdit(p=>{p.levels=p.levels.filter(l=>l.id!==id);p.lvTo={...(p.lvTo||{}),[id]:to};if(p.lvTo[to]!=null)delete p.lvTo[to]});
+$('#tgpop').addEventListener('click',e=>{const b=e.target.closest('[data-lvt]');if(!b||!LVP)return;e.stopImmediatePropagation();const [a,t]=b.dataset.lvt.split('|'),q=LVP;LVP=null;tagClose();if(a==='x')lvDrop(q.x,+t);else lvMove(q.k,a==='all'?null:q.a,+t)},true);
+
 /* ---------- timeline: the whole form across the bottom of the window ---------- */
 const FT={axis:lsGet('sa_ftaxis')==='t'?'t':'mm',mv:null,z:1,open:{},sel:[],sid:null,D:null,items:[],slots:[]};
 const ftOn=()=>!$('#ft').hidden;
 let ftT=0;const ftSoon=()=>{brSoon();FT.D=null;clearTimeout(ftT);ftT=setTimeout(ftSync,150)};
-function ftSync(){const on=!!(S.proj&&S.score&&!S.fig&&lsGet('sa_ft')==='1');$('#ftbtn').classList.toggle('on',on);$('#ft').hidden=!on;if(!on)return;
+function ftSync(){const on=!!(S.proj&&S.score&&!S.fig&&lsGet('sa_ft')==='1');$('#ftbtn').classList.toggle('on',on);$('#ft').hidden=!on;if(!on){FT.full=false;$('#ft').classList.remove('full');return}
   if(FT.sid!==S.score.id){FT.sid=S.score.id;FT.mv=null;FT.sel=[];FT.D=null;FT.z=1}drawFt()}
 $('#ftbtn').onclick=()=>{lsSet('sa_ft',ftOn()?'0':'1');FT.D=null;FT.mv=null;ftSync()};
 const ftRec=sid=>{const L=recsFor(sid),s=S.proj.scores.find(x=>x.id===sid);return L.find(r=>r.id===R.id)||L.find(r=>s&&r.id===s.rec)||L[0]||null};
 const nMeas=n=>n+(n===1?' measure':' measures');
 const ftN=u=>Math.max(1,Math.round(u)),ftLen=u=>FT.axis==='t'?clock(u):nMeas(ftN(u));
-function ftData(){if(FT.D)return FT.D;const sid=FT.sid,Z=strips(sid),secs=secList(sid),D={Z,secs,mvs:secs.filter(s=>s.lv===0),by:{}};
-  for(const o of areaList(sid)){if(!o.f)continue;const q=D.by[o.f]=D.by[o.f]||{on:new Set(),M:[]};q.M.push(o);if(o.tg.length)for(let k=o.v.a;k<=o.v.b;k++)(q.tg=q.tg||new Map()).set(k,new Set([...(q.tg.get(k)||[]),...o.tg]));for(let k=o.v.a;k<=o.v.b;k++)q.on.add(k)}
+function ftData(){if(FT.D)return FT.D;const sid=FT.sid,Z=strips(sid),secs=secList(sid),D={Z,secs,mvs:secs.filter(s=>s.lv===0),by:{},raw:{}};
+  for(const o of areaList(sid)){if(!o.f)continue;const q=D.by[o.f]=D.by[o.f]||{on:new Set(),M:[]},w=D.raw[o.r]=D.raw[o.r]||{on:new Set()};q.M.push(o);for(let k=o.v.a;k<=o.v.b;k++){w.on.add(k);if(o.m.tg&&o.m.tg.length)(w.tg=w.tg||new Map()).set(k,new Set([...(w.tg.get(k)||[]),...o.m.tg]))}if(o.tg.length)for(let k=o.v.a;k<=o.v.b;k++)(q.tg=q.tg||new Map()).set(k,new Set([...(q.tg.get(k)||[]),...o.tg]));for(let k=o.v.a;k<=o.v.b;k++)q.on.add(k)}
   if(FT.mv!=='all'&&!D.mvs.some(s=>s.id===FT.mv)){const h=Z.findIndex(z=>z.page>=S.curPage),v=D.mvs.find(s=>s.a<=h&&s.b>=h)||D.mvs[0];FT.mv=v?v.id:'all'}
   return FT.D=D}
 /* the measures drawn from left to right: {k,x,w}, one wide each (half for half a measure), or as long as they last each time they are heard */
@@ -3285,47 +3475,61 @@ const tipText=t=>String(t).replace(/:/g,'');
 /* changed places on the timeline: their tags, and a line under them */
 const tagRun=(q,sl,r)=>{const s=new Set();if(q.tg)for(let i=r.i;i<=r.j;i++)for(const t of q.tg.get(sl[i].k)||[])s.add(t);return s.size?tagText([...s]):''};
 const tagBars=(q,sl,px)=>q.tg?ftRuns(sl,k=>q.tg.has(k)).map(r=>`<i class="fv" style="left:${r1(r.x*px)}px;width:${r1(Math.max(1.5,r.w*px-1))}px"></i>`).join(''):'';
+/* rows that stay put: two sections that only share the measure where one ends and the next begins stay side by side; of two that really overlap, the longer one keeps the main line */
+function ftLanes(L){const R=[],at=new Map(),hit=(x,y)=>{const n=Math.min(x.b,y.b)-Math.max(x.a,y.a)+1;return n>1||n===1&&(x.a===x.b||y.a===y.b)};
+  for(const s of [...L].sort((x,y)=>(y.b-y.a)-(x.b-x.a)||x.a-y.a)){let n=R.findIndex(q=>!q.some(t=>hit(s,t)));if(n<0){n=R.length;R.push([])}R[n].push(s);at.set(s,{n})}
+  for(const q of R)for(const s of q){const t=q.find(t=>t!==s&&t.a===s.b);if(t){at.get(s).z=1;at.get(t).s=1}}return{at,n:R.length}}
+/* a short form for narrow boxes */
+const FSHORT={'Basic idea':'b.i.','Contrasting idea':'c.i.','Compound basic idea':'c.b.i.','Cadential idea':'cad.','Fragmentation':'frag','Cadential':'cad.','Presentation':'pres.','Continuation':'cont.','Antecedent':'ant.','Consequent':'cons.','Sentence':'sent.','Period':'per.','Exposition':'Expo','Development':'Dev','Recapitulation':'Recap','Transition':'TR'};
+const ftShort=t=>FSHORT[t]||(/\(([^()]{1,4})\)\s*$/.exec(t)||/^Theme (.{1,4})$/i.exec(t)||[])[1]||'';
+const ftFit=(t,w)=>{const n=q=>[...q].reduce((x,c)=>x+(/[.,ilfjrt1'′ ()]/.test(c)?4:7.2),10.5),q=ftShort(t);return w>=n(t)?t:q&&w>=n(q)?q:w>=30?t:''};
+const ftHid=k=>(S.proj.ftHide||[]).includes(k);
 function drawFt(){const box=$('#ftb'),sid=FT.sid,keep=[box.scrollLeft,box.scrollTop];
   if(!mapOf(sid)||!strips(sid).length){$('#fth').innerHTML='<b>Timeline</b><span class="fi"></span><button class="ghost" data-fx aria-label="Close">✕</button>';box.innerHTML='<p class="fe">The timeline needs measures. <button data-ffind>Find measures</button></p>';FT.items=[];FT.slots=[];return}
   const D=ftData(),p=S.proj,tm=ftSlots(D,'t'),canT=tm.length>1;if(FT.axis==='t'&&!canT)FT.axis='mm';const sl=FT.slots=FT.axis==='t'?tm:ftSlots(D,'mm'),tot=sl.length?sl[sl.length-1].x+sl[sl.length-1].w:0,NW=innerWidth<=820?132:innerWidth<1200?250:300;
-  const px=FT.px=Math.max(.2,(box.clientWidth-NW-18)/(tot||1))*FT.z,W=Math.ceil(tot*px),I=FT.items=[],isSel=k=>FT.sel.includes(k),ks=new Set(sl.map(s=>s.k));
-  const bar=(it,r,cls,css,txt)=>{const id=I.push({...it,a:sl[r.i].k,b:sl[r.j].k,u:r.w,...(it.s&&{a:it.s.a,b:it.s.b})})-1,w=Math.max(1.5,r.w*px);return`<button class="fb ${cls}${isSel(it.key)?' on':''}" data-fi="${id}" style="left:${r1(r.x*px)}px;width:${r1(w-(w>4?1:0))}px;${css}" data-tip="${esc(tipText(it.name))}: ${esc(mmText(rangeText(sid,sl[r.i].k,sl[r.j].k)))}, ${esc(ftLen(r.w))}${it.tg?'. '+esc(it.tg):''}" aria-label="${esc(it.name)}">${txt&&w>16?`<span>${esc(txt)}</span>`:''}</button>`};
-  let h='';const row=(n,t,H=26,c='')=>`<div class="fr ${c}"><div class="fn">${n}</div><div class="ft" style="width:${W}px;height:${H}px">${t}</div></div>`;
+  const px=FT.px=Math.max(.05,(box.clientWidth-NW-18)/(tot||1))*FT.z,W=Math.ceil(tot*px),I=FT.items=[],isSel=k=>FT.sel.includes(k),ks=new Set(sl.map(s=>s.k));
+  const bar=(it,r,cls,css,txt)=>{const id=I.push({...it,x:r.x,w:r.w,a:sl[r.i].k,b:sl[r.j].k,u:r.u??r.w,...(it.s&&{a:it.s.a,b:it.s.b})})-1,w=Math.max(1.5,r.w*px);return`<button class="fb ${cls}${isSel(it.key)?' on':''}" data-fi="${id}" style="left:${r1(r.x*px)}px;width:${r1(w-(w>4?1:0))}px;${css}" data-tip="${esc(tipText(it.name))}: ${esc(mmText(rangeText(sid,sl[r.i].k,sl[r.j].k)))}, ${esc(ftLen(r.u??r.w))}${it.tg?'. '+esc(it.tg):''}" aria-label="${esc(it.name)}">${txt=txt&&ftFit(txt,w),txt?`<span>${esc(txt)}</span>`:''}</button>`};
+  FT.nw=NW;FT.tot=tot;FT.rows=[];let h='';const see=(k,n)=>{FT.rows.push([k,n]);return!ftHid(k)},row=(n,t,H=26,c='')=>`<div class="fr ${c}"><div class="fn">${n}</div><div class="ft" style="width:${W}px;height:${H}px">${t}</div></div>`;
   /* ruler */
   const st=(FT.axis==='t'?[5,10,15,30,60,120,300,600,1200]:[1,2,5,10,20,50,100,200,500]).find(s=>s*px>=46)||1200;let tk='';
   if(FT.axis==='t')for(let t=0;t<tot;t+=st)tk+=`<i style="left:${r1(t*px)}px">${clock(t)}</i>`;else sl.forEach((s,i)=>{const n=D.Z[s.k].num;if((n%st===0&&(!i||D.Z[sl[i-1].k].num!==n))||i===0&&(st-n%st)*px>30)tk+=`<i style="left:${r1(s.x*px)}px">${n}</i>`});
   h+=row(`<span class="fk">${FT.axis==='t'?'Time':'Measure'}</span><em data-tip="Sections: how long its section marks last in all">Sections</em><em data-tip="Marked: how long its highlights and shapes last in all">Marked</em>`,tk,22,'fx');
   /* form */
   const F=D.secs.filter(s=>(FT.mv==='all'||s.lv>0)&&sl.some(q=>q.k>=s.a&&q.k<=s.b));
-  for(let lv=0;lv<8;lv++){const L=F.filter(s=>lv===7?s.m.ls:s.lv===lv&&!s.m.ls),ends=[];if(!L.length)continue;let t='';for(const s of L.sort((x,y)=>x.a-y.a||y.b-x.b)){let n=ends.findIndex(e=>e<s.a);if(n<0)n=ends.length;ends[n]=s.b;const nm=s.m.label||SECL[s.lv].n;
-      for(const r of ftRuns(sl,k=>k>=s.a&&k<=s.b))t+=bar({t:'s',key:s.id,name:nm,s},r,'fs',`top:${2+n*22}px;--c:${esc(brCol(s.m))}`,nm)}
-    h+=row(lv===7?'Labels':esc(SECL[lv].n),t,ends.length*22+4)}
-  for(const [T,tg] of [['Cadences'],['Tags',true]]){const CD=cadList(sid,tg).map(o=>({o,s:o.v&&sl.find(s=>s.k===o.v.b)})).filter(x=>x.s);let cx=-99;if(CD.length)h+=row(T,CD.map(({o,s})=>{const x=(s.x+s.w)*px,t=o.m.text.slice(0,6),fit=x-t.length*6.5-4>cx;cx=x;return`<button class="fcd" data-fj="${o.page}|${r1(o.m.y)}|${esc(o.m.id)}" style="left:${r1((s.x+s.w)*px)}px;--c:${esc(o.m.color)}" data-tip="${esc(tipText(o.m.text))}: ${esc(mmText(rangeText(sid,o.v.b,o.v.b)))}" aria-label="${esc(o.m.text)}">${fit?esc(t):''}</button>`}).join(''),22);}
+  for(const lv of [...levs(),{id:'ls',n:'Labels'}]){const L=F.filter(s=>lv.id==='ls'?s.m.ls:s.lid===lv.id&&!s.m.ls);if(!L.length||!see('lv'+lv.id,lv.n))continue;const N=ftLanes(L);let t='';for(const s of L.sort((x,y)=>x.a-y.a||y.b-x.b)){const o=N.at.get(s),nm=s.m.label||lv.n;
+      for(const q of ftRuns(sl,k=>k>=s.a&&k<=s.b)){const r={...q,u:q.w};if(o.s&&sl[q.i].k===s.a){r.x+=sl[q.i].w/2;r.w-=sl[q.i].w/2}if(o.z&&sl[q.j].k===s.b)r.w-=sl[q.j].w/2;t+=bar({t:'s',key:s.id,name:nm,s},r,'fs',`top:${2+o.n*22}px;--c:${esc(brCol(s.m))}`,nm)}}
+    h+=row(esc(lv.n),t,N.n*22+4)}
+  for(const [T,tg] of [['Cadences'],['Tags',true]]){const CD=cadList(sid,tg).map(o=>({o,s:o.v&&sl.find(s=>s.k===o.v.b)})).filter(x=>x.s);let cx=-99;if(CD.length&&see(tg?'tags':'cad',T))h+=row(T,CD.map(({o,s})=>{const x=(s.x+s.w)*px,t=o.m.text.slice(0,6),fit=x-t.length*6.5-4>cx;cx=x;return`<button class="fcd" data-fj="${o.page}|${r1(o.m.y)}|${esc(o.m.id)}" style="left:${r1((s.x+s.w)*px)}px;--c:${esc(o.m.color)}" data-tip="${esc(tipText(o.m.text))}: ${esc(mmText(rangeText(sid,o.v.b,o.v.b)))}" aria-label="${esc(o.m.text)}">${fit?esc(t):''}</button>`}).join(''),22);}
   /* keys and scales, when their rows are on */
   const strip=(T,R,go)=>{const ends=[];let t='';for(const r of R){let n=ends.findIndex(e=>e<r.a);if(n<0)n=ends.length;ends[n]=r.b;for(const q of ftRuns(sl,k=>k>=r.a&&k<=r.b)){const w=Math.max(2,q.w*px-1),mm=mmText(rangeText(sid,sl[q.i].k,sl[q.j].k));t+=`<button class="fks${/minor$/.test(r.t)?' mi':''}" data-fj="${go(r,sl[q.i].k)}" style="left:${r1(q.x*px)}px;width:${r1(w)}px;top:${2+n*18}px" data-tip="${esc(tipText((r.all||[r.t]).join(', then ')))}: ${esc(mm)}" aria-label="${esc(r.t)}">${w>r.t.length*5.6+4?esc(r.t):w>22?esc(r.t.replace(/ major$/,'').replace(/^(\S+) minor$/,(_,k)=>k[0].toLowerCase()+k.slice(1)).slice(0,Math.floor(w/7))):''}</button>`}}if(t)h+=row(T,t,ends.length*18+4)};
-  if(setOn('keys'))strip('Keys',keyRuns(sid),(r,k)=>`${D.Z[k].page}|${r1(D.Z[k].top*sizesOf(sid)[D.Z[k].page-1][1])}|`);
+  if(setOn('keys'))strip('Keys',D.keys=D.keys||keyRuns(sid),(r,k)=>`${D.Z[k].page}|${r1(D.Z[k].top*sizesOf(sid)[D.Z[k].page-1][1])}|`);
   if(setOn('scales'))strip('Scales and modes',scaleRuns(sid),r=>`${r.o.page}|${r1(r.o.m.y??r.o.m.y1)}|${esc(r.o.m.id)}`);
   /* themes and motifs */
-  const R0=[],FL=featList();for(const g of p.groups||[]){const ls=FL.filter(f=>f.group===g.id&&D.by[f.id]);if(ls.length)R0.push({g,ls})}for(const f of FL)if(!f.group&&D.by[f.id])R0.push({ls:[f]});const hi=k=>FT.hi===k?' hi':'';
+  const R0=[],FL=featList();for(const g of p.groups||[]){const ls=FL.filter(f=>f.group===g.id&&(D.by[f.id]||D.raw[f.id]));if(ls.length)R0.push({g,ls})}for(const f of FL)if(!f.group&&D.by[f.id])R0.push({ls:[f]});const hi=k=>FT.hi===k?' hi':'';
   const cell=(n,on)=>`<em${on?'':' class="mute"'}>${n?FT.axis==='t'?clock(n):ftN(n):''}</em>`;let first=true;
-  for(const q of R0){const cs=q.ls.map(l=>l.id),has=k=>cs.some(c=>D.by[c].on.has(k)),mk=ftSum(sl,has);if(!mk)continue;const sc=D.secs.filter(s=>s.lv>0&&s.lv<=3&&!s.br&&(q.g?groupCols(q.g.id):q.ls[0].l?[q.ls[0].c]:[]).includes(s.m.color)),ss=ftSum(sl,k=>sc.some(s=>k>=s.a&&k<=s.b)),l0=q.ls[0],nm=q.g?q.g.name:l0.name,key=q.g?'g:'+q.g.id:'c:'+l0.id,op=q.g&&FT.open[q.g.id];
-    h+=row((q.g?`<button class="fo" data-fo="${esc(q.g.id)}" aria-expanded="${!!op}" data-tip="${op?'Hide':'Show'} its motifs">${op?'▾':'▸'}</button>`:'<span class="fo"></span>')+`<span class="fk" title="${esc(nm)}"><i style="background:${esc(l0.c)}"></i>${esc(nm)}</span>`+cell(q.g||!l0.un?ss:0,1)+cell(mk,1),ftRuns(sl,has).map(r=>bar({t:'m',key:key+'|'+sl[r.i].k,name:nm,tg:q.g?'':tagRun(D.by[l0.id],sl,r),g:q.g&&q.g.id,fs:cs,c:l0.c},r,'fm',`background:${esc(l0.c)}`)).join('')+(q.g?'':tagBars(D.by[l0.id],sl,px)),24,(first?'f1':'')+hi(q.g?'g:'+q.g.id:l0.id));first=false;
-    if(op)for(const l of q.ls){const on=D.by[l.id].on,n=ftSum(sl,k=>on.has(k)),nn=l.name;if(n)h+=row(`<span class="fo"></span><span class="fk sub" title="${esc(nn)}">${fxIcon(l)}${esc(nn)}</span><em></em>`+cell(n),ftRuns(sl,k=>on.has(k)).map(r=>bar({t:'m',key:'c:'+l.id+'|'+sl[r.i].k,name:nn,tg:tagRun(D.by[l.id],sl,r),fs:[l.id],c:l.c},r,'fm',`background:${esc(l.c)}`)).join('')+tagBars(D.by[l.id],sl,px),18,hi(l.id))}}
+  for(const q of R0){const g=q.g,set=g&&gKind(g)==='set',cs=q.ls.map(l=>l.id),W=g?D.raw:D.by,has=k=>cs.some(c=>W[c]&&W[c].on.has(k)),mk=ftSum(sl,has),l0=q.ls[0],nm=g?g.name:l0.name,key=g?'g:'+g.id:'c:'+l0.id;if(!mk||!see(key,nm))continue;
+    const sc=D.secs.filter(s=>s.lv>0&&s.lk<=3&&!s.br&&!s.m.bare&&(g?groupCols(g.id):l0.l?[l0.c]:[]).includes(s.m.color)),ss=set?0:ftSum(sl,k=>sc.some(s=>k>=s.a&&k<=s.b)),op=g&&(FT.open[g.id]??set),one=(l,on,x,cls,css,sub)=>ftRuns(sl,on).map(r=>bar({t:'m',key:x+'|'+sl[r.i].k,name:l.name,tg:[l.of?tagText(l.tg):'',tagRun(D.raw[l.id]||{},sl,r)].filter(Boolean).join(', '),fs:[l.id],c:l.c},r,cls,css)).join('');
+    let line='';if(!g)line=ftRuns(sl,has).map(r=>bar({t:'m',key:key+'|'+sl[r.i].k,name:nm,tg:tagRun(D.by[l0.id],sl,r),fs:cs,c:l0.c},r,'fm',`background:${esc(l0.c)}`)).join('')+tagBars(D.by[l0.id],sl,px);
+    else if(!set)line=ftRuns(sl,has).map(r=>bar({t:'m',key:key+'|'+sl[r.i].k,name:nm,tg:'',g:g.id,fs:[...new Set(q.ls.map(l=>l.of||l.id))],c:l0.c},r,'fm',`background:${esc(l0.c)}`)).join('');
+    /* a closed set still shows each motif in its own color, as a thin line */
+    else if(!op){const M=q.ls.filter(l=>D.raw[l.id]),e=Math.max(2,Math.min(5,Math.floor(20/M.length)));line=M.slice(0,10).map((l,i)=>one(l,k=>D.raw[l.id].on.has(k),'c:'+l.id,'fm th',`top:${2+i*e}px;height:${e-1}px;background:${esc(l.c)}`)).join('')}
+    h+=row((g?`<button class="fo" data-fo="${esc(g.id)}" aria-expanded="${!!op}" data-tip="${op?'Hide':'Show'} its ${set?'motifs':'parts'}">${op?'▾':'▸'}</button>`:'<span class="fo"></span>')+`<span class="fk" title="${esc(nm)}">${set?'':`<i style="background:${esc(l0.c)}"></i>`}${esc(nm)}</span>`+cell(g||!l0.un?ss:0,1)+cell(mk,1),line,24,(first?'f1':'')+hi(g?'g:'+g.id:l0.id));first=false;
+    if(op)for(const l of fxUnder(q.ls)){const w=D.raw[l.id],n=w?ftSum(sl,k=>w.on.has(k)):0;if(n)h+=row(`<span class="fo"></span><span class="fk sub${l.of?' v':''}" title="${esc(l.name)}">${fxIcon(l)}${esc(l.name)}</span>`+cell(n),one(l,k=>w.on.has(k),'c:'+l.id,'fm',`background:${esc(l.c)}`)+tagBars(w,sl,px),18,hi(l.id))}}
   if(first&&!F.length)h+='<p class="fe">Section marks, highlights and shapes appear here.</p>';
   h=`<div class="fw" style="width:${NW+W+18}px;--nw:${NW}px">${h}<div id="ftp" hidden></div></div>`;/* left alone when nothing changed, so a save does not get in the way of a click */if(h!==FT.html||!$('#ftp'))box.innerHTML=FT.html=h;box.scrollLeft=keep[0];box.scrollTop=keep[1];ftHead(D,tm);ftLit()}
-function ftHead(D,tm){const bad=levelClash(D),v=D.mvs.find(s=>s.id===FT.mv),all=measCount(FT.sid,v?v.a:0,v?v.b:D.Z.length-1),pw=pieceW(FT.sid),heard=Math.round([...new Set(tm.map(s=>s.k))].reduce((t,k)=>t+pw[k],0)),L=FT.sel.map(k=>FT.items.find(i=>i.key===k)).filter(Boolean),i=L[0];let s='';FT.sel=L.map(i=>i.key);
+function ftHead(D,tm){const v=D.mvs.find(s=>s.id===FT.mv),all=measCount(FT.sid,v?v.a:0,v?v.b:D.Z.length-1),pw=pieceW(FT.sid),heard=Math.round([...new Set(tm.map(s=>s.k))].reduce((t,k)=>t+pw[k],0)),L=FT.sel.map(k=>FT.items.find(i=>i.key===k)).filter(Boolean),i=L[0];let s='';FT.sel=L.map(i=>i.key);
   if(L.length===1){const n=i.t==='s'?i.s.key?D.same=allSecs().filter(o=>o.key===i.s.key).length:0:2,u=i.t==='m'?i.u:FT.slots.filter(q=>q.k>=i.a&&q.k<=i.b).reduce((t,q)=>t+q.w,0);
     s=`<span class="fs1"><i style="background:${esc(i.t==='s'?brCol(i.s.m):i.c)}"></i><b>${esc(i.name)}</b> ${esc(mmText(rangeText(FT.sid,i.a,i.b)))} · ${esc(ftLen(u))}</span>${playIcon(FT.sid,i.a,i.b)}${n>1?`<button data-fc data-tip="Compare: ${i.t==='s'?`the ${n} sections with this name, lined up`:'every passage of it, lined up'}">Compare</button>`:''}${i.t==='s'?'<button data-fe>Edit</button>':''}`}
   else if(L.length)s=`<span class="fs1">${L.map(i=>`<b>${esc(i.name)}</b>`).join(' + ')}</span><button data-fc>Compare</button>`;
   $('#fth').innerHTML=`<b>Timeline</b>${D.mvs.length?`<select data-fmv aria-label="Movement">${D.mvs.map(s=>`<option value="${esc(s.id)}"${s.id===FT.mv?' selected':''}>${esc(s.m.label||'Movement')}</option>`).join('')}<option value="all"${FT.mv==='all'?' selected':''}>Whole PDF</option></select>`:''}<span class="fa"><button data-fa="mm" class="${FT.axis==='mm'?'on':''}">Measures</button><button data-fa="t" class="${FT.axis==='t'?'on':''}"${tm.length>1?'':' disabled'} data-tip="Time: ${tm.length>1?'how long each part lasts in the recording':'add a recording and tap along with it first'}">Time</button></span>`
-    +(FT.axis==='t'&&heard<all?`<span class="small mute">${heard} of ${all} measures synced</span>`:'')+`<span class="fi">${s}</span>`+`<button class="ghost" data-fsets2 data-tip="Label sets: words for one period, timeline rows for keys and scales, and bracket colors">Label sets…</button>`+(bad?`<button data-ffix data-tip="Levels: the same name is at two levels, which cuts the higher one short">Fix levels</button>`:'')+`<button class="tb" data-fz="-1" aria-label="Zoom out">−</button><button class="tb" data-fz="1" aria-label="Zoom in">+</button><button class="ghost" data-fx aria-label="Close">✕</button>`}
+    +(FT.axis==='t'&&heard<all?`<span class="small mute">${heard} of ${all} measures synced</span>`:'')+`<span class="fi">${s}</span>`+`<button data-fch data-tip="Form chart: a column for each section, filled in from your labels">Form chart</button><button class="ghost" data-flv data-tip="Levels: name, order, add and remove the rows of the form">Levels…</button><button class="ghost" data-frows data-tip="Rows: choose what the timeline shows">Rows…</button><span class="fzz"><button class="tb" data-fz="-1" aria-label="Zoom out" data-tip="Zoom out: or Ctrl/Cmd + scroll, or pinch">−</button><button class="ghost" data-fzf data-tip="Fit: the whole movement. Double-click a box to fill the width with it"${FT.z>1?'':' disabled'}>Fit</button><button class="tb" data-fz="1" aria-label="Zoom in" data-tip="Zoom in: or Ctrl/Cmd + scroll, or pinch">+</button></span><button class="tb" data-ffull aria-pressed="${!!FT.full}" aria-label="Full height" data-tip="${FT.full?'Back to the score':'Full height: the timeline takes the whole window'}">⤢</button><button class="ghost" data-fx aria-label="Close">✕</button>`}
 /* the same name at two levels: {lo,hi,L} with L the marks at the higher level, from the first of those names to the last */
 const BIGSEC=/expo|devel|recap|intro|coda|^[a-e]['′]?$/;
-function levelClash(D){const by={};for(const s of D.secs)if(s.key&&s.lv>0&&!s.m.ls&&!s.br)(by[s.key]=by[s.key]||new Set()).add(s.lv);const n={};for(const k in by){const v=[...by[k]].sort();if(v.length>1){const q=v[0]+'|'+v[1];(n[q]=n[q]||[]).push(k)}}
+function levelClash(D){const by={};for(const s of D.secs)if(s.key&&s.lv>0&&!s.m.ls&&!s.br&&!s.m.bare)(by[s.key]=by[s.key]||new Set()).add(s.lv);const n={};for(const k in by){const v=[...by[k]].sort((a,b)=>a-b);if(v.length>1){const q=v[0]+'|'+v[1];(n[q]=n[q]||[]).push(k)}}
   const top1=Object.entries(n).sort((a,b)=>b[1].length-a[1].length)[0];if(!top1)return null;const [lo,hi]=top1[0].split('|').map(Number),K=new Set(top1[1]),A=D.secs.filter(s=>s.lv===lo),i=A.findIndex(s=>K.has(s.key)),j=A.findLastIndex(s=>K.has(s.key));
   return{lo,hi,L:A.slice(i,j+1).map(s=>({s,on:K.has(s.key)||!BIGSEC.test(s.key)}))}}
-async function fixLevels(){const D=ftData(),q=levelClash(D),sid=FT.sid;if(!q)return;const low=SECL[q.hi].n,pr=dialog({title:'Move to '+low,html:`<div class="lvl"><p class="small mute">These are marked as ${esc(SECL[q.lo].n)}. The same names are ${esc(low)} elsewhere.</p>`+q.L.map(({s,on},k)=>`<label class="nlb"><input type="checkbox"${on?' checked':''} data-lv="${k}">${esc(s.m.label)}<span class="mute small">${esc(mmText(rangeText(sid,s.a,s.a)))}</span></label>`).join('')+'</div>',ok:'Move'}),pick=()=>[...document.querySelectorAll('#dlgf [data-lv]')].filter(b=>b.checked).map(b=>q.L[+b.dataset.lv].s);
-  let P=pick();$('#dlgf').addEventListener('change',()=>{P=pick()});if(!await pr||!P.length)return;const ids=new Set(P.map(s=>s.id));asOne(()=>{for(const pg of new Set(P.map(s=>s.page)))mutateIn(sid,pg,a=>a.map(m=>ids.has(m.id)?{...m,level:q.hi}:m))});ftSoon()}
+async function fixLevels(){const D=ftData(),q=levelClash(D),sid=FT.sid;if(!q)return;const lvAt=x=>levs().find(l=>l.at===x),low=lvAt(q.hi).n,pr=dialog({title:'Move to '+low,html:`<div class="lvl"><p class="small mute">These are marked as ${esc(lvAt(q.lo).n)}. The same names are ${esc(low)} elsewhere.</p>`+q.L.map(({s,on},k)=>`<label class="nlb"><input type="checkbox"${on?' checked':''} data-lv="${k}">${esc(s.m.label)}<span class="mute small">${esc(mmText(rangeText(sid,s.a,s.a)))}</span></label>`).join('')+'</div>',ok:'Move'}),pick=()=>[...document.querySelectorAll('#dlgf [data-lv]')].filter(b=>b.checked).map(b=>q.L[+b.dataset.lv].s);
+  let P=pick();$('#dlgf').addEventListener('change',()=>{P=pick()});if(!await pr||!P.length)return;const ids=new Set(P.map(s=>s.id));asOne(()=>{for(const pg of new Set(P.map(s=>s.page)))mutateIn(sid,pg,a=>a.map(m=>ids.has(m.id)?{...m,level:lvAt(q.hi).id}:m))});ftSoon()}
 /* the line that follows the music */
 function ftLit(){const el=$('#ftp');if(!el||!ftOn())return;const r=recNow();if(!r||!recFollows(r,FT.sid)||R.state!=='play'){el.hidden=true;return}
   const L=timeline(r,FT.sid),t=heard(),g=eventAt(L,t),e=g>=0&&L[g],s=e&&FT.slots.find(s=>FT.axis==='t'?s.ev===g:s.k===e.k);if(!s){el.hidden=true;return}
@@ -3335,21 +3539,102 @@ $('#ft').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   if(d.fi!=null){FT.hi=null;for(const q of document.querySelectorAll('#ftb .hi'))q.classList.remove('hi');const i=FT.items[+d.fi];if(e.shiftKey||e.ctrlKey||e.metaKey)FT.sel=FT.sel.includes(i.key)?FT.sel.filter(k=>k!==i.key):[...FT.sel,i.key];else{FT.sel=[i.key];const z=strips(FT.sid)[i.a],el=pageEl(z.page),far=z.page-S.curPage;if(el&&Math.abs(far)>2)viewer.scrollTop=Math.max(0,el.offsetTop-Math.sign(far)*300);goMeasure(FT.sid,z.num,z.seg)}
     for(const q of document.querySelectorAll('#ftb .fb'))q.classList.toggle('on',FT.sel.includes(FT.items[+q.dataset.fi].key));const D=ftData();return ftHead(D,ftSlots(D,'t'))}
   if(d.fj){const [pg,y,id]=d.fj.split('|');jumpTo(FT.sid,+pg,+y,id);if(!id)return;setTool('sel');clearBsel();S.sel={i:+pg,id};S.more=[];redrawAll();return renderInsp()}
-  if(d.fo){FT.open[d.fo]=!FT.open[d.fo];return drawFt()}
-  if('fx'in d){lsSet('sa_ft','0');return ftSync()}
+  if(d.fo){FT.open[d.fo]=b.getAttribute('aria-expanded')!=='true';return drawFt()}
+  if('fch'in d)return fcOpen();if('flv'in d)return lvOpen();if('frows'in d)return tagOpen(b,{html:rowsHtml()});if('fzf'in d){FT.z=1;return drawFt()}if('ffull'in d)return ftFull(!FT.full);
+  if('fx'in d){ftFull(false);lsSet('sa_ft','0');return ftSync()}
   if('ffind'in d){S.side='meas';openSide();return renderSide()}
-  if('ffix'in d)return fixLevels();if('fsets2'in d)return setsOpen(b);
-  if(d.fa){FT.axis=d.fa;lsSet('sa_ftaxis',d.fa);FT.z=1;return drawFt()}
+    if(d.fa){FT.axis=d.fa;lsSet('sa_ftaxis',d.fa);FT.z=1;return drawFt()}
   if(d.fz){const b=$('#ftb'),z=FT.z;FT.z=Math.max(1,Math.min(40,z*(d.fz>0?1.6:1/1.6)));const i=FT.items.find(i=>i.key===FT.sel[0]),s=i&&FT.slots.find(s=>s.k===i.a),c=s?s.x*FT.px*FT.z/z-60:(b.scrollLeft+b.clientWidth/3)*FT.z/z-b.clientWidth/3;drawFt();b.scrollLeft=c;return}
   const L=FT.sel.map(k=>FT.items.find(i=>i.key===k)).filter(Boolean),i=L[0];if(!i)return;
-  if('fe'in d){if(!i.s.br)return editSection(i.s.page,i.s.m);const {page,br}=i.s;setTool('sel');clearBsel();S.sel=null;S.more=[];jumpTo(FT.sid,page,br.y1,br.id);return setTimeout(()=>{const m=findMark(page,br.id);if(m)txEdit({page,m})},700)}
+  if('fe'in d){ftFull(false);if(!i.s.br)return editSection(i.s.page,i.s.m);const {page,br}=i.s;setTool('sel');clearBsel();S.sel=null;S.more=[];jumpTo(FT.sid,page,br.y1,br.id);return setTimeout(()=>{const m=findMark(page,br.id);if(m)txEdit({page,m})},700)}
   if('fc'in d){if(L.length>1)return openCompare('x',null,'x',L.map(i=>i.t==='s'?{id:i.s.id,sid:FT.sid}:{sid:FT.sid,key:i.key,a:i.a,b:i.b,fs:i.fs,name:i.name}));
     if(i.t==='s')return openCompare(i.s.key,null,'s');return i.g?openCompare(i.g,null,'g'):openCompare(i.fs[0])}});
-$('#ft').addEventListener('dblclick',e=>{const b=e.target.closest('[data-fi]');if(!b)return;const i=FT.items[+b.dataset.fi];if(i&&recFor(FT.sid,i.a,i.b))playPassage({sid:FT.sid,a:i.a,b:i.b})});
+/* double-click fills the width with that box, and again shows the whole movement */
+$('#ft').addEventListener('dblclick',e=>{const b=e.target.closest('[data-fi]');if(!b)return;const i=FT.items[+b.dataset.fi],v=$('#ftb').clientWidth-FT.nw-18,z=Math.max(1,Math.min(60,.94*FT.tot/i.w));if(Math.abs(z-FT.z)<.01)FT.z=1;else FT.z=z;drawFt();$('#ftb').scrollLeft=i.x*FT.px-.03*v});
+/* zoom around the pointer */
+function ftZoom(f,cx){const b=$('#ftb'),off=Math.max(0,cx-b.getBoundingClientRect().left-FT.nw),t=(b.scrollLeft+off)/FT.px,z=Math.max(1,Math.min(60,FT.z*f));if(z===FT.z)return;FT.z=z;drawFt();b.scrollLeft=t*FT.px-off}
+let ftZq=null;const ftZoomSoon=(f,cx)=>{if(ftZq){ftZq.f*=f;ftZq.cx=cx;return}ftZq={f,cx};requestAnimationFrame(()=>{const q=ftZq;ftZq=null;if(FT.slots.length)ftZoom(q.f,q.cx)})};
+$('#ftb').addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const u=e.deltaMode===1?16:e.deltaMode===2?400:1;ftZoomSoon(Math.exp(-Math.max(-50,Math.min(50,e.deltaY*u))*.008),e.clientX)},{passive:false});
+{let g=1;$('#ftb').addEventListener('gesturestart',e=>{e.preventDefault();g=1},{passive:false});$('#ftb').addEventListener('gesturechange',e=>{e.preventDefault();const f=e.scale/g;g=e.scale;ftZoomSoon(f,e.clientX)},{passive:false});$('#ftb').addEventListener('gestureend',e=>e.preventDefault(),{passive:false})}
+function ftFull(on){if(!!FT.full===on)return;FT.full=on;$('#ft').classList.toggle('full',on);if(ftOn())drawFt()}
+/* which rows show */
+function rowsHtml(){const L=[...(FT.rows||[])],b=([k,n])=>`<button data-frow="${esc(k)}" aria-pressed="${!ftHid(k)}">${esc(n)}</button>`,F=L.filter(r=>!/^[gc]:/.test(r[0])),M=L.filter(r=>/^[gc]:/.test(r[0]));
+  return'<h4>Form</h4>'+F.map(b).join('')+LROWS.map(([id,n,tip])=>`<button data-frow="set:${id}" aria-pressed="${setOn(id)}" data-tip="${esc(n+': '+tip)}">${esc(n)}</button>`).join('')+(M.length?'<h4>Themes and motifs</h4>'+M.map(b).join(''):'')+'<h4></h4><button class="ghost" data-fsets>Label sets…</button>'}
+$('#tgpop').addEventListener('click',e=>{const b=e.target.closest('[data-frow]');if(!b||!TP)return;e.stopImmediatePropagation();const k=b.dataset.frow,p=S.proj;if(k.startsWith('set:'))setFlip(k.slice(4));else{p.ftHide=ftHid(k)?p.ftHide.filter(x=>x!==k):[...(p.ftHide||[]),k];if(!p.ftHide.length)delete p.ftHide;saveProject()}drawFt();TP.html=rowsHtml();drawTags()},true);
 $('#ft').addEventListener('change',e=>{if('fmv'in e.target.dataset){FT.mv=e.target.value;FT.sel=[];FT.z=1;drawFt()}});
-$('#ft').addEventListener('keydown',e=>{if(e.key!=='Escape')return;e.stopPropagation();if(FT.sel.length){FT.sel=[];drawFt()}else{lsSet('sa_ft','0');ftSync()}});
+$('#ft').addEventListener('keydown',e=>{if(e.key!=='Escape')return;e.stopPropagation();if(FT.sel.length){FT.sel=[];drawFt()}else if(FT.full)ftFull(false);else{lsSet('sa_ft','0');ftSync()}});
 {const g=$('#ftg'),H=+lsGet('sa_fth');if(H)$('#ft').style.height=H+'px';g.addEventListener('pointerdown',e=>{g.setPointerCapture(e.pointerId);const y=e.clientY,h=$('#ft').offsetHeight,mv=q=>{$('#ft').style.height=Math.max(110,Math.min(innerHeight*.75,h+y-q.clientY))+'px'},up=()=>{g.removeEventListener('pointermove',mv);lsSet('sa_fth',$('#ft').offsetHeight)};g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up,{once:true})})}
 let ftW=0;new ResizeObserver(()=>{const w=$('#ftb').clientWidth;if(ftOn()&&w&&Math.abs(w-ftW)>1){ftW=w;drawFt()}}).observe($('#ftb'));
+
+/* ---------- form chart: a column for each section, filled in from the labels ---------- */
+/* p.charts[movement id or 'all'] = what you changed in the chart: {show:{},ren:{mark id:name},hide:[mark id],keys:{mark id:text},notes:[{id,at,t}]}, at = the block a note follows, or 'c:'+column id for the top of a column */
+const FC={mv:null,sid:null},FCSHOW=[['mm','Measures',1],['len','Length',1],['key','Keys',1],['rn','Numerals',0],['form','Form and fragments',1],['mot','Motifs',0]];
+const fcOn=()=>!$('#fch').hidden,fcKeep=()=>{const p=S.proj;p.charts=p.charts||{};return p.charts[FC.mv]=p.charts[FC.mv]||{}},fcGet=()=>(S.proj.charts||{})[FC.mv]||{};
+const fcShow=k=>{const q=(fcGet().show||{})[k];return q??!!FCSHOW.find(x=>x[0]===k)[2]};
+function fcOpen(){tagClose();const D=ftData();FC.sid=FT.sid;FC.mv=FT.mv||'all';$('#fch').hidden=false;fcDraw();$('#fchb').scrollTo(0,0);$('#fchh [data-fcx]').focus({preventScroll:true})}
+function fcClose(){$('#fch').hidden=true;$('#fchb').innerHTML=''}
+/* seconds from a to b the first time they are heard */
+function fcLen(rec,a,b){const q=rec&&spans(rec,a,b,FC.sid)[0];return q?q.e-q.t:null}
+/* names joined up, with a count when the same one comes back to back */
+const fcRun=L=>{const o=[];for(const t of L){const q=o[o.length-1];if(q&&q.t===t)q.n++;else o.push({t,n:1})}return o.map(q=>q.t+(q.n>1?' ×'+q.n:'')).join(', ')};
+/* the chart: columns of blocks, blocks with lines. A section belongs to the last one above it that starts before or with it */
+function fcData(){const sid=FC.sid,D=ftData(),v=D.mvs.find(s=>s.id===FC.mv),A=v?v.a:0,B=v?v.b:D.Z.length-1,E=s=>Math.min(s.b,B),L=D.secs.filter(s=>s.lv>0&&!s.br&&!s.m.bare&&!s.m.ls&&s.a>=A&&s.a<=B).sort((x,y)=>x.a-y.a||x.lv-y.lv||y.b-x.b),lv=[...new Set(L.map(s=>s.lv))].sort((x,y)=>x-y),cols=[];
+  const new1=s=>({s,id:s.id,name:s.m.label,a:s.a,b:E(s),blocks:[]});for(const s of L)if(s.lv===lv[0])cols.push(new1(s));const C0={s:null,id:'0',name:'',a:A,b:B,blocks:[]},last=(Q,s)=>{let o=null;for(const q of Q)if(q.a<=s.a)o=q;return o};
+  for(const s of L){if(s.lv===lv[0])continue;let c=last(cols,s);if(!c){if(!cols.includes(C0)){C0.b=cols.length?cols[0].a-1:B;cols.unshift(C0)}c=C0}
+    const k=s.lv===lv[1]?null:last(c.blocks.filter(q=>q.s.lv<s.lv),s);if(k)k.lines.push({s,id:s.id,name:s.m.label,a:s.a,b:E(s),d:lv.indexOf(s.lv)-lv.indexOf(k.s.lv)-1});else c.blocks.push({s,id:s.id,name:s.m.label,a:s.a,b:E(s),lines:[]})}
+  /* the part a measure belongs to, down to the line */
+  const all=[];for(const c of cols){for(const k of c.blocks){all.push(k,...k.lines);k.to=k.b}for(let i=0;i<c.blocks.length;i++){const n=c.blocks[i+1];c.blocks[i].to=n?Math.max(c.blocks[i].a,n.a-1):Math.max(c.b,c.blocks[i].b)}if(!c.blocks.length)all.push(c)}
+  const at=(a,b)=>{let o=null;for(const q of all)if(q.a<=a&&(!o||q.a>=o.a)&&(q.b>=a||!o||o.b<a))o=q;return o};
+  /* brackets and form marks, one inside the other */
+  const F=D.secs.filter(s=>(s.br||s.m.bare)&&!s.m.ls&&s.a>=A&&s.a<=B).sort((x,y)=>x.a-y.a||(y.b-y.a)-(x.b-x.a)||x.lv-y.lv),st=[];for(const s of F){const q={n:s.m.label,a:s.a,b:s.b,lv:s.lv,k:[]};while(st.length&&!(st[st.length-1].a<=q.a&&st[st.length-1].b>=q.b&&st[st.length-1].lv<q.lv))st.pop();if(st.length)st[st.length-1].k.push(q);else{const o=at(s.a);if(o)(o.form=o.form||[]).push(q)}st.push(q)}
+  const sh=t=>FSHORT[t]&&/^(Basic|Contrasting|Compound|Cadential|Frag)/.test(t)?FSHORT[t]:t,txt=(q,d)=>q.k.length?(d?`${sh(q.n)} (${fcRun(q.k.map(x=>txt(x,d+1)))})`:`${q.n}: ${fcRun(q.k.map(x=>txt(x,1)))}`):sh(q.n);
+  for(const o of all)if(o.form){const top=o.form.filter(q=>q.k.length).map(q=>txt(q,0)),flat=fcRun(o.form.filter(q=>!q.k.length).map(q=>sh(q.n)));o.formT=[...top,flat].filter(Boolean)}
+  for(const n of cmpPlaces(sid).N)if(n.n&&n.a>=A&&n.a<=B){const o=at(n.a);if(o)(o.rn=o.rn||[]).push(n.n)}
+  /* keys: above a block when it starts in another key than the block before it, inside it when the key moves on */
+  const K=D.keys=D.keys||keyRuns(sid),key=a=>{const q=K.find(k=>k.a<=a&&k.b>=a);return q?q.t:''};
+  for(const c of cols){let was=null;for(const k of c.blocks.length?c.blocks:[c]){const z=k.to??k.b,q=K.filter(x=>x.a<=z&&x.b>=k.a).map(x=>x.t),t=key(k.a)||q[0]||'';k.key=t&&t!==was?t:'';k.first=was==null;k.moves=q.filter((x,i)=>!i||x!==q[i-1]);if(t)was=t}}
+  /* motifs in it */
+  const FL=featList(),mo=FL.filter(f=>D.raw[f.id]&&!f.un&&!(f.group&&gKind(groupOf(S.proj,f.group))==='theme'));for(const c of cols)for(const k of c.blocks.length?c.blocks:[c])k.mot=mo.filter(f=>{for(let i=k.a;i<=(k.to??k.b);i++)if(D.raw[f.id].on.has(i))return true;return false});
+  return{cols,D}}
+function fcDraw(){const {cols,D}=fcData(),p=S.proj,G=fcGet(),sid=FC.sid,rec=ftRec(sid),on=Object.fromEntries(FCSHOW.map(([k])=>[k,fcShow(k)])),hide=new Set(G.hide||[]),ren=G.ren||{},v=D.mvs.find(s=>s.id===FC.mv);let nh=0;
+  const num=q=>{const mm=on.mm?rangeText(sid,q.a,q.b):'',t=on.len?fcLen(rec,q.a,q.b):null,s=[mm&&mmText(mm).replace(/^mm?\. ?/,''),t!=null&&clock(t+.5)].filter(Boolean).join(' · ');return s?`<button class="fcm" data-fcj="${q.a}" data-tip="Go to it in the score">${esc(s)}</button>`:''},
+    name=(q,tag)=>`<${tag} class="fct" contenteditable="plaintext-only" spellcheck="false" data-fcn="${esc(q.id)}" data-was="${esc(q.name)}" aria-label="Name">${esc(ren[q.id]||q.name)}</${tag}>`,x=q=>`<button class="fcx" data-fch="${esc(q.id)}" aria-label="Hide ${esc(q.name)}" data-tip="Hide it in the chart. Your mark stays">×</button>`,
+    note=at=>(G.notes||[]).filter(n=>n.at===at).map(n=>`<div class="fcn"><div contenteditable="plaintext-only" data-fcd="${esc(n.id)}" aria-label="Note">${esc(n.t)}</div><button class="fcx" data-fcdel="${esc(n.id)}" aria-label="Remove note">×</button></div>`).join('')+`<button class="fcx fca" data-fca="${esc(at)}">+ Note</button>`,
+    more=(q,st='')=>(on.form&&q.formT?q.formT.map(t=>`<div class="fcs" ${st}>${esc(t)}</div>`).join(''):'')+(on.rn&&q.rn?`<div class="fcs rn" ${st}>${esc(q.rn.join('  '))}</div>`:''),
+    key=k=>{const own=(G.keys||{})[k.id],t=own??(k.key?(k.first?'':'↓ ')+k.key:'');return on.key&&t?`<div class="fck"><span contenteditable="plaintext-only" spellcheck="false" data-fck="${esc(k.id)}" data-was="${esc((k.first?'':k.key?'↓ ':'')+k.key)}" aria-label="Key">${esc(t)}</span></div>`:on.key?`<button class="fcx fca" data-fcka="${esc(k.id)}">+ Key</button>`:''};
+  const line=l=>{if(hide.has(l.id)){nh++;return''}const pad=`style="padding-left:${8+Math.max(0,l.d)*14}px"`;return`<div class="fcl" ${pad}><i style="background:${esc(brCol(l.s.m))}"></i>${name(l,'span')}${num(l)}${x(l)}</div>${more(l,`style="padding-left:${26+Math.max(0,l.d)*14}px"`)}`};
+  const inner=k=>(on.key&&k.moves.length>1?`<div class="fcs">${esc(k.moves.join(' → '))}</div>`:'')+more(k)+(k.lines||[]).map(line).join('')+(on.mot&&k.mot.length?`<div class="fco">${k.mot.map(f=>`<span>${fxIcon(f)}${esc(f.name)}</span>`).join('')}</div>`:'');
+  const h=cols.map(c=>{if(hide.has(c.id)){nh++;return''}return`<section class="fcc"><header>${c.s?name(c,'h3')+num(c)+x(c):'<h3></h3>'}</header>${note('c:'+c.id)}`+(c.blocks.length?c.blocks.map(k=>{if(hide.has(k.id)){nh++;return''}return key(k)+`<div class="fcb" style="--c:${esc((c=>c==='#1a1a1a'?'#6f6f6f':c)(brCol(k.s.m)))}"><header>${name(k,'h4')}${num(k)}${x(k)}</header>${inner(k)}</div>${note(k.id)}`}).join(''):key(c)+`<div class="fcb none">${inner(c)}</div>`)+'</section>'}).join('');
+  $('#fchh').innerHTML=`<b>Form chart</b>${D.mvs.length?`<select data-fcmv aria-label="Movement">${D.mvs.map(s=>`<option value="${esc(s.id)}"${s.id===FC.mv?' selected':''}>${esc(s.m.label||'Movement')}</option>`).join('')}<option value="all"${FC.mv==='all'?' selected':''}>Whole PDF</option></select>`:''}<span class="fct1">${FCSHOW.map(([k,n])=>{const no=k==='len'&&!rec;return`<button class="chip${on[k]&&!no?' on':''}" data-fcs="${k}" aria-pressed="${on[k]&&!no}"${no?' disabled':''} data-tip="${k==='len'?no?'Length: add a recording and tap along with it first':'Length: from the recording, the first time through':k==='key'?'Keys: read from your numerals. Click one to correct it':esc(n)}">${n}</button>`}).join('')}</span>${nh?`<button class="ghost" data-fcall>Show hidden (${nh})</button>`:''}<span style="flex:1"></span><button data-fcpic>Save picture</button><button data-fcnb data-tip="Add to Notebook: a picture of the chart as it is now">Add to Notebook</button><button class="ghost" data-fcx aria-label="Close">✕</button>`;
+  $('#fchb').innerHTML=h?`<div id="fcg"><h2>${esc([p.composer,p.name,v&&v.m.label].filter(Boolean).join(', '))}</h2><div class="fcw">${h}</div></div>`:'<p class="mute" style="padding:18px">The chart is made from section marks. Mark a section, such as Exposition, and the themes in it.</p>'}
+$('#fch').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+  if('fcx'in d)return fcClose();
+  if(d.fcs){const G=fcKeep();G.show={...(G.show||{}),[d.fcs]:!fcShow(d.fcs)};saveProject();return fcDraw()}
+  if(d.fch){const G=fcKeep();G.hide=[...(G.hide||[]),d.fch];saveProject();return fcDraw()}
+  if('fcall'in d){delete fcKeep().hide;saveProject();return fcDraw()}
+  if(d.fca){const G=fcKeep(),n={id:'t_'+uid(),at:d.fca,t:''};G.notes=[...(G.notes||[]),n];fcDraw();const q=document.querySelector(`#fch [data-fcd="${n.id}"]`);if(q)q.focus();return}
+  if(d.fcdel){const G=fcKeep();G.notes=G.notes.filter(n=>n.id!==d.fcdel);saveProject();return fcDraw()}
+  if(d.fcka){const G=fcKeep();G.keys={...(G.keys||{}),[d.fcka]:'Key'};fcDraw();const q=document.querySelector(`#fch [data-fck="${d.fcka}"]`);if(q){q.focus();getSelection().selectAllChildren(q)}return}
+  if(d.fcj){const z=strips(FC.sid)[+d.fcj];fcClose();ftFull(false);if(S.score&&S.score.id!==FC.sid)await openScore(FC.sid);return goMeasure(FC.sid,z.num,z.seg)}
+  if('fcpic'in d||'fcnb'in d){b.disabled=true;try{const pic=await fcPic();if('fcpic'in d)await downloadFile(((document.querySelector('#fcg h2').textContent||'')+' form chart.png').replace(/[\\/:*?"<>|]+/g,' ').trim(),new Uint8Array(await pic.arrayBuffer()),'image/png');else await fcNote(pic)}catch(x){flashMsg('The picture could not be made')}b.disabled=false}});
+$('#fch').addEventListener('change',e=>{if('fcmv'in e.target.dataset){FC.mv=e.target.value;fcDraw()}});
+$('#fch').addEventListener('input',e=>{const id=e.target.dataset.fcd;if(!id)return;const n=(fcKeep().notes||[]).find(n=>n.id===id);if(n){n.t=e.target.innerText.slice(0,2000);saveProject()}});
+/* a name or a key left empty goes back to the one from the score */
+$('#fch').addEventListener('focusout',e=>{const d=e.target.dataset;if(!d||!fcOn())return;const t=(e.target.innerText||'').trim().slice(0,120);
+  for(const [a,k] of [['fcn','ren'],['fck','keys']])if(d[a]){const G=fcKeep(),o={...(G[k]||{})};if(!t||t===d.was)delete o[d[a]];else o[d[a]]=t;if(JSON.stringify(o)!==JSON.stringify(G[k]||{})){G[k]=o;saveProject()}e.target.textContent=t||d.was;if(k==='keys'&&!t)setTimeout(()=>fcOn()&&!$('#fch').contains(document.activeElement)&&fcDraw(),0)}
+  if(d.fcd&&!t){const G=fcKeep();G.notes=G.notes.filter(n=>n.id!==d.fcd);saveProject();const q=e.target.closest('.fcn');if(q)q.remove()}});
+$('#fch').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.dataset.fcn||e.target.dataset.fck)){e.preventDefault();e.target.blur()}});
+addEventListener('keydown',e=>{if(!fcOn()||!$('#modal').hidden)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();const a=document.activeElement;if(a&&a.isContentEditable)a.blur();else fcClose();return}
+  /* keys meant for the score stay out of the way */if(!e.target.isContentEditable&&!e.target.closest('#fch')||!e.target.isContentEditable&&!e.ctrlKey&&!e.metaKey&&!['Tab','Enter',' '].includes(e.key)&&!/^(Arrow|Page|Home|End)/.test(e.key)&&e.target.tagName!=='SELECT')e.stopImmediatePropagation()},true);
+/* the chart as a picture, drawn from where everything stands on the screen */
+async function fcPic(){const g=$('#fcg'),box=$('#fch');if(document.activeElement)document.activeElement.blur();box.classList.add('pic');try{const R=g.getBoundingClientRect(),W=Math.max(R.width,g.scrollWidth),H=R.height,k=Math.min(2,8000/W,8000/H),c=document.createElement('canvas');c.width=Math.ceil(W*k);c.height=Math.ceil(H*k);const x=c.getContext('2d');x.scale(k,k);x.fillStyle=getComputedStyle(box).backgroundColor;x.fillRect(0,0,W,H);
+    const see=q=>q&&q!=='transparent'&&!/^rgba\(.*, ?0\)$|\/ ?0\)$/.test(q),walk=el=>{const s=getComputedStyle(el);if(s.display==='none'||s.visibility==='hidden')return;const r=el.getBoundingClientRect(),X=r.left-R.left,Y=r.top-R.top,rad=Math.min(parseFloat(s.borderTopLeftRadius)||0,r.height/2,r.width/2),bw=parseFloat(s.borderTopWidth)||0,bl=parseFloat(s.borderLeftWidth)||0;
+      if(see(s.backgroundColor)){x.fillStyle=s.backgroundColor;x.beginPath();x.roundRect(X,Y,r.width,r.height,rad);x.fill()}
+      if(bw&&s.borderTopStyle!=='none'){x.strokeStyle=s.borderTopColor;x.lineWidth=bw;x.setLineDash(s.borderTopStyle==='dashed'?[4,3]:[]);x.beginPath();x.roundRect(X+bw/2,Y+bw/2,r.width-bw,r.height-bw,rad);x.stroke();x.setLineDash([])}else if(bl&&s.borderLeftStyle!=='none'){x.fillStyle=s.borderLeftColor;x.fillRect(X,Y,bl,r.height)}
+      for(const n of el.childNodes)if(n.nodeType===1)walk(n);else if(n.nodeType===3&&n.data.trim()){x.fillStyle=s.color;x.font=`${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;x.textBaseline='alphabetic';const m=x.measureText('Hg'),a=m.fontBoundingBoxAscent??parseFloat(s.fontSize)*.9,z=m.fontBoundingBoxDescent??parseFloat(s.fontSize)*.25,t=document.createRange();for(const w of n.data.matchAll(/\S+/g)){t.setStart(n,w.index);t.setEnd(n,w.index+w[0].length);const q=t.getClientRects()[0];if(q)x.fillText(w[0],q.left-R.left,q.top-R.top+(q.height-a-z)/2+a)}}};
+    walk(g);return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('no picture')),'image/png'))}finally{box.classList.remove('pic')}}
+/* on the open page, or on a page of its own */
+async function fcNote(blob){const t='Form chart: '+(document.querySelector('#fcg h2').textContent||S.proj.name),id='i_'+uid(),cur=!nbEl.hidden&&nbNow();await nbStore.put('pics',{id,blob,t:Date.now()});const fig=`<figure data-img="${id}"></figure>`;let n=cur;if(cur&&!cur.board)nbInsertFig(fig,null);else{n=nbNew(t,null,fig+'<p><br></p>');nbShow(n.id)}fcClose();ftFull(false);nbToast('Added to '+nbName(n))}
 
 /* ---------- notebook: pages inside pages, links between them, and passages from any score ---------- */
 /* A page is {id,title,parent,order,body,cards,rev,anc}, and a board is a page with board (see boards below). body is a small set of clean HTML; <a data-n> links to a page and
@@ -3424,7 +3709,7 @@ function nbIcons(i){if(!S.score||!NB.lead.size&&!NB.bars.length)return'';const s
   const put=(x,y,ids)=>{const W=S.docs[sid].sizes[i-1][0];x=r1(Math.max(2,Math.min(W-12,x)));y=r1(Math.max(2,y));h+=`<g class="nic" data-nref="${esc(ids.join(' '))}" data-tip="In notebook: ${esc(ids.map(k=>nbName(NB.pages[k])).join(', '))}"><rect x="${x-3}" y="${y-3}" width="15" height="16" fill="transparent"/><path d="M${x} ${y}h6l3 3v7h-9z" fill="#5a7896" stroke="#fff" stroke-width="1"/><path d="M${x+2} ${y+4.6}h5M${x+2} ${y+7}h5" stroke="#fff" stroke-width=".9"/></g>`};
   for(let m of marksOf(i)){const k=m.pid||m.id;if(seen.has(k)||!visibleLayer(m.layer))continue;const ids=NB.lead.get(pr+k)||NB.lead.get(pr+m.id);if(!ids)continue;seen.add(k);
     if(m.pid){const P=passage(sid,m.pid),l=P.find(o=>o.m.type==='sec')||P[0];if(l.page!==i)continue;m=l.m}
-    if(m.type==='sec'){const lv=SECL[Math.max(0,Math.min(6,m.level??1))];put(m.x+String(m.label||'').length*lv.fs*.62+13,m.y1-13,ids)}else if(m.type==='note')put(m.x+9,m.y-17,ids);else if(m.type==='rn'||m.type==='txt')put(m.x-13,m.y-10,ids);else{const q=markBox(m);if(q)put(Math.max(q[0],q[2])-9,Math.min(q[1],q[3])-12,ids)}}
+    if(m.type==='sec'){const lv=lvLook(m);put(m.x+String(m.label||'').length*lv.fs*.62+13,m.y1-13,ids)}else if(m.type==='note')put(m.x+9,m.y-17,ids);else if(m.type==='rn'||m.type==='txt')put(m.x-13,m.y-10,ids);else{const q=markBox(m);if(q)put(Math.max(q[0],q[2])-9,Math.min(q[1],q[3])-12,ids)}}
   if(mapped()){const G={};for(const o of NB.bars)if(o.p===S.proj.id&&o.s===sid&&o.b.a.page===i){const a=stripAt(sid,i,o.b.a.x,o.b.a.y),b=stripAt(sid,o.b.b.page,o.b.b.x,o.b.b.y);if(a>=0&&b>=a){const st=o.b.ins?nbStaves(sid,a,b,o.b.ins):o.b.st,k=a+'|'+b+'|'+JSON.stringify(st||0);(G[k]=G[k]||{a,b,st,ids:[]}).ids.push(o.n)}}
     for(const g of Object.values(G)){const q=rangeBoxes(sid,g.a,g.b,g.st)[0];if(q)put(q.x1+2,q.y1-12,[...new Set(g.ids)])}}
   return h}
@@ -3547,7 +3832,7 @@ async function nbPieces(){const t=Date.now();if(nbPcs&&t-nbPcs.t<20000)return nb
         place=(sid,page,refs,v,tg=[],tx='')=>{const sc=c.p.scores.find(x=>x.id===sid),q=v&&{a:v.a,b:v.b??v.a};return{mm:q?mmText(rangeText(sid,q.a,q.b)):'p. '+page,s:[nbMvName(sid,q),many&&sc&&sc.name!==c.p.name&&sc.name,v&&v.st&&insText(sid,v.st),q&&'p. '+page].filter(Boolean).join(' · '),c:{p:c.p.id,s:sid,refs},page,v,tg,tx}},
         of=f=>fxPlaces(f,A).map(g=>place(g.sid,g.page,[...new Set(g.list.map(o=>o.m.pid||o.m.id))],g.v,g.tg||[],txOf(g))),F=featList(),done=new Set(),add=(t,k,L,x)=>{if(L.length)feats.push({t,k,L,...x})};
       for(const f of F){if(f.group&&!done.has(f.group)){done.add(f.group);const g=G.find(g=>g.id===f.group);if(g&&g.name)add(g.name,'',F.filter(x=>x.group===g.id&&!x.of).flatMap(of),{id:'g:'+g.id})}if(!f.un)add(f.name,(G.find(g=>g.id===f.group)||{}).name||'',of(f),{id:'c:'+f.id})}
-      for(const q of formNames().names.sort((a,b)=>a.lv-b.lv))add(q.name,SECL[Math.max(0,Math.min(6,q.lv))].n,q.L.map(o=>place(o.sid,o.page,[o.m.pid||o.m.id],mapOf(o.sid)&&sizesOf(o.sid)?nbSecV(o.sid,o.page,o.m):null)),{sec:true,lv:q.lv,id:'s:'+q.key});
+      for(const q of formNames().names.sort((a,b)=>a.lv-b.lv))add(q.name,lvDef(q.lid).n,q.L.map(o=>place(o.sid,o.page,[o.m.pid||o.m.id],mapOf(o.sid)&&sizesOf(o.sid)?nbSecV(o.sid,o.page,o.m):null)),{sec:true,lv:q.lv,id:'s:'+q.key});
       const P={id:c.p.id,name:c.p.name,by:c.p.composer||'',ctx:c,feats,scores:c.p.scores.filter(s=>mapOf(s.id)&&sizesOf(s.id)&&strips(s.id).length).map(s=>({id:s.id,name:s.name,mv:nbMvts(s.id),ins:[...new Set(mapOf(s.id).map.flatMap(g=>g.lines.flatMap(l=>l.names||[])).filter(Boolean))]}))};L.push(P);nbPc1.set(p.id,{P,t,live,pages:c.pages})})}
   const cur=S.proj&&!$('#proj').hidden?S.proj.id:'';L.sort((a,b)=>(b.id===cur)-(a.id===cur)||a.name.localeCompare(b.name));nbPcs={t:all?t:0,L};return L}
 /* which pieces a few typed words mean; an exact name wins */
