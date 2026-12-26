@@ -184,6 +184,8 @@ textarea.rnin{resize:none;overflow:hidden;width:16em;line-height:1.25;transform:
 .txt text{paint-order:stroke;stroke:#fff;stroke-linejoin:round;font-family:"IBM Plex Sans",sans-serif;font-weight:500}
 .rn .ext{stroke-linecap:butt}
 .handle{fill:#fff;stroke:#5a7896;stroke-width:1.5;cursor:ew-resize}
+.exth{fill:transparent;stroke:none;cursor:ew-resize}
+.secar{cursor:grab}.secar rect.a{stroke-dasharray:4 3}
 .dim{opacity:.22}
 .toc a.lk{padding:3px 8px 3px 22px;font-size:13px;font-style:italic;color:var(--mute)}
 .toc a.lk .lb{font-weight:400}
@@ -454,7 +456,7 @@ input.cpick::-moz-color-swatch{border:2px solid var(--panel);border-radius:50%}
     <button id="nbbtn" data-tip="Notebook: your pages, beside the score">Notebook</button>
   </header>
   <div class="tools" id="tools">
-    <div class="grp" id="laygrp"><label for="laybtn">Layer</label><button id="laybtn" aria-haspopup="true" title="Active layer, show or hide layers (keys 1 to 9)"></button><div id="laypop" hidden></div></div>
+    <div class="grp" id="laygrp"><label for="laybtn">Layer</label><button id="laybtn" aria-haspopup="true" data-tip="Layer: the one you draw on. Shift+1 to Shift+9 switch layers, Shift+N adds one"></button><div id="laypop" hidden></div></div>
     <div class="grp" id="toolbtns"></div>
     <div class="grp" id="shapegrp" hidden><button class="tb" data-shape="rect" title="Rectangle"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/></svg></button><button class="tb" data-shape="fill" title="Shaded box (B)"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1" fill="currentColor" fill-opacity=".3"/></svg></button><button class="tb" data-shape="ellipse" title="Circle"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="7"/></svg></button><button class="tb" data-shape="arrow" title="Arrow"><svg viewBox="0 0 24 24"><path d="M4 19 19 5M10 5h9v9"/></svg></button><button class="tb" data-shape="line" title="Line"><svg viewBox="0 0 24 24"><path d="M4 19 20 5"/></svg></button><button class="tb" data-shape="bracket" title="Bracket"><svg viewBox="0 0 24 24"><path d="M4 15V9h16v6"/></svg></button><button class="tb" data-shape="arc" title="Arc"><svg viewBox="0 0 24 24"><path d="M4 16C6 6 18 6 20 16"/></svg></button><button class="tb" data-shape="vbr" title="Vertical bracket"><svg viewBox="0 0 24 24"><path d="M14 4H9v16h5"/></svg></button><button class="tb" data-sdash data-tip="Dashed: for music outside the phrase, such as an introduction or a codetta"><svg viewBox="0 0 24 24"><path stroke-dasharray="4 3.5" d="M3 12h18"/></svg></button><span class="swsep"></span><button class="tb" data-sopen="r" data-tip="Open on the right: for a passage that continues on the next system"><svg viewBox="0 0 24 24"><path d="M19 6H5v12h14"/></svg></button><button class="tb" data-sopen="l" data-tip="Open on the left: the continuation at the start of the next system"><svg viewBox="0 0 24 24"><path d="M5 6h14v12H5"/></svg></button></div>
     <div class="grp" id="swatches"></div>
@@ -464,9 +466,9 @@ input.cpick::-moz-color-swatch{border:2px solid var(--panel);border-radius:50%}
       <button class="tb" id="redo" title="Redo (Ctrl+Shift+Z)"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
     </div>
     <div class="grp">
-      <button class="tb" id="zout" title="Zoom out">−</button>
+      <button class="tb" id="zout" data-tip="Zoom out: or Ctrl/Cmd + scroll, or pinch on a trackpad">−</button>
       <button class="tb" id="zfit" title="Fit width" style="width:auto;padding:0 8px;font-size:13px">Fit</button>
-      <button class="tb" id="zin" title="Zoom in">+</button>
+      <button class="tb" id="zin" data-tip="Zoom in: or Ctrl/Cmd + scroll, or pinch on a trackpad">+</button>
     </div>
     <div class="grp small">p.&nbsp;<input id="pgin" inputmode="numeric" aria-label="Page">&nbsp;<span id="pgcount" class="mute"></span></div>
     <div class="grp small" id="mgrp" hidden>m.&nbsp;<input id="min" inputmode="numeric" aria-label="Go to measure" data-tip="Go to measure: type a number and press Enter"></div>
@@ -541,20 +543,20 @@ const PALETTE=BRIGHT;
 function fitToolColors(p){for(const k in TOOL_DEF){if(p.labels.some(l=>l.c===S.tc[k]))continue;const ix=PALETTE.findIndex(x=>x.c===TOOL_DEF[k].c);
   const old=ix>=0&&p.labels.find(l=>l.c===MUTED[ix].c);S.tc[k]=old?old.c:(p.labels.find(l=>l.c===TOOL_DEF[k].c)||p.labels[0]||{c:TOOL_DEF[k].c}).c}}
 const TOOLS=[
- {id:'sel',k:'v',n:'Select: click a mark to edit or move it; drag the page to scroll',i:'<path d="M5 3l13 8-6 1.5L9 19z"/>'},
+ {id:'sel',k:'v',n:'Select: click a mark to select it, click it again to edit its text. Drag to move, Alt-drag to copy. Drag the page to scroll',i:'<path d="M5 3l13 8-6 1.5L9 19z"/>'},
  {id:'hl',k:'h',n:'Highlighter: drag over the music (hold Shift for a straight line)',i:'<path d="M14 4l6 6-9 9H5v-6z"/><path d="M3 21h8"/>'},
  {id:'msr',k:'m',n:'Select measures: drag over the staves and measures you want, or click the first and Shift-click the last. Ctrl-click or Cmd-click adds or removes a staff',i:'<path d="M3 6v12M21 6v12M12 6v12"/><path d="M3 9h18M3 12h18M3 15h18" stroke-width="1"/>'},
- {id:'shp',k:'o',n:'Shapes: box, shaded box, circle, arrow or line. Select one and drag a corner to resize. Shift keeps it square or snaps to 45°',i:'<rect x="3" y="9" width="10" height="10" rx="1"/><circle cx="16" cy="8" r="5"/>'},
+ {id:'shp',k:'o',n:'Shapes: box, shaded box, circle, bracket, arrow or line. Drag on to the next line to cross a system break (Alt keeps it in one piece). Select one and drag a corner to resize. Shift keeps it square or snaps to 45°',i:'<rect x="3" y="9" width="10" height="10" rx="1"/><circle cx="16" cy="8" r="5"/>'},
  {id:'pen',k:'p',n:'Pen: draw freehand (hold Shift for a straight line)',i:'<path d="M4 20c4-1 6-5 9-9s5-6 7-7"/>'},
  {id:'sec',k:'s',n:'Section mark: drag down beside a passage to add it to Contents',i:'<path d="M7 3v18"/><path d="M7 4h11l-3 3 3 3H7"/>'},
- {id:'rn',k:'r',n:'Numerals and chords: click to type, Space for the next chord, Enter to finish. Drag right for an extension line. Key change: F: I. Pivot: iv=F: ii',i:'<path d="M5 6h4M7 6v12M5 18h4M12 6l3 12 3-12"/>'},
+ {id:'rn',k:'r',n:'Numerals and chords: click to type, Space for the next chord, Enter to finish. Drag right for an extension line, or down to the next line to carry it on. Key change: F: I. Pivot: iv=F: ii',i:'<path d="M5 6h4M7 6v12M5 18h4M12 6l3 12 3-12"/>'},
  {id:'txt',k:'t',n:'Text: click and type, Enter to finish, Shift+Enter for a new line, Tab for the next spot. Drag right for a dashed line (rit. - - -). Click any text to edit it',i:'<path d="M5 6V5h14v1M12 5v14M9 19h6"/>'},
  {id:'note',k:'n',n:'Note: click to pin a comment, with optional links to essays or other scores',i:'<path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/>'},
  {id:'erase',k:'e',n:'Eraser: click or drag over marks',i:'<path d="M8 20h12"/><path d="M4 15l9-9 6 6-7 7H8z"/>'}];
 const TOOL_DEF={hl:{c:'#fdd835',w:14,min:4,max:40},pen:{c:'#1a1a1a',w:1.4,min:.4,max:5},box:{c:'#fdd835'},shp:{c:'#1a1a1a',w:1.6,min:.5,max:6},sec:{c:'#e53935'},rn:{c:'#1a1a1a'},txt:{c:'#1a1a1a'},note:{c:'#1e88e5'}};
 
 try{var _clip=JSON.parse(localStorage.getItem('sa_clip')||'null')}catch(e){var _clip=null}
-const S={store:null,projects:[],proj:null,score:null,pages:{},tool:'hl',tc:{},tw:{},layer:null,sel:null,undo:[],redo:[],tagFilter:null,more:[],clip:_clip,side:'files',docs:{},scale:1,curPage:1};
+const S={store:null,projects:[],proj:null,score:null,pages:{},tool:'sel',tc:{},tw:{},layer:null,sel:null,undo:[],redo:[],tagFilter:null,more:[],clip:_clip,side:'files',docs:{},scale:1,curPage:1};
 for(const k in TOOL_DEF){S.tc[k]=TOOL_DEF[k].c;S.tw[k]=TOOL_DEF[k].w}
 
 /* ---------- storage ---------- */
@@ -717,7 +719,7 @@ const parseTags=s=>[...new Set(String(s||'').split(',').map(t=>t.trim().replace(
 async function openProject(id,target){
   const p=S.projects.find(x=>x.id===id);if(!p)return renderHome();
   if(S.score)S.score.lastPage=S.curPage;
-  closeFigure();S.loaded=null;S.proj=p;S.score=null;S.pages={};S.maps={};S.mapCur=null;S.bsel=null;mapChanged();if(S.tool==='bar'||S.tool==='msr')S.tool='sel';S.undo=[];S.redo=[];S.sel=null,S.more=[];
+  closeFigure();S.loaded=null;S.proj=p;S.score=null;S.pages={};S.maps={};S.mapCur=null;S.bsel=null;mapChanged();S.tool='sel';S.undo=[];S.redo=[];S.sel=null,S.more=[];
   p.labels=p.labels||PALETTE.map(x=>({c:x.c,name:''}));
   for(const l of p.labels){if(!l.id)l.id='c_'+uid();if(l.n==null)l.n=(PALETTE.find(x=>x.c===l.c)||{}).n||'';if(l.layer==null)l.layer=''}
   p.toolLayers=p.toolLayers||{};p.figures=p.figures||[];p.layers=p.layers||[];p.essays=p.essays||[];p.scores=p.scores||[];
@@ -1017,7 +1019,7 @@ function openInline(i,p,ext=0,keepStep,o={}){
   if(edit)inp.value=edit[ILF[kind]||'text']||'';
   const hint=document.createElement('div');hint.hidden=true;
   el.append(inp,hint);
-  IL={i,x:p[0],y:p[1],ext,inp,hint,step,lastX:null,kind,edit};
+  IL={i,x:p[0],y:p[1],ext,cont:o.cont||null,inp,hint,step,lastX:null,kind,edit};
   placeInline();inp.focus();if(edit){const n=inp.value.length;try{inp.setSelectionRange(n,n)}catch(e){}const g=el.querySelector(`svg [data-id="${CSS.escape(edit.id)}"]`);const gt=kind==='tx'&&g?g.querySelector('.tx'):g;if(gt)gt.style.opacity=kind==='tx'?'0':'.2'}
   if(ta){const grow=()=>{inp.style.height='auto';inp.style.height=inp.scrollHeight+'px'};inp.addEventListener('input',grow);grow()}
   inp.addEventListener('keydown',inlineKey);
@@ -1040,14 +1042,15 @@ function showInlineDot(){
 function commitInline(){
   if(!IL)return false;const k=IL.kind,raw=IL.inp.value,t=k==='txt'||k==='tx'?raw.replace(/\s+$/,'').replace(/^\n+/,''):raw.trim();
   if(IL.edit){const id=IL.edit.id,i=IL.i,cur=findMark(i,id);IL.edit=null;if(!cur)return false;
-    const v=k==='txt'||k==='tx'?t.slice(0,500):t,old=cur[ILF[k]||'text']||'';if(k==='tx'){const w=v.trim();if(w!==old)mutate(i,a=>a.map(x=>x.id===id?txWrite(x,w):x));else drawPage(i);if(S.bsel)drawBsel();setTimeout(renderInsp,0);if(IL)IL.inp.value='';return true}
+    const v=k==='txt'||k==='tx'?t.slice(0,500):t,old=cur[ILF[k]||'text']||'';if(k==='tx'){const w=v.trim(),sid=S.score.id;if(w!==old){if(cur.pid&&cur.tl==='b')putPassage(sid,cur.pid,passage(sid,cur.pid).map(q=>isPart(q.m)&&q.m.tl==='b'?{page:q.page,m:txWrite(q.m,w)}:q));else mutate(i,a=>a.map(x=>x.id===id?txWrite(x,w):x))}else drawPage(i);if(S.bsel)drawBsel();setTimeout(renderInsp,0);if(IL)IL.inp.value='';return true}
     if(!v.trim()){if(k!=='sec')mutate(i,a=>a.filter(x=>x.id!==id));else drawPage(i)}
     else if(v!==old)mutate(i,a=>a.map(x=>x.id===id?(k==='sec'?{...x,label:v}:{...x,text:v}):x));else drawPage(i);
     if(IL){IL.lastX=cur.x;IL.inp.value=''}return true}
   if(!t.trim())return false;
-  const {i,x,y,ext}=IL;
-  if(k==='txt'){const size=+(S.txtSize||11);mutate(i,a=>a.concat({id:'m_'+uid(),layer:layerFor('txt',S.tc.txt),color:S.tc.txt,type:'txt',x,y:r1(y+size*.35),text:t.slice(0,500),size,...(ext?{ext}:{})}))}
-  else if(k==='rn'){const size=+(S.rnSize||11);mutate(i,a=>a.concat({id:'m_'+uid(),layer:layerFor('rn',S.tc.rn),color:S.tc.rn,type:'rn',x,y:r1(y+size*.3),text:t,size,ext}))}
+  const {i,x,y,ext,cont}=IL;let nm=null;
+  if(k==='txt'){const size=+(S.txtSize||11);nm={id:'m_'+uid(),layer:layerFor('txt',S.tc.txt),color:S.tc.txt,type:'txt',x,y:r1(y+size*.35),text:t.slice(0,500),size,...(ext?{ext}:{})}}
+  else if(k==='rn'){const size=+(S.rnSize||11);nm={id:'m_'+uid(),layer:layerFor('rn',S.tc.rn),color:S.tc.rn,type:'rn',x,y:r1(y+size*.3),text:t,size,ext}}
+  if(nm)asOne(()=>{mutate(i,a=>a.concat(nm));if(cont)putKids(S.score.id,i,nm,cont)});IL.cont=null;
   if(IL.lastX!=null&&x>IL.lastX)IL.step=r1(x-IL.lastX);
   IL.lastX=x;IL.inp.value='';IL.ext=0;if(k==='txt')IL.inp.style.height='auto';showInlineDot();return true;
 }
@@ -1130,6 +1133,18 @@ function setZoom(z){const d=S.score&&S.docs[S.score.id];if(!d)return;const p=S.c
 $('#zin').onclick=()=>{const d=S.docs[S.score?.id];if(d)setZoom((d.zoom||1)*1.2)};
 $('#zout').onclick=()=>{const d=S.docs[S.score?.id];if(d)setZoom((d.zoom||1)/1.2)};
 $('#zfit').onclick=()=>setZoom(1);
+/* Ctrl/Cmd + wheel and trackpad pinch: the pages scale at once, and are drawn again sharp when the gesture stops */
+let WZ=null;
+function pinchZoom(f,cx,cy){const d=S.score&&S.docs[S.score.id];if(!d)return;const pg=$('#pages');
+  if(!WZ){const r=pg.getBoundingClientRect(),el=[...document.querySelectorAll('.pgw')].find(x=>{const q=x.getBoundingClientRect();return cy>=q.top&&cy<=q.bottom})||pageEl(S.curPage),q=el.getBoundingClientRect();
+    WZ={z0:d.zoom||1,f:1,i:+el.dataset.i,fx:(cx-q.left)/q.width,fy:(cy-q.top)/q.height,vx:cx-viewer.getBoundingClientRect().left,vy:cy-viewer.getBoundingClientRect().top};pg.style.transformOrigin=`${r1(cx-r.left)}px ${r1(cy-r.top)}px`}
+  WZ.f=Math.min(4/WZ.z0,Math.max(.3/WZ.z0,WZ.f*f));pg.style.transform=`scale(${WZ.f})`;clearTimeout(WZ.t);WZ.t=setTimeout(pinchEnd,220)}
+function pinchEnd(){const w=WZ;WZ=null;if(!w)return;const pg=$('#pages'),d=S.score&&S.docs[S.score.id];pg.style.transform='';pg.style.transformOrigin='';if(!d)return;
+  d.zoom=Math.min(4,Math.max(.3,w.z0*w.f));buildPages(null);const el=pageEl(w.i);if(el){viewer.scrollTop=el.offsetTop+w.fy*el.offsetHeight-w.vy;viewer.scrollLeft=el.offsetLeft+w.fx*el.offsetWidth-w.vx}updatePageNum()}
+viewer.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey)||!S.score||S.fig)return;e.preventDefault();const u=e.deltaMode===1?16:e.deltaMode===2?400:1;pinchZoom(Math.exp(-Math.max(-50,Math.min(50,e.deltaY*u))*.005),e.clientX,e.clientY)},{passive:false});
+let gz=1;viewer.addEventListener('gesturestart',e=>{e.preventDefault();gz=1},{passive:false});
+viewer.addEventListener('gesturechange',e=>{e.preventDefault();if(!S.score)return;const f=e.scale/gz;gz=e.scale;pinchZoom(f,e.clientX,e.clientY)},{passive:false});
+viewer.addEventListener('gestureend',e=>e.preventDefault(),{passive:false});
 let rzT=null;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(S.score&&S.docs[S.score.id])setZoom(S.docs[S.score.id].zoom||1)},250)});
 
 /* ---------- marks rendering ---------- */
@@ -1222,13 +1237,13 @@ function markSVG(m){
       const da=lv===5?' stroke-dasharray="3 2"':lv===6?' stroke-dasharray="0.1 2.2"':'',tk=lv>=4?5:lv===3?3:0;
       return`<g class="mk sec${cls}${dimc(m)}" data-id="${id}"><line class="hit" x1="${m.x}" y1="${m.y1}" x2="${m.x}" y2="${m.y2}" stroke-width="12"/><line x1="${m.x}" y1="${m.y1}" x2="${m.x}" y2="${m.y2}" stroke="${c}" stroke-width="${sw}"${da}/>${tk?`<line x1="${m.x}" y1="${m.y2}" x2="${m.x+tk}" y2="${m.y2}" stroke="${c}" stroke-width="${Math.max(1,sw)}"/><line x1="${m.x}" y1="${m.y1}" x2="${m.x+tk}" y2="${m.y1}" stroke="${c}" stroke-width="${Math.max(1,sw)}"/>`:''}${tag}</g>`}
     case'rn':{const fs=m.size||11,ly=r1(m.y-fs*.3),sw=r1(Math.max(.7,fs*.08));
-      const ext=m.ext>0?`<line class="hit ext-hit" x1="${m.x}" y1="${ly}" x2="${r1(m.x+m.ext)}" y2="${ly}" stroke-width="8"/><line class="ext" x1="${m.x}" y1="${ly}" x2="${r1(m.x+m.ext)}" y2="${ly}" stroke="${c}" stroke-width="${sw}"/><line class="ext" x1="${r1(m.x+m.ext)}" y1="${r1(ly-fs*.28)}" x2="${r1(m.x+m.ext)}" y2="${r1(ly+fs*.28)}" stroke="${c}" stroke-width="${sw}"/>`:'';
-      const hd=cls?`<circle class="handle" data-h="ext" cx="${r1(m.x+(m.ext||fs*1.6))}" cy="${ly}" r="3.2"><title>Drag to extend</title></circle>`:'';
+      const ext=m.ext>0?`<line class="hit ext-hit" x1="${m.x}" y1="${ly}" x2="${r1(m.x+m.ext)}" y2="${ly}" stroke-width="8"/><line class="ext" x1="${m.x}" y1="${ly}" x2="${r1(m.x+m.ext)}" y2="${ly}" stroke="${c}" stroke-width="${sw}"/>${m.xo?'':`<line class="ext" x1="${r1(m.x+m.ext)}" y1="${r1(ly-fs*.28)}" x2="${r1(m.x+m.ext)}" y2="${r1(ly+fs*.28)}" stroke="${c}" stroke-width="${sw}"/>`}`:'';
+      const hx=r1(m.x+(m.ext||fs*1.6)),hd=cls?`<circle class="exth" data-h="ext" cx="${hx}" cy="${ly}" r="8"/><circle class="handle" data-h="ext" cx="${hx}" cy="${ly}" r="3.6"/>`:'';
       return`<g class="mk rn${cls}${dimc(m)}" data-id="${id}" data-fs="${fs}">${rnSVG(m)}${ext}${hd}</g>`}
     case'txt':if(m.cad){const fs=m.size||10,w=String(m.text||'').length*fs*.62+6;return`<g class="mk txt cad${cls}${dimc(m)}" data-id="${id}"><rect class="tag" x="${m.x}" y="${r1(m.y-fs-1)}" width="${r1(w)}" height="${r1(fs+4)}" rx="2.5" fill="#fff" stroke="${c}" stroke-width="1"/><text class="tag" x="${r1(m.x+4)}" y="${m.y}" font-size="${fs}" fill="${c}" stroke="none" font-weight="700">${esc(m.text||'')}</text></g>`}
     {const fs=m.size||10,lines=String(m.text||'').split('\n');
       const ly=r1(m.y-fs*.3),ext=m.ext>0?`<line class="hit ext-hit" x1="${m.x}" y1="${ly}" x2="${r1(m.x+m.ext)}" y2="${ly}" stroke-width="8"/><line class="ext" x1="${m.x}" y1="${ly}" x2="${r1(m.x+m.ext)}" y2="${ly}" stroke="${c}" stroke-width="${r1(Math.max(.6,fs*.07))}" stroke-dasharray="${r1(fs*.35)} ${r1(fs*.3)}"/>`:'';
-      const hd=cls&&selAll().length===1?`<circle class="handle" data-h="ext" cx="${r1(m.x+(m.ext||fs*String(lines[0]).length*.55+8))}" cy="${ly}" r="3.2"><title>Drag for a dashed line</title></circle>`:'';
+      const hx=r1(m.x+(m.ext||fs*String(lines[0]).length*.55+8)),hd=cls&&selAll().length===1?`<circle class="exth" data-h="ext" cx="${hx}" cy="${ly}" r="8"/><circle class="handle" data-h="ext" cx="${hx}" cy="${ly}" r="3.6"/>`:'';
       return`<g class="mk txt${cls}${dimc(m)}" data-id="${id}"><text class="rl" x="${m.x}" y="${m.y}" font-size="${fs}" fill="${c}" stroke-width="${r1(fs*.3)}">${lines.map((l,k)=>`<tspan x="${m.x}" dy="${k?r1(fs*1.2):0}">${esc(l)||' '}</tspan>`).join('')}</text>${ext}${hd}</g>`}
     case'note':return`<g class="mk note${cls}${dimc(m)}" data-id="${id}"><title>${esc(([m.measures&&'mm. '+m.measures,m.ins].filter(Boolean).join(', ')||'Note')+': '+(m.text||''))}</title><circle cx="${m.x}" cy="${m.y}" r="12" fill="transparent"/><path d="M${m.x-6} ${m.y-7}h12v9l-4 4h-8z" fill="${c}" stroke="#fff" stroke-width="1.2"/>${m.measures?`<text x="${m.x+9}" y="${m.y+3}" font-size="7.5" fill="${c}" stroke-width="2.4">mm. ${esc(m.measures)}</text>`:''}</g>`;
   }
@@ -1272,7 +1287,7 @@ function renderInsp(){
   let extra='';
   if(m.type==='rn'||m.type==='txt')extra=`<select data-isize>${SIZE_OPTS.map(o=>`<option value="${o.v}"${String(m.size||11)===o.v?' selected':''}>${o.t}</option>`).join('')}</select>`;
   if(m.type==='txt')extra+=`<label class="small" style="display:flex;gap:5px;align-items:center" data-tip="Cadence: shows it as a tag, and lists it under Features and on the timeline"><input type="checkbox" data-icad${m.cad?' checked':''}>${m.ls?'Tag':'Cadence'}</label>`;
-  if(m.type==='sec')extra=(mapped()&&secSpan(S.score.id,S.sel.i,m)?`<label class="small">mm. <input data-irange class="rgi" value="${esc(spanText(S.score.id,secSpan(S.score.id,S.sel.i,m)))}" aria-label="Measures" data-tip="Measures: type one, or a range such as 41-56"></label>`:'')+`<select data-ilev>${SECL.map(l=>l.n).map((n,k)=>`<option value="${k}"${(m.level??1)===k?' selected':''}>${n}</option>`).join('')}</select>`;
+  if(m.type==='sec'){const sa=mapped()&&secArea(S.score.id,S.sel.i,m);extra=(sa?`<label class="small">mm. <input data-irange class="rgi" value="${esc(spanText(S.score.id,sa))}" aria-label="Measures" data-tip="Measures: drag the shaded area or its ends, or type a range such as 41-56. Type only the first measure to end it before the next section mark at its level"></label>`:'')+`<select data-ilev>${SECL.map(l=>l.n).map((n,k)=>`<option value="${k}"${(m.level??1)===k?' selected':''}>${n}</option>`).join('')}</select>`}
   if(m.type==='hl'||m.type==='pen'){const ws=m.type==='hl'?[[6,'Thin'],[14,'Medium'],[24,'Thick'],[36,'Wide']]:[[.7,'Thin'],[1.4,'Medium'],[2.4,'Thick'],[3.6,'Heavy']];
     extra=`<select data-iw>${ws.map(([v,n])=>`<option value="${v}"${Math.abs(m.w-v)<.01?' selected':''}>${n}</option>`).join('')}${ws.some(([v])=>Math.abs(m.w-v)<.01)?'':`<option selected value="${m.w}">Custom</option>`}</select>`}
   if(m.type==='shp'){const ws=[[.8,'Thin'],[1.6,'Medium'],[2.6,'Thick'],[4,'Heavy']];
@@ -1285,16 +1300,17 @@ function renderInsp(){
   el.innerHTML=`<b>${TYPE_NAME[m.type]||'Mark'}</b>${featPick([m])}${sw}<label class="small mute" style="margin-left:4px">Layer</label>${lay}${extra}${canEdit?'<button data-iedit>Edit…</button>':''}${txBar()}${nbBar()}<button class="del" data-idel>Delete</button><button class="ghost" data-iclose title="Done (Esc)">✕</button>`;
 }
 const dashBtn=(kind,on)=>kind==='fill'?'':`<button data-bdash aria-pressed="${!!on}" class="${on?'on':''}" data-tip="Dashed: for music outside the phrase, such as an introduction or a codetta">Dashed</button>`;
-function inspSet(fn){const g=byPage(selAll());asOne(()=>{for(const pg in g)mutate(+pg,a=>a.map(x=>g[pg].has(x.id)?fn({...x}):x))})}
+/* all: the rest of a mark over a system break changes too (every line of a passage, a numeral's line on the next system) */
+function inspSet(fn,all){let L=withKids(selAll());if(all){const sid=S.score.id,seen=new Set(L.map(x=>x.id));for(const q of new Set(L.map(x=>findMark(x.i,x.id)).filter(m=>m&&isPart(m)).map(m=>m.pid)))for(const o of passage(sid,q))if(isPart(o.m)&&!seen.has(o.m.id)){seen.add(o.m.id);L.push({i:o.page,id:o.m.id})}}const g=byPage(L);asOne(()=>{for(const pg in g)mutate(+pg,a=>a.map(x=>g[pg].has(x.id)?fn({...x}):x))})}
 $('#insp').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!S.sel)return;const {i,id}=S.sel;const m=findMark(i,id);if(!m)return;
-  if(t.dataset.ic){inspSet(x=>(x.color=t.dataset.ic,delete x.ft,S.proj.brt&&(brKind(x)||x.bare)&&(x.oc=1),x));return}
-  if(t.hasAttribute('data-idel')){const g=byPage(selAll());S.sel=null,S.more=[];asOne(()=>{for(const pg in g)mutate(+pg,a=>a.filter(x=>!g[pg].has(x.id)))});return}
+  if(t.dataset.ic){inspSet(x=>(x.color=t.dataset.ic,delete x.ft,S.proj.brt&&(brKind(x)||x.bare)&&(x.oc=1),x),true);return}
+  if(t.hasAttribute('data-idel')){const g=byPage(withKids(selAll()));S.sel=null,S.more=[];asOne(()=>{for(const pg in g)mutate(+pg,a=>a.filter(x=>!g[pg].has(x.id)))});return}
   if(t.hasAttribute('data-iclose')){S.sel=null,S.more=[];redrawAll();return}
   if(t.hasAttribute('data-iedit')){if(m.type==='rn')editNumeral(i,m);else if(m.type==='txt')editText(i,m);else if(m.type==='sec')editSection(i,m);else openNote(i,id)}});
 $('#insp').addEventListener('change',e=>{const t=e.target;if(!S.sel)return;
-  if(t.hasAttribute('data-irange')){const {i,id}=S.sel,sid=S.score.id,m=findMark(i,id),v=m&&secSpan(sid,i,m),q=v&&parseSpan(sid,t.value,v.a);if(q)commitSec(sid,i,m,moveSec(sid,i,m,q.a,q.b));renderInsp();return}
+  if(t.hasAttribute('data-irange')){const {i,id}=S.sel,sid=S.score.id,m=findMark(i,id),v=m&&secSpan(sid,i,m),q=v&&parseSpan(sid,t.value,v.a);if(q)commitSec(sid,i,m,moveSec(sid,i,m,q.a,q.b));renderInsp();drawSecAr();return}
   if(t.hasAttribute('data-icad')){inspSet(x=>{if(t.checked){x.cad=1;delete x.ext}else{delete x.cad;delete x.ls}return x});return}
-  if(t.hasAttribute('data-ilay')&&t.value)inspSet(x=>(x.layer=t.value,x));
+  if(t.hasAttribute('data-ilay')&&t.value)inspSet(x=>(x.layer=t.value,x),true);
   else if(t.hasAttribute('data-isize'))inspSet(x=>(x.size=+t.value,x));
   else if(t.hasAttribute('data-ilev'))inspSet(x=>(x.level=+t.value,x));
   else if(t.hasAttribute('data-iw'))inspSet(x=>(x.w=+t.value,x));
@@ -1305,7 +1321,7 @@ function drawPage(i){
   if(S.sel?S.sel.i===i:inspOn)setTimeout(renderInsp,0);
   const svg=el.querySelector('svg');
   if(ghost&&ghost.ownerSVGElement===svg)ghost=null;
-  svg.innerHTML=mapSVG(i)+marksOf(i).filter(m=>visibleLayer(m.layer)).map(markSVG).join('')+nbIcons(i)+(S.bsel?`<g class="bs">${bselSVG(i)}</g>`:'');
+  svg.innerHTML=mapSVG(i)+`<g class="sa0 secar">${secAreaSVG(i,0)}</g>`+marksOf(i).filter(m=>visibleLayer(m.layer)).map(markSVG).join('')+nbIcons(i)+(S.bsel?`<g class="bs">${bselSVG(i)}</g>`:'')+`<g class="sa1 secar">${secAreaSVG(i,1)}</g>`;
   for(const g of svg.querySelectorAll('.rn,.txt'))fitRn(g);
   for(const g of svg.querySelectorAll('.sec'))fitSec(g);
 }
@@ -1315,7 +1331,7 @@ function fitRn(g){if(g.classList.contains('cad'))return fitSec(g);
   if(!bb.width)return;const right=bb.x+bb.width+1.5;
   const ln=g.querySelectorAll('.ext,.ext-hit');
   if(ln.length){const end=+ln[0].getAttribute('x2');ln.forEach((l,k)=>{if(k===2)return;l.setAttribute('x1',Math.min(right,end))});const main=g.querySelector('line.ext');if(main&&right>=end)main.setAttribute('x1',end)}
-  const h=g.querySelector('.handle');if(h&&!ln.length)h.setAttribute('cx',right+5);
+  if(!ln.length)g.querySelectorAll('[data-h="ext"]').forEach(h=>h.setAttribute('cx',right+5));
 }
 function redrawAll(){if(!S.score||!S.docs[S.score.id])return;for(let i=1;i<=S.docs[S.score.id].sizes.length;i++)drawPage(i)}
 
@@ -1368,7 +1384,7 @@ function pasteMark(dup){const c=S.clip;if(!c||!S.score)return;if(c.psg)return pa
   if(!dup&&hoverPt){i=hoverPt.i;dx=hoverPt.p[0]-ax0;dy=hoverPt.p[1]-ay0}
   else if(!dup&&!(c.sid===S.score.id&&c.i===i)){dx=0;dy=0}
   else if(dup&&S.sel)i=S.sel.i;
-  const add=items.map(x=>{const m=x.m;m.id='m_'+uid();delete m.pid;delete m.to;delete m.bx;delete m.dy;delete m.ak;delete m.fg;delete m.bare;if(m.type==='sec')delete m.ls;delete m.lx;delete m.ly;if(!S.proj.layers.some(l=>l.id===m.layer))m.layer=S.layer;moveMark(m,r1(dx),r1(dy));if(x.len!=null){const v=secSpan(S.score.id,i,m);if(v)m.to=toPoint(S.score.id,Math.min(strips(S.score.id).length-1,v.a+x.len))}return m});
+  const add=items.map(x=>{const m=x.m;m.id='m_'+uid();delete m.pid;delete m.to;delete m.bx;delete m.dy;delete m.ak;delete m.fg;delete m.bare;if(m.type==='sec')delete m.ls;delete m.lx;delete m.ly;if(!S.proj.layers.some(l=>l.id===m.layer))m.layer=S.layer;delete m.ct;delete m.xo;moveMark(m,r1(dx),r1(dy));return m});
   c.items=add.map((m,k)=>({i,len:items[k].len,m:clone(m)}));c.i=i;c.sid=S.score.id;
   mutate(i,a=>a.concat(add));if(S.tool!=='sel')setTool('sel');S.sel={i,id:add[0].id};S.more=add.slice(1).map(m=>({i,id:m.id}));drawAllSel()}
 function moveMark(m,dx,dy){
@@ -1389,8 +1405,9 @@ $('#pages').addEventListener('pointerdown',e=>{
   const ph=e.target.closest('[data-ph]');if(ph&&S.bsel&&(t==='sel'||t==='msr')){e.preventDefault();const [id,h]=ph.dataset.ph.split('|');return freeDown(e,svg,h,id)}
   const bh=e.target.closest('[data-bh]');if(bh&&S.bsel&&(t==='sel'||t==='msr')){e.preventDefault();return barsDown(e,svg,bh.dataset.bh)}
   if(t==='msr'){e.preventDefault();return barsDown(e,svg)}
+  const se=e.target.closest('[data-se]');if(se&&t==='sel'&&S.sel){const m=findMark(S.sel.i,S.sel.id),sid=S.score.id,v=m&&secArea(sid,S.sel.i,m);if(v){e.preventDefault();drag={k:'secar',h:se.dataset.se,i,svg,id:m.id,pg:S.sel.i,v0:v,v:null,z0:stripPt(sid,i,p),moved:false};svg.setPointerCapture(e.pointerId);return}}
   if(t==='sel'&&mid&&/^(x[12])?(y[12])?$/.test(e.target.dataset.h||'-')){e.preventDefault();drag={k:'rsz',i,svg,id:mid,h:e.target.dataset.h,orig:clone(findMark(i,mid))};svg.setPointerCapture(e.pointerId);return}
-  if((t==='rn'||t==='txt')&&mid){const m=findMark(i,mid);if(m&&m.type===t){e.preventDefault();if(IL){commitInline();closeInline()}return editInline(i,m)}}
+  if((t==='rn'||t==='txt')&&mid){const m=findMark(i,mid);if(m&&m.type===t){e.preventDefault();if(IL){commitInline();closeInline()}drag={k:'move',i,svg,start:p,id:mid,orig:clone(m),grp:[{id:mid,orig:clone(m)}],moved:false,solo:true,ed:!m.ct};svg.setPointerCapture(e.pointerId);return}}
   if(t==='sel'&&e.target.dataset.h==='ext'&&mid){e.preventDefault();drag={k:'ext',i,svg,id:mid,orig:clone(findMark(i,mid))};svg.setPointerCapture(e.pointerId);return}
   if(t==='sel'){
     if(S.bsel&&(e.metaKey||e.ctrlKey||e.altKey)){const h=ptStrip(e,.03);if(h){e.preventDefault();return toggleStaff(h)}}
@@ -1400,10 +1417,11 @@ $('#pages').addEventListener('pointerdown',e=>{
     if(!mid){if(S.sel&&!e.shiftKey){S.sel=null,S.more=[];redrawAll()}return}
     e.preventDefault();
     if(e.shiftKey){if(isSel(mid)){const rest=selAll().filter(x=>x.id!==mid);S.sel=rest[0]||null;S.more=rest.slice(1)}else{if(S.sel)S.more=[...selAll()];S.sel={i,id:mid}}drawAllSel();return}
+    const was=isSel(mid)&&selAll().length===1;
     if(!isSel(mid)){S.sel={i,id:mid};S.more=[]}else{const rest=selAll().filter(x=>x.id!==mid);S.sel={i,id:mid};S.more=rest}
     drawAllSel();
     const grp=selAll().filter(x=>x.i===i).map(x=>({id:x.id,orig:clone(findMark(i,x.id))})).filter(x=>x.orig);
-    drag={k:'move',i,svg,start:p,id:mid,orig:clone(findMark(i,mid)),grp,moved:false,lab:!!e.target.closest('.tag'),solo:selAll().length===1};svg.setPointerCapture(e.pointerId);return}
+    drag={k:'move',i,svg,start:p,id:mid,orig:clone(findMark(i,mid)),grp,moved:false,lab:!!e.target.closest('.tag'),solo:selAll().length===1,was};svg.setPointerCapture(e.pointerId);return}
   if(t==='erase'){e.preventDefault();drag={k:'erase',i,svg,before:clone(marksOf(i)),hit:new Set()};svg.setPointerCapture(e.pointerId);eraseAt(e);return}
   e.preventDefault();
   if(t==='hl'||t==='pen'){
@@ -1442,14 +1460,17 @@ $('#pages').addEventListener('pointermove',e=>{
     drag.path.setAttribute('d',pathD(drag.pts))}
   else if(drag.k==='bars')barsMove(e);
   else if(drag.k==='free')freeMove(e);
+  else if(drag.k==='secar')secarMove(e);
   else if(drag.k==='mline'){drag.cur=p;const a=drag.start;drag.tmp.innerHTML=`<rect class="ml q cur" x="${Math.min(a[0],p[0])}" y="${Math.min(a[1],p[1])}" width="${Math.abs(p[0]-a[0])}" height="${Math.abs(p[1]-a[1])}"/>`}
-  else if(drag.k==='box'||drag.k==='sec'||drag.k==='rn'){drag.cur=p;updTemp()}
+  else if(drag.k==='rn'){drag.cur=p;const sp=extSplit(S.score.id,drag.i,drag.start[0],drag.start[1],e);if(sp){drag.tmp.innerHTML=`<circle cx="${drag.start[0]}" cy="${drag.start[1]}" r="3" fill="#5a7896"/>`;extPreview(sp,drag.start[0],drag.start[1],'#5a7896',1,drag.i)}else{xtClear();updTemp()}}
+  else if(drag.k==='box'||drag.k==='sec'){drag.cur=p;updTemp()}
   else if(drag.k==='shp'){let q=p;if(e.shiftKey){const a=drag.start,dx=p[0]-a[0],dy=p[1]-a[1];const k=S.shape||'rect';
       if(k==='arrow'||k==='line'){const ang=Math.round(Math.atan2(dy,dx)/(Math.PI/4))*(Math.PI/4),L=Math.hypot(dx,dy);q=[r1(a[0]+Math.cos(ang)*L),r1(a[1]+Math.sin(ang)*L)]}
       else{const d=Math.max(Math.abs(dx),Math.abs(dy));q=[r1(a[0]+Math.sign(dx||1)*d),r1(a[1]+Math.sign(dy||1)*d)]}}
-    drag.cur=q;updTemp()}
+    drag.cur=q;const X=!e.altKey&&CROSS[S.shape||'rect']&&mapped()&&(t=>t&&crossBoxes(S.score.id,drag.i,drag.start,t.i,t.p,S.shape||'rect'))(ptPage(e));drag.X=X||null;
+    if(X){const c=esc(S.tc[tcKey()]),k=S.shape||'rect';drag.tmp.innerHTML='';xtShow(X.map(o=>({page:o.page,html:shapeSVG({ds:S.shapeDash,kind:k,open:k==='fill'?'':o.open,x1:o.x1,y1:o.y1,x2:o.x2,y2:o.y2,w:S.tw.shp},c,false)})))}else{xtClear();updTemp()}}
   else if(drag.k==='rsz'){const m=rszApply(drag,p);const g=drag.svg.querySelector(`[data-id="${CSS.escape(drag.id)}"]`);if(g)g.outerHTML=markSVG(m)}
-  else if(drag.k==='ext'){const m=clone(drag.orig);m.ext=Math.max(0,r1(p[0]-m.x));const g=drag.svg.querySelector(`[data-id="${CSS.escape(drag.id)}"]`);if(g){g.outerHTML=markSVG(m);const g2=drag.svg.querySelector(`[data-id="${CSS.escape(drag.id)}"]`);if(g2)fitRn(g2)}}
+  else if(drag.k==='ext'){const m=clone(drag.orig),fs=m.size||(m.type==='txt'?10:11),sp=extSplit(S.score.id,drag.i,m.x,r1(m.y-fs*.3),e);m.ext=sp?sp.ext:Math.max(0,r1(p[0]-m.x));if(sp){m.xo=1;extPreview({ext:0,kids:sp.kids},m.x,0,esc(m.color),m.type==='txt',drag.i)}else{delete m.xo;xtClear()}const g=drag.svg.querySelector(`[data-id="${CSS.escape(drag.id)}"]`);if(g){g.outerHTML=markSVG(m);const g2=drag.svg.querySelector(`[data-id="${CSS.escape(drag.id)}"]`);if(g2)fitRn(g2)}}
   else if(drag.k==='move'){const dx=p[0]-drag.start[0],dy=p[1]-drag.start[1];if(Math.abs(dx)+Math.abs(dy)>1.5)drag.moved=true;
     for(const gi of drag.grp){if(gi.id===drag.id)continue;const m2=clone(gi.orig);moveMark(m2,dx,dy);const ge=drag.svg.querySelector(`[data-id="${CSS.escape(gi.id)}"]`);if(ge){ge.outerHTML=markSVG(m2);const g3=drag.svg.querySelector(`[data-id="${CSS.escape(gi.id)}"]`);if(g3&&g3.classList.contains('rn'))fitRn(g3)}}
     const m=clone(drag.orig);moveMark(m,dx,dy);const g=drag.svg.querySelector(`[data-id="${CSS.escape(drag.id)}"]`);if(g){g.outerHTML=markSVG(m);const g2=drag.svg.querySelector(`[data-id="${CSS.escape(drag.id)}"]`);if(g2&&g2.classList.contains('rn'))fitRn(g2)}}
@@ -1465,8 +1486,10 @@ function eraseAt(e){
   const el=document.elementFromPoint(e.clientX,e.clientY);const mk=el&&el.closest('.mk');
   if(mk&&drag.svg.contains(mk)&&!drag.hit.has(mk.dataset.id)){drag.hit.add(mk.dataset.id);mk.remove()}}
 async function endDrag(e){
-  const d=drag;if(!d)return;drag=null;
+  const d=drag;if(!d)return;drag=null;xtClear(d);
   try{d.svg.releasePointerCapture(e.pointerId)}catch(x){}
+  if(d.k==='secar'){loading(null);const m=findMark(d.pg,d.id),v=d.v;if(!d.moved||!m||!v){if(!d.moved&&d.h==='m'){S.sel=null,S.more=[];redrawAll()}else drawSecAr();return}
+    const sid=S.score.id;commitSec(sid,d.pg,m,moveSec(sid,d.pg,m,v.a,d.v0.auto&&d.h==='a'?null:v.b));return}
   if(d.k==='mline')return endLine(d);
   if(d.k==='bars')return barsUp(d);
   if(d.k==='free'){if(d.moved)commitFree(S.score.id,d.all[d.id].m.pid,d.cur);else if(d.lab){const m=findMark(d.i,d.id);if(m)editInline(d.i,m)}else txTwice(d.i,d.id);return}
@@ -1477,7 +1500,9 @@ async function endDrag(e){
     mutate(d.i,a=>a.concat({...base,type:S.tool,w:S.tw[S.tool],pts}))}
   else if(d.k==='box'){d.tmp.remove();const a=d.start,b=d.cur;const w=Math.abs(b[0]-a[0]),h=Math.abs(b[1]-a[1]);if(w<3||h<3)return;
     mutate(d.i,arr=>arr.concat({...base,type:'box',x:Math.min(a[0],b[0]),y:Math.min(a[1],b[1]),w:r1(w),h:r1(h)}))}
-  else if(d.k==='shp'){d.tmp.remove();const a=d.start,b=d.cur;if(Math.hypot(b[0]-a[0],b[1]-a[1])<4)return;
+  else if(d.k==='shp'){d.tmp.remove();const a=d.start,b=d.cur;
+    if(d.X&&!e.altKey){const t=ptPage(e),X=t&&crossBoxes(S.score.id,d.i,a,t.i,t.p,S.shape||'rect')||d.X,parts=crossShapes(X,base,S.shape||'rect',S.tw.shp,S.shapeDash);txLast={sid:S.score.id,i:parts[0].page,id:parts[0].m.id};asOne(()=>{for(const pg of [...new Set(parts.map(o=>o.page))])mutate(pg,arr=>arr.concat(parts.filter(o=>o.page===pg).map(o=>o.m)))});return}
+    if(Math.hypot(b[0]-a[0],b[1]-a[1])<4)return;
     const kind=S.shape||'rect',op={...(['rect','ellipse','arc'].includes(kind)&&S.shapeOpen?{open:S.shapeOpen}:{}),...(S.shapeDash&&kind!=='fill'?{ds:1}:{})};txLast={sid:S.score.id,i:d.i,id:base.id};mutate(d.i,arr=>arr.concat({...base,type:'shp',kind,w:S.tw.shp,x1:a[0],y1:a[1],x2:r1(b[0]),y2:r1(b[1]),...op}))}
   else if(d.k==='sec'){let y2=d.cur[1];if(y2-d.start[1]<12)y2=d.start[1]+90;
     const sid=S.score.id,m0={x:d.start[0],y1:d.start[1],y2:r1(y2)},sp=mapped()?secSpan(sid,d.i,m0):null,was=spanText(sid,sp);
@@ -1485,18 +1510,20 @@ async function endDrag(e){
     d.tmp.remove();if(!v)return;S.secLevel=+v.level;
     const m={...base,type:'sec',sv:2,level:+v.level,...m0,label:v.label.trim()||'Section'},q=was&&v.mm.trim()!==was?parseSpan(sid,v.mm,sp.a):null,n=q?moveSec(sid,d.i,m,q.a,q.b):{page:d.i,m};
     mutate(n.page,arr=>arr.concat(n.m));if(n.page!==d.i)scrollToPage(n.page,Math.max(1,n.m.y1-60))}
-  else if(d.k==='rn'){d.tmp.remove();const ext=d.cur[0]-d.start[0];openInline(d.i,d.start,ext>10?r1(ext):0,false,{kind:d.kind||'rn'})}
+  else if(d.k==='rn'){d.tmp.remove();const ext=d.cur[0]-d.start[0],sp=extSplit(S.score.id,d.i,d.start[0],d.start[1],e);openInline(d.i,d.start,sp?sp.ext:ext>10?r1(ext):0,false,{kind:d.kind||'rn',cont:sp})}
   else if(d.k==='rsz'){const m=rszApply(d,svgPt(d.svg,e));if(Math.abs(m.x2-m.x1)+Math.abs(m.y2-m.y1)<3){drawPage(d.i);return}mutate(d.i,arr=>arr.map(x=>x.id===d.id?m:x))}
-  else if(d.k==='ext'){const p=svgPt(d.svg,e);const ext=r1(Math.max(0,p[0]-d.orig.x));mutate(d.i,arr=>arr.map(m=>m.id===d.id?{...m,ext:ext<4?0:ext}:m))}
+  else if(d.k==='ext'){const p=svgPt(d.svg,e),m=findMark(d.i,d.id);if(!m)return;const fs=m.size||(m.type==='txt'?10:11),sp=extSplit(S.score.id,d.i,m.x,r1(m.y-fs*.3),e),ext=r1(Math.max(0,p[0]-d.orig.x));
+    if(sp||m.xo||kidsOf(m.id).length)return putKids(S.score.id,d.i,{...m,ext:ext<4?0:ext},sp);mutate(d.i,arr=>arr.map(m=>m.id===d.id?{...m,ext:ext<4?0:ext}:m))}
   else if(d.k==='move'){
-    if(!d.moved){drawPage(d.i);const m=findMark(d.i,d.id);if(m&&d.solo&&(m.type==='rn'||m.type==='txt'||((m.type==='sec'||m.tx)&&d.lab)))editInline(d.i,m);else if(m&&d.solo&&txTwice(d.i,d.id))return;return}
+    if(!d.moved){drawPage(d.i);const m=findMark(d.i,d.id);if(m&&d.solo&&!m.ct&&(((m.type==='rn'||m.type==='txt')&&(d.was||d.ed))||(m.type==='sec'&&d.lab&&d.was)||(m.tx&&d.lab)))editInline(d.i,m);else if(m&&d.solo&&txTwice(d.i,d.id))return;return}
     const p=svgPt(d.svg,e),dx=p[0]-d.start[0],dy=p[1]-d.start[1];
-    const ids=new Set((d.grp||[]).map(x=>x.id).concat(d.id));mutate(d.i,arr=>arr.map(m=>{if(!ids.has(m.id))return m;const o=clone(m);moveMark(m,dx,dy);return fixSec(S.score.id,d.i,o,m)}))}
-  else if(d.k==='erase'){if(!d.hit.size)return;const ids=d.hit,sid=S.score.id,ps=new Set(marksOf(d.i).filter(m=>ids.has(m.id)&&isPart(m)).map(m=>m.pid)),pgs=new Set([d.i]);for(const q of ps)for(const o of passage(sid,q))pgs.add(o.page);
+    const ids=new Set((d.grp||[]).map(x=>x.id).concat(d.id));
+    if(e.altKey&&S.tool==='sel'){const add=[];mutate(d.i,arr=>{for(const m of arr)if(ids.has(m.id)){const n=clone(m);n.id='m_'+uid();for(const k of['pid','to','ct','xo','bx','dy','ak','fg','bare','ls','lx','ly'])delete n[k];moveMark(n,r1(dx),r1(dy));add.push(n)}return arr.concat(add)});if(add.length){S.sel={i:d.i,id:add[0].id};S.more=add.slice(1).map(m=>({i:d.i,id:m.id}));drawAllSel()}return}mutate(d.i,arr=>arr.map(m=>{if(!ids.has(m.id))return m;const o=clone(m);moveMark(m,dx,dy);return fixSec(S.score.id,d.i,o,m)}))}
+  else if(d.k==='erase'){if(!d.hit.size)return;const ids=d.hit,sid=S.score.id,ps=new Set(marksOf(d.i).filter(m=>ids.has(m.id)&&isPart(m)).map(m=>m.pid)),pgs=new Set([d.i]);for(const q of ps)for(const o of passage(sid,q))pgs.add(o.page);for(const id of [...ids])for(const k of kidsOf(id)){ids.add(k.id);pgs.add(k.i)}
     asOne(()=>{for(const pg of pgs)mutate(pg,arr=>arr.filter(m=>!ids.has(m.id)&&!((isPart(m)||m.bare)&&ps.has(m.pid))))})}
 }
 $('#pages').addEventListener('pointerup',endDrag);
-$('#pages').addEventListener('pointercancel',e=>{if(drag&&drag.tmp)drag.tmp.remove();if(drag&&drag.k==='bars'&&drag.was){S.bsel=drag.was;drawBsel()}if(drag&&drag.k==='free'){drag=null;redrawAll();return}if(drag)drawPage(drag.i);drag=null});
+$('#pages').addEventListener('pointercancel',e=>{xtClear();if(drag&&drag.k==='secar'){loading(null);drag=null;drawSecAr();return}if(drag&&drag.tmp)drag.tmp.remove();if(drag&&drag.k==='bars'&&drag.was){S.bsel=drag.was;drawBsel()}if(drag&&drag.k==='free'){drag=null;redrawAll();return}if(drag)drawPage(drag.i);drag=null});
 $('#pages').addEventListener('dblclick',e=>{
   const mk=e.target.closest('.mk');const svg=e.target.closest('svg[data-i]');if(!mk||!svg)return;
   const i=+svg.dataset.i,m=findMark(i,mk.dataset.id);if(!m)return;
@@ -1624,7 +1651,7 @@ function renderTools(){if(S.tool==='box'){S.tool='shp';S.shape='fill'}
   $('#shapegrp').hidden=S.tool!=='shp';document.querySelectorAll('#shapegrp [data-shape]').forEach(b=>b.classList.toggle('on',b.dataset.shape===(S.shape||'rect')));document.querySelectorAll('#shapegrp [data-sopen]').forEach(b=>b.classList.toggle('on',b.dataset.sopen===(S.shapeOpen||'')));$('#shapegrp [data-sdash]').classList.toggle('on',!!S.shapeDash);
   applyToolClass();
 }
-$('#shapegrp').onclick=e=>{if(e.target.closest('[data-sdash]')){S.shapeDash=!S.shapeDash;return renderTools()}const b=e.target.closest('[data-shape]');if(b){S.shape=b.dataset.shape;if(!S.tc.box)S.tc.box=TOOL_DEF.box.c;renderTools()}const o=e.target.closest('[data-sopen]');if(o){S.shapeOpen=S.shapeOpen===o.dataset.sopen?'':o.dataset.sopen;renderTools()}};
+$('#shapegrp').onclick=e=>{if(e.target.closest('[data-sdash]')){S.shapeDash=!S.shapeDash;return renderTools()}const b=e.target.closest('[data-shape]');if(b){const c=S.tc[tcKey()];S.shape=b.dataset.shape;S.tc[tcKey()]=c||TOOL_DEF.box.c;renderTools()}const o=e.target.closest('[data-sopen]');if(o){S.shapeOpen=S.shapeOpen===o.dataset.sopen?'':o.dataset.sopen;renderTools()}};
 const tipEl=document.createElement('div');tipEl.id='tip';tipEl.hidden=true;document.body.appendChild(tipEl);let tipT=null;
 document.addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('[data-tip]');clearTimeout(tipT);if(!b||e.pointerType==='touch'){tipEl.hidden=true;return}
   tipT=setTimeout(()=>{const [h,...rest]=b.dataset.tip.split(': ');tipEl.innerHTML=`<div><b>${esc(h)}</b>${b.dataset.key?`<kbd>${esc(b.dataset.key)}</kbd>`:''}</div>${rest.length?`<div class="td">${esc((x=>x[0].toUpperCase()+x.slice(1))(rest.join(': ')))}</div>`:''}`;
@@ -1683,13 +1710,15 @@ addEventListener('keydown',e=>{
   if(mod&&e.key.toLowerCase()==='v'&&S.clip&&S.score){e.preventDefault();pasteMark(false);return}
   if(mod&&e.key.toLowerCase()==='d'&&S.sel){e.preventDefault();copyMark(false,true);pasteMark(true);return}
   if(mod)return;
-  if((e.key==='Delete'||e.key==='Backspace')&&S.sel){e.preventDefault();const g=byPage(selAll());S.sel=null,S.more=[];asOne(()=>{for(const pg in g)mutate(+pg,a=>a.filter(m=>!g[pg].has(m.id)))});return}
+  if((e.key==='Delete'||e.key==='Backspace')&&S.sel){e.preventDefault();const g=byPage(withKids(selAll()));S.sel=null,S.more=[];asOne(()=>{for(const pg in g)mutate(+pg,a=>a.filter(m=>!g[pg].has(m.id)))});return}
   if(S.sel&&e.key.startsWith('Arrow')){e.preventDefault();const st=e.shiftKey?5:1;const dx=e.key==='ArrowLeft'?-st:e.key==='ArrowRight'?st:0,dy=e.key==='ArrowUp'?-st:e.key==='ArrowDown'?st:0;
     const g=byPage(selAll());for(const pg in g)mutate(+pg,a=>a.map(m=>{if(!g[pg].has(m.id))return m;const o=clone(m);moveMark(m,dx,dy);return fixSec(S.score.id,+pg,o,m)}));renderInsp();return}
   if(S.tool==='bar'&&S.score){const k=e.key;if(k==='ArrowRight'||k==='ArrowDown'){e.preventDefault();return stepDoubt(1)}if(k==='ArrowLeft'||k==='ArrowUp'){e.preventDefault();return stepDoubt(-1)}
     if(k==='Enter'&&!(tg&&tg.closest&&tg.closest('button,[tabindex]'))){e.preventDefault();return stepDoubt(1,true)}if(k==='Escape'){setTool('sel');return}}
   if(e.key==='Escape'&&S.sel){S.sel=null,S.more=[];redrawAll();return}
-  if(e.key.toLowerCase()==='b'){S.shape='fill';setTool('shp');return}
+  if(e.shiftKey&&/^Digit[1-9]$/.test(e.code)){e.preventDefault();const l=S.proj.layers[+e.code.slice(5)-1];if(l)setLayer(l.id);return}
+  if(e.shiftKey&&e.key.toLowerCase()==='n'){e.preventDefault();newLayer();return}
+  if(e.key.toLowerCase()==='b'){const c=S.tool==='shp'?S.tc[tcKey()]:null;S.shape='fill';setTool('shp');if(c)S.tc.box=c,renderTools();return}
   const t=TOOLS.find(x=>x.k===e.key.toLowerCase());if(t){setTool(t.id);return}
   if(/^[1-9]$/.test(e.key)){const l=S.proj.layers[+e.key-1];if(l)setLayer(l.id);return}
   if(e.key==='PageDown'||e.key==='PageUp'){e.preventDefault();scrollToPage(Math.max(1,S.curPage+(e.key==='PageDown'?1:-1)),0,false)}
@@ -2118,6 +2147,47 @@ function ensureRows(sid,pages){const d=S.docs[sid],m=mapOf(sid);if(!d||!m)return
     return rowJobs[key]=rowJobs[key]||(async()=>{try{const {g:px,W,H}=await pageGray(d,pg),r=await finders().run(px,W,H),all=r.flatMap(l=>l.rows);
       const now=mapOf(sid),q=now&&now.map.find(x=>x.page===pg);if(!q)return false;for(const l of q.lines)if(!l.rows)l.rows=all.filter(v=>{const c=(v[0]+v[1])/2;return c>l.left[1]-.004&&c<l.left[3]+.004});saveMap(sid);return true}catch(e){return false}finally{delete rowJobs[key]}})()})).then(a=>a.some(Boolean))}
 const pagesOf=(sid,a,b)=>{const Z=strips(sid),o=[];for(let i=Z[a].page;i<=Z[b].page;i++)o.push(i);return o};
+/* ---- marks dragged over a system break without the measure tool: lines of music in page points ---- */
+function rowGeo(sid,row){const Z=strips(sid).filter(z=>z.row===row);if(!Z.length)return null;const [W,H]=sizesOf(sid)[Z[0].page-1];return{row,page:Z[0].page,x0:r1(Z[0].x0*W),x1:r1(Z[Z.length-1].x1*W),top:r1(Z[0].top*H),bot:r1(Z[0].bot*H)}}
+function rowNear(sid,page,p){const sz=sizesOf(sid);if(!sz||!sz[page-1])return-1;const y=p[1]/sz[page-1][1];let row=-1,bd=1e9;for(const z of strips(sid))if(z.page===page){const d=y<z.top?z.top-y:y>z.bot?y-z.bot:0;if(d<bd){bd=d;row=z.row}}return row}
+/* a point between two lines belongs to the one below (bias 'below') or the one above ('above') */
+function rowFor(sid,page,p,bias){const sz=sizesOf(sid);if(!sz||!sz[page-1])return-1;const y=p[1]/sz[page-1][1],R=[];for(const z of strips(sid))if(z.page===page&&!R.some(q=>q.row===z.row))R.push(z);if(!R.length)return-1;R.sort((u,v)=>u.top-v.top);
+  if(bias==='below')return(R.find(q=>q.bot>=y)||R[R.length-1]).row;if(bias==='above')return([...R].reverse().find(q=>q.top<=y)||R[0]).row;return rowNear(sid,page,p)}
+const rowsFrom=(sid,ra,rb)=>[...new Set(strips(sid).map(z=>z.row))].filter(r=>r>=ra&&r<=rb).sort((x,y)=>x-y).map(r=>rowGeo(sid,r));
+const stripPt=(sid,page,p)=>{const sz=sizesOf(sid);return sz&&sz[page-1]?stripAt(sid,page,p[0]/sz[page-1][0],p[1]/sz[page-1][1]):-1};
+function ptPage(e){const el=document.elementFromPoint(e.clientX,e.clientY),sv=el&&el.closest&&el.closest('svg[data-i]');return sv&&sv.closest('#pages')?{i:+sv.dataset.i,p:svgPt(sv,e)}:null}
+const CROSS={rect:1,fill:1,ellipse:1,bracket:1,arc:1};
+/* one box per line from a to b; on each line the same place on the staves, as a share of the line's height */
+function crossBoxes(sid,pa,a,pb,b,kind){if(!mapOf(sid)||!sizesOf(sid))return null;if(pb<pa||pb===pa&&b[1]<a[1])[pa,pb,a,b]=[pb,pa,b,a];
+  /* marks above the staves (brackets, arcs) go with the line below them; a box's top-left with the line below, its bottom-right with the line above */
+  const ra=rowFor(sid,pa,a,'below'),rb=rowFor(sid,pb,b,OVER[kind]?'below':'above');if(ra<0||rb<0||rb<=ra)return null;const G=rowsFrom(sid,ra,rb).filter(Boolean);if(G.length<2)return null;const A=G[0],B=G[G.length-1],h=g=>(g.bot-g.top)||1,fa=(a[1]-A.top)/h(A),fb=(b[1]-B.top)/h(B);
+  return G.map((g,k)=>{const f=!k,l=k===G.length-1;return{page:g.page,g,x1:r1(f?a[0]:g.x0),x2:r1(l?b[0]:g.x1),y1:r1(f?a[1]:g.top+fa*h(g)),y2:r1(l?b[1]:g.top+fb*h(g)),open:f?'r':l?'l':'b'}})}
+/* the boxes as one passage: a color, text or delete reaches every line */
+function crossShapes(Q,base,kind,w,ds){const pid='q_'+uid();return Q.map((q,k)=>{const y1=Math.min(q.y1,q.y2);let y2=Math.max(q.y1,q.y2);if(OVER[kind]&&y2-y1<5)y2=r1(y1+6);
+  const m={...base,id:k?'m_'+uid():base.id,type:'shp',kind,w,x1:Math.min(q.x1,q.x2),y1,x2:Math.max(q.x1,q.x2),y2,pid};if(kind!=='fill')m.open=q.open;if(ds&&kind!=='fill')m.ds=1;if(OVER[kind])m.bx=[m.x1,q.g.top,m.x2,q.g.bot];return{page:q.page,m}})}
+/* a numeral's or a text's line carried on over the next lines: one empty mark per line, ct = the first mark's id */
+function extSplit(sid,page,x,ly,e){if(!mapped())return null;const t=ptPage(e);if(!t)return null;const ra=rowFor(sid,page,[x,ly],'above'),rb=rowFor(sid,t.i,t.p,'above');if(ra<0||rb<=ra)return null;
+  const G=rowsFrom(sid,ra,rb).filter(Boolean);if(G.length<2)return null;const off=ly-G[0].bot;
+  return{ext:r1(Math.max(4,G[0].x1-x)),kids:G.slice(1).map((g,k)=>{const kx=r1(g.x0+3),l=k===G.length-2;return{page:g.page,x:kx,ly:r1(g.bot+off),ext:r1(Math.max(6,(l?t.p[0]:g.x1)-kx))}})}}
+const kidsOf=(id,sid=S.score.id)=>{const pre=pk(sid,''),o=[];if(!id)return o;for(const [k,arr] of Object.entries(S.pages))if(k.startsWith(pre))for(const m of arr)if(m.ct===id)o.push({i:+k.slice(pre.length),id:m.id});return o};
+function withKids(list){const o=[...list],seen=new Set(list.map(x=>x.id));for(const x of list)for(const k of kidsOf(x.id))if(!seen.has(k.id)){seen.add(k.id);o.push(k)}return o}
+function putKids(sid,page,m,sp){const old=kidsOf(m.id,sid),pages=new Set([page,...old.map(x=>x.i),...(sp?sp.kids.map(k=>k.page):[])]),fs=m.size||(m.type==='txt'?10:11),n={...m};if(sp){n.ext=sp.ext;n.xo=1}else delete n.xo;
+  const kids=sp?sp.kids.map(k=>({page:k.page,m:{id:'m_'+uid(),layer:m.layer,color:m.color,type:m.type,text:'',ct:m.id,x:k.x,y:r1(k.ly+fs*.3),size:fs,ext:k.ext}})):[];
+  asOne(()=>{for(const pg of [...pages].sort((a,b)=>a-b))mutateIn(sid,pg,a=>a.filter(x=>x.ct!==m.id).map(x=>x.id===m.id?n:x).concat(kids.filter(k=>k.page===pg).map(k=>k.m)))})}
+/* dashed previews on any page while dragging */
+function xtShow(list){xtClear();if(!drag)return;drag.xt=list.map(({page,html})=>{const sv=pageEl(page)&&pageEl(page).querySelector('svg');if(!sv)return null;const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','mk shp xt');g.style.pointerEvents='none';g.innerHTML=html;sv.appendChild(g);return g}).filter(Boolean)}
+function xtClear(d=drag){if(d&&d.xt){d.xt.forEach(g=>g.remove());d.xt=null}}
+const extLine=(x,ly,ext,c,w,ds)=>`<line x1="${x}" y1="${ly}" x2="${r1(x+ext)}" y2="${ly}" stroke="${c}" stroke-width="${w}"${ds?' stroke-dasharray="3 2"':''}/>`;
+function extPreview(sp,x,ly,c,ds,page){xtShow([{page,html:extLine(x,ly,sp.ext,c,1.2,ds)},...sp.kids.map(k=>({page:k.page,html:extLine(k.x,k.ly,k.ext,c,1.2,ds)}))])}
+/* ---- a selected section mark shows the measures it stands for, in its color. Ends and the whole area drag by measures ---- */
+function secArea(sid,page,m){const v=secSpan(sid,page,m);if(!v)return null;let b=v.b;if(b==null){const o=secList(sid).find(x=>x.id===m.id);b=o&&o.b!=null?o.b:v.a}return{a:v.a,b:Math.max(v.a,b),auto:v.b==null}}
+function secAreaSVG(i,top){if(!S.sel||(S.more||[]).length||!mapped())return'';const m=findMark(S.sel.i,S.sel.id);if(!m||m.type!=='sec'||m.bare)return'';const sid=S.score.id,v=drag&&drag.k==='secar'&&drag.v||secArea(sid,S.sel.i,m);if(!v)return'';
+  const B=rangeBoxes(sid,v.a,v.b),c=esc(m.color),hd=(q,x,h)=>`<rect class="handle ew" data-se="${h}" x="${r1(h==='a'?x:x-9)}" y="${r1(q.y2+1)}" width="9" height="9" rx="2"/>`;
+  return B.map((q,k)=>q.page!==i?'':top?(!k?hd(q,q.x1,'a'):'')+(k===B.length-1?hd(q,q.x2,'b'):''):`<rect class="a" data-se="m" x="${q.x1}" y="${q.y1}" width="${r1(q.x2-q.x1)}" height="${r1(q.y2-q.y1)}" fill="${c}" fill-opacity=".12" stroke="${c}" stroke-opacity=".6" stroke-width="1"/>`).join('')}
+function drawSecAr(){document.querySelectorAll('#pages svg[data-i]').forEach(sv=>{const i=+sv.dataset.i,a=sv.querySelector('g.sa0'),b=sv.querySelector('g.sa1');if(a)a.innerHTML=secAreaSVG(i,0);if(b)b.innerHTML=secAreaSVG(i,1)})}
+function secarMove(e){const d=drag,t=ptPage(e);if(!t)return;const sid=S.score.id,z=stripPt(sid,t.i,t.p);if(z<0||d.z0<0)return;const N=strips(sid).length-1,v0=d.v0;let a=v0.a,b=v0.b;
+  if(d.h==='a')a=Math.min(z,b);else if(d.h==='b')b=Math.max(z,a);else{const k=Math.max(-a,Math.min(N-b,z-d.z0));a+=k;b+=k}
+  if(!d.v||d.v.a!==a||d.v.b!==b){d.v={a,b};d.moved=d.moved||a!==v0.a||b!==v0.b;drawSecAr();if(S.sel)loading(mmText(rangeText(sid,a,b)))}}
 /* one box per line, or one per group of neighboring staves, in page points */
 function rangeBoxes(sid,a,b,st=null){const Z=strips(sid),sz=sizesOf(sid),L=[],out=[];
   for(let k=a;k<=b;k++){const s=Z[k],l=L[L.length-1];if(l&&l.row===s.row){l.x2=s.x1;continue}L.push({row:s.row,page:s.page,x1:s.x0,x2:s.x1,y1:s.top,y2:s.bot})}
@@ -2303,9 +2373,11 @@ function secSpan(sid,page,m){const sz=sizesOf(sid);if(!sz||!sz[page-1]||!mapOf(s
   const b=m.to?stripAt(sid,m.to.page,m.to.x,m.to.y):-1;return{a,b:b>=a?b:null}}
 const spanText=(sid,v)=>v?rangeText(sid,v.a,v.b??v.a):'';
 const secRange=(sid,page,m)=>{const v=m.type==='shp'?mapOf(sid)&&sizesOf(sid)&&brSpan(sid,page,m):secSpan(sid,page,m);return v?mmText(spanText(sid,v)):''};
-function moveSec(sid,page,m,a,b){const v=secSpan(sid,page,m),n={...m};let pg=page;if(!v||v.a!==a){const o=rangeBoxes(sid,a,a)[0];pg=o.page;n.x=o.x1;n.y1=o.y1;n.y2=o.y2}if(b==null)delete n.to;else n.to=toPoint(sid,b);return{page:pg,m:n}}
-/* dragged past its last measure: keep its length */
-function fixSec(sid,page,o,m){if(m.type!=='sec'||!m.to)return m;const v=secSpan(sid,page,o),w=secSpan(sid,page,m);if(v&&v.b!=null&&w&&w.a>v.b)m.to=toPoint(sid,Math.min(strips(sid).length-1,w.a+v.b-v.a));return m}
+function moveSec(sid,page,m,a,b){const v=secSpan(sid,page,m),n={...m};let pg=page;if(!v||v.a!==a){const o=rangeBoxes(sid,a,a)[0],Z=strips(sid),z0=v&&Z[v.a],z=Z[a];pg=o.page;
+    if(z0&&m.y2!=null){const [W]=sizesOf(sid)[page-1],H=sizesOf(sid)[page-1][1],[W2,H2]=sizesOf(sid)[o.page-1],dx=Math.max(0,m.x-z0.x0*W);n.x=r1(Math.min(z.x0*W2+dx,z.x1*W2-W2*.015));n.y1=r1(z.top*H2+(m.y1-z0.top*H));n.y2=r1(n.y1+m.y2-m.y1)}
+    else{n.x=o.x1;n.y1=o.y1;n.y2=o.y2}}if(b==null)delete n.to;else n.to=toPoint(sid,b);return{page:pg,m:n}}
+/* a section mark dragged to another measure keeps its length, so its last measure moves too */
+function fixSec(sid,page,o,m){if(m.type!=='sec'||!m.to)return m;const v=secSpan(sid,page,o),w=secSpan(sid,page,m);if(v&&v.b!=null&&w&&w.a!==v.a)m.to=toPoint(sid,Math.max(w.a,Math.min(strips(sid).length-1,w.a+v.b-v.a)));return m}
 function parseSpan(sid,t,cur){const q=String(t).match(/^\D*(\d+)(?:\D+(\d+))?\D*$/);if(!q)return null;const Z=strips(sid),n=+q[1],a=cur!=null&&Z[cur].num===n?cur:findNum(sid,n,cur!=null?Z[cur].seg:0);let b=null;
   if(a<0){flashMsg('No measure '+n);return null}
   if(q[2]&&+q[2]!==n){b=-1;for(let k=a;k<Z.length;k++)if(Z[k].num===+q[2]){b=k;break}if(b<0){flashMsg(`No measure ${q[2]} after ${n}`);return null}}
@@ -2321,7 +2393,7 @@ function putPassage(sid,pid,next){next=placeBare(next);const pages=new Set([...p
   asOne(()=>{for(const pg of [...pages].sort((a,b)=>a-b))mutateIn(sid,pg,a=>a.filter(m=>m.pid!==pid).concat(next.filter(o=>o.page===pg).map(o=>o.m)))})}
 const OVER={line:1,arrow:1,bracket:1,arc:1,vbr:1};let bdash=false;
 function partsFor(sid,a,b,pid,look,st,free){return rangeBoxes(sid,a,b,st).map((q,nq)=>{const o={...q};for(const f of free||[])if(f.row===o.row)for(const k of['x1','y1','x2','y2'])if(Math.abs(f.s[k]-q[k])<.2)o[k]=r1(q[k]+f.d[k]);
-  const m={id:'m_'+uid(),layer:look.layer,color:look.color,...(look.ft?{ft:look.ft}:{}),...(look.tg?{tg:look.tg}:{}),...(look.oc?{oc:1}:{}),...(look.tx&&!nq?{tx:look.tx,...(look.tp?{tp:look.tp}:{}),...(look.ts?{ts:look.ts}:{})}:{}),type:'shp',kind:look.kind||'fill',w:look.w||1.6,x1:o.x1,y1:o.y1,x2:o.x2,y2:o.y2,pid},dy=look.dy||0;
+  const m={id:'m_'+uid(),layer:look.layer,color:look.color,...(look.ft?{ft:look.ft}:{}),...(look.tg?{tg:look.tg}:{}),...(look.oc?{oc:1}:{}),...(look.tx&&(look.tl==='z'?o.last:look.tl==='b'?!nq||o.last:!nq)?{tx:look.tx,...(look.tp?{tp:look.tp}:{}),...(look.ts?{ts:look.ts}:{}),...(look.tl?{tl:look.tl}:{})}:{}),type:'shp',kind:look.kind||'fill',w:look.w||1.6,x1:o.x1,y1:o.y1,x2:o.x2,y2:o.y2,pid},dy=look.dy||0;
   if(look.ds&&m.kind!=='fill')m.ds=1;
   if(m.kind==='vbr'){m.bx=[o.x1,o.y1,o.x2,o.y2];m.x1=r1(o.x1-7);m.x2=r1(o.x1-1)}
   else if(OVER[m.kind]){m.bx=[o.x1,o.y1,o.x2,o.y2];const y=r1(o.y1-3+dy);m.y1=y;m.y2=m.kind==='bracket'||m.kind==='arc'?r1(y+6):y;m.x1=r1(o.x1+2);m.x2=r1(o.x2-2);if(m.kind==='arrow'&&!o.last)m.kind='line',m.ak=1;if(dy)m.dy=dy}
@@ -2329,7 +2401,7 @@ function partsFor(sid,a,b,pid,look,st,free){return rangeBoxes(sid,a,b,st).map((q
 /* how far each box was pulled away from its measures by hand */
 function freeOf(sid,pid){const r=passageRange(sid,pid),B=passage(sid,pid).filter(o=>isPart(o.m));if(!r||!B.length)return null;const Q=rangeBoxes(sid,r.a,r.b,passageSt(sid,pid));if(Q.length!==B.length)return null;
   return Q.map((s,k)=>{const q=partBox(B[k].m);return{row:s.row,s,d:{x1:q[0]-s.x1,y1:q[1]-s.y1,x2:q[2]-s.x2,y2:q[3]-s.y2}}})}
-const lookOf=m=>({color:m.color,layer:m.layer,kind:m.ak?'arrow':m.kind,w:m.w,dy:m.dy||0,...(m.ds?{ds:1}:{}),...(m.ft?{ft:m.ft}:{}),...(m.tg?{tg:m.tg}:{}),...(m.oc?{oc:1}:{}),...(m.tx?{tx:m.tx,...(m.tp?{tp:m.tp}:{}),...(m.ts?{ts:m.ts}:{})}:{})});
+const lookOf=m=>({color:m.color,layer:m.layer,kind:m.ak?'arrow':m.kind,w:m.w,dy:m.dy||0,...(m.ds?{ds:1}:{}),...(m.ft?{ft:m.ft}:{}),...(m.tg?{tg:m.tg}:{}),...(m.oc?{oc:1}:{}),...(m.tx?{tx:m.tx,...(m.tp?{tp:m.tp}:{}),...(m.ts?{ts:m.ts}:{}),...(m.tl?{tl:m.tl}:{})}:{})});
 const partLook=P=>{const o=P.find(o=>isPart(o.m)&&o.m.tx)||P.find(o=>isPart(o.m));return o&&lookOf(o.m)};
 const placeSec=(sid,a,b,m)=>{const o=rangeBoxes(sid,a,a)[0];return{page:o.page,m:{...m,x:o.x1,y1:o.y1,y2:o.y2,to:toPoint(sid,b)}}};
 function placeNote(sid,a,b,m,st){const o=rangeBoxes(sid,a,b,st)[0],W=sizesOf(sid)[o.page-1][0];return{page:o.page,m:{...m,x:r1(Math.max(o.x1+8,Math.min(o.x2-8,W-60))),y:r1(Math.max(10,o.y1-10))}}}
@@ -2352,7 +2424,7 @@ function freePull(sid,page,m,h,p){const n=clone(m);let [x,y]=p;const W=sizesOf(s
   return Math.abs(n.x2-n.x1)<3||(!OVER[m.kind]||m.kind==='vbr')&&Math.abs(n.y2-n.y1)<3?m:n}
 function freeDown(e,svg,h,id){const sid=S.score.id,i=+svg.dataset.i,all={};for(const o of passage(sid,S.bsel?S.bsel.pid:findMark(i,id).pid))if(isPart(o.m))all[o.m.id]=o;drag={k:'free',svg,i,h,id,start:svgPt(svg,e),all,cur:{},moved:false};svg.setPointerCapture(e.pointerId)}
 function freeMove(e){const d=drag,p=svgPt(d.svg,e),dx=r1(p[0]-d.start[0]),dy=r1(p[1]-d.start[1]);if(!d.moved&&Math.abs(dx)+Math.abs(dy)<1.5)return;d.moved=true;
-  if(d.h)d.cur={[d.id]:freePull(S.score.id,d.i,d.all[d.id].m,d.h,p)};else for(const k in d.all)d.cur[k]=freeShift(d.all[k].m,dx,dy);
+  if(d.h)d.cur={[d.id]:freePull(S.score.id,d.i,d.all[d.id].m,d.h,p)};else for(const k in d.all)if(e.altKey||k===d.id||!d.all[d.id])d.cur[k]=freeShift(d.all[k].m,dx,dy);
   for(const k in d.cur){const g=document.querySelector(`.pgw[data-i="${d.all[k].page}"] [data-id="${CSS.escape(k)}"]`);if(g)g.outerHTML=markSVG(d.cur[k])}drawBsel()}
 function setBsel(v){S.bsel=v;if(v){S.sel=null;S.more=[]}drawBsel();renderInsp()}
 function clearBsel(){if(S.bsel){S.bsel=null;drawBsel();renderInsp()}}
@@ -3067,13 +3139,17 @@ function txSVG(m,c){if(!m.tx)return'';const q=txPos(m),L=String(m.tx).split('\n'
 function txMark(){if(!S.score)return null;if(S.bsel){if(!S.bsel.pid||!mapped())return null;const P=passage(S.score.id,S.bsel.pid);return P.find(o=>o.m.bare)||P.find(o=>isPart(o.m)&&o.m.tx)||P.find(o=>isPart(o.m))||null}
   if(selAll().length!==1)return null;const m=findMark(S.sel.i,S.sel.id);return txCan(m)?{page:S.sel.i,m}:null}
 function txEdit(o){if(!o||!pageEl(o.page))return;editInline(o.page,o.m)}
-function txSet(o,x){const sid=S.score.id;if(o.m.pid)return putPassage(sid,o.m.pid,passage(sid,o.m.pid).map(q=>q.m.id===o.m.id?{page:q.page,m:{...q.m,...x}}:q));mutate(o.page,a=>a.map(m=>m.id===o.m.id?{...m,...x}:m))}
+function txSet(o,x){const sid=S.score.id;if(o.m.pid)return putPassage(sid,o.m.pid,passage(sid,o.m.pid).map(q=>q.m.id===o.m.id||o.m.tl==='b'&&q.m.tl==='b'&&isPart(q.m)?{page:q.page,m:{...q.m,...x}}:q));mutate(o.page,a=>a.map(m=>m.id===o.m.id?{...m,...x}:m))}
 function txBar(){const o=txMark();if(!o)return'';const m=o.m,has=m.bare||m.tx;let h=`<button data-itx data-tip="Text: write on it. A double-click or Enter does the same">${has?'Edit text':'Text…'}</button>`;
   if(has)h+=`<select data-itp aria-label="Place of the text" data-tip="Place: where the text sits">${Object.entries(TXP).filter(([k])=>!(txLine(m)&&k==='in')&&!(m.bare&&k==='below')).map(([k,n])=>`<option value="${k}"${(m.bare?m.tp||'on':txAt(m))===k?' selected':''}>${n}</option>`).join('')}</select>`;
+  const B=m.pid&&isPart(m)&&passage(S.score.id,m.pid).filter(q=>isPart(q.m));if(m.tx&&B&&B.length>1)h+=`<select data-itl aria-label="Line for the text" data-tip="Over a system break: the text on the first line, the last line, or both">${[['a','On first line'],['z','On last line'],['b','On both lines']].map(([k,n])=>`<option value="${k}"${(m.tl||'a')===k?' selected':''}>${n}</option>`).join('')}</select>`;
   if(m.tx)h+=`<select data-its aria-label="Size of the text">${TXS.map(([v,n])=>`<option value="${v}"${(m.ts||9)===v?' selected':''}>${n}</option>`).join('')}</select>`;
   if(S.proj.brt&&m.oc)h+='<button data-ioc data-tip="Theme color: back to the color of the theme it is in">Theme color</button>';return h}
 $('#insp').addEventListener('click',e=>{const b=e.target.closest('[data-itx],[data-ioc]');if(!b)return;e.stopImmediatePropagation();const o=txMark();if(!o)return;if('itx'in b.dataset)return txEdit(o);
   const f=m=>{const n={...m};delete n.oc;return n},sid=S.score.id;if(o.m.pid)putPassage(sid,o.m.pid,passage(sid,o.m.pid).map(q=>({page:q.page,m:f(q.m)})));else mutate(o.page,a=>a.map(m=>m.id===o.m.id?f(m):m));renderInsp()},true);
+function txLines(o,v){const sid=S.score.id,P=passage(sid,o.m.pid),B=P.filter(q=>isPart(q.m)),src=B.find(q=>q.m.tx);if(B.length<2||!src)return;const T={tx:src.m.tx,...(src.m.tp?{tp:src.m.tp}:{}),...(src.m.ts?{ts:src.m.ts}:{})},f=B[0].m.id,l=B[B.length-1].m.id;
+  putPassage(sid,o.m.pid,P.map(q=>{if(!isPart(q.m))return q;const m={...q.m};for(const k of['tx','tp','ts','tl'])delete m[k];if(m.id===f&&v!=='z'||m.id===l&&v!=='a'){Object.assign(m,T);if(v!=='a')m.tl=v}return{page:q.page,m}}))}
+$('#insp').addEventListener('change',e=>{const t=e.target;if(!t.hasAttribute('data-itl'))return;e.stopImmediatePropagation();const o=txMark();if(o&&o.m.pid)txLines(o,t.value);drawBsel();renderInsp()},true);
 $('#insp').addEventListener('change',e=>{const t=e.target,p=t.hasAttribute('data-itp'),s=t.hasAttribute('data-its');if(!p&&!s)return;e.stopImmediatePropagation();const o=txMark();if(!o)return;
   if(p){if(!o.m.bare)lsSet('sa_tp_'+(o.m.type==='hl'?'hl':o.m.kind),t.value);txSet(o,{tp:t.value})}else txSet(o,{ts:+t.value});drawBsel();renderInsp()},true);
 /* two clicks on one mark. A page redraws after the first, so the browser's own double-click does not arrive */
@@ -3089,7 +3165,7 @@ addEventListener('keydown',e=>{if(e.key!=='Enter'||e.ctrlKey||e.metaKey||e.altKe
 const TXTAGS=[[/\btranspos/i,'Transposed'],[/\b(varied|variation|variant|altered|alt)\b/i,'Varied'],[/\binver(ted|sion)\b/i,'Inverted'],[/\bretrograde\b/i,'Retrograde'],[/\baugmentation\b|\baugmented\b(?!\s*(\d|six|fif|four|sec|chord|triad|interval))/i,'Augmented'],[/\bdiminution\b|\bdiminished\b(?!\s*(\d|sev|fif|four|chord|triad|interval))/i,'Diminished'],[/\bfragment/i,'Fragmented'],[/\bextended\b|\bextension\b/i,'Extended'],[/\bsequence/i,'Sequenced'],[/\breharmoni/i,'Reharmonized'],[/\breorchestrat/i,'Reorchestrated']];
 const txTags=t=>TXTAGS.filter(q=>q[0].test(t||'')).map(q=>q[1]);
 /* the mark with new text. Tags follow the words: those the old text gave go away again */
-function txWrite(m,t){const n={...m},ix=featIx(),was=txTags(m.tx),now=t&&ix(m)?txTags(t):[],own=ix.own(m);if(t)n.tx=t;else{delete n.tx;delete n.tp;delete n.ts}
+function txWrite(m,t){const n={...m},ix=featIx(),was=txTags(m.tx),now=t&&ix(m)?txTags(t):[],own=ix.own(m);if(t)n.tx=t;else{delete n.tx;delete n.tp;delete n.ts;delete n.tl}
   if(!brKind(m)){const T=[...new Set([...(m.tg||[]).filter(x=>!was.includes(x)||now.includes(x)),...now.filter(x=>!own.includes(x))])];if(T.length)n.tg=T;else delete n.tg}return n}
 const txOf=g=>[...new Set((g.list||[]).map(o=>o.m.tx).filter(Boolean))].map(t=>t.replace(/\s*\n\s*/g,', ')).join('; ');
 
