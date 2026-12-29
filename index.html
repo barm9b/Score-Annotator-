@@ -514,6 +514,7 @@ input.cpick::-moz-color-swatch{border:2px solid var(--panel);border-radius:50%}
     <div class="chips" id="tagchips"></div>
     <div class="grid" id="projgrid"></div>
     <div class="note-line" id="storenote"></div>
+    <button class="ghost small mute" id="credits">Credits</button>
   </div>
 </section>
 
@@ -1999,7 +2000,7 @@ const sizesOf=sid=>S.docs[sid]?S.docs[sid].sizes:mapOf(sid)&&mapOf(sid).sizes;
 let recMt=0;const mapChanged=()=>{mapVer++;ftSoon();clearTimeout(recMt);recMt=setTimeout(recMapped,250)};
 const linesOf=(sid,i)=>{const m=mapOf(sid),g=m&&m.map.find(x=>x.page===i);return g?g.lines:[]};
 const lineCount=l=>Math.max(0,l.bars.length+(l.tail?1:0)+(l.adj||0));
-function saveMap(sid){mapChanged();const key=mapKey(sid),pid=S.proj.id,maps=S.maps;clearTimeout(pageTimers[key]);
+function saveMap(sid,quiet){if(!quiet)mapChanged();const key=mapKey(sid),pid=S.proj.id,maps=S.maps;clearTimeout(pageTimers[key]);
   pageTimers[key]=setTimeout(()=>{delete pageTimers[key];const map=maps[sid]?clone(maps[sid]):null;
     queueWrite('g:'+key,()=>map?S.store.savePage({id:key,projectId:pid,scoreId:sid,page:0,marks:[],map:JSON.stringify(map)}):S.store.deletePage(key));if(BC)try{BC.postMessage({t:'map',pid,sid,map})}catch(e){}},400);showStatus()}
 /* numbers for every measure: your own numbers first, then Movement marks, then printed numbers, then plain counting */
@@ -2098,7 +2099,7 @@ async function findMeasures(sid){
   const map=out.map((lines,page)=>({page,lines:lines||[]})).filter(g=>g&&g.page&&g.lines.length);
   if(!(old&&old.map.some(g=>g.lines.some(l=>l.print))))usePrinted(map);else for(const g of map)for(const l of g.lines)delete l.cand;
   if(!(old&&old.map.some(g=>g.lines.some(l=>l.names)))){tidyNames(map);try{await loadOnce('reader.js');const L=map.flatMap(g=>g.lines).filter(l=>l.names),f=namesOut(L.flatMap(l=>l.names));for(const l of L)l.names=l.names.map(f)}catch(e){}}
-  const bk=old?beatsTake(sid):[];S.maps[sid]={pages:n,fv:2,sizes:d.sizes,show:old?old.show:'',map,...(old&&old.beats?{beats:true}:{}),...(old&&old.notes?{notes:old.notes}:{}),...(old&&old.gone?{gone:old.gone}:{})};mapChanged();if(bk.length)beatsPut(sid,bk,true);saveMap(sid);
+  const bk=old?beatsTake(sid):[];S.maps[sid]={pages:n,fv:2,sizes:d.sizes,show:old?old.show:'',map,...(old&&old.beats?{beats:true}:{}),...(old&&old.notes?{notes:old.notes}:{}),...(old&&old.part?{part:old.part}:{}),...(old&&old.gone?{gone:old.gone}:{})};mapChanged();if(bk.length)beatsPut(sid,bk,true);saveMap(sid);
   const N=numbering(sid).lines.reduce((a,e)=>a+e.nums.length,0),q=doubts(sid).length;
   refreshMap();flashMsg(N?`${N} measures. ${q?q+(q===1?' line':' lines')+' to check':'Nothing to check'}${bad?`. ${bad} pages could not be read`:''}`:'No measures found');
   const has=f=>map.some(g=>g.lines.some(l=>l[f])),sg=!has('ts'),nm=map.some(g=>g.lines.some(l=>l.rows&&!l.names))&&!map.some(g=>g.lines.some(l=>l.names&&!l.na));if(N&&(sg||nm))await readMap(sid,{sg,nm,fresh:1})}
@@ -3148,7 +3149,7 @@ function recButtons(){const el=$('#rec'),r=recNow();icons();if(!r||el.hidden)ret
 $('#rec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(!b.matches(':focus-visible'))b.blur();const k=b.dataset.ra;
   if(b.dataset.rp!=null&&R.pass){R.pass.i=+b.dataset.rp;R.follow=true;R.row=null;const g=R.seg;if(g&&g.runs){const q=g.runs[R.pass.i];g.t=q.t;g.e=q.e;g.i=R.pass.i}recButtons();return playFrom(R.pass.ts[R.pass.i])}
   if(k==='loop'){R.loop=!R.loop;return recButtons()}if(k==='noseg'){dropSeg();return recButtons()}
-  if(k==='add')pickAudio(null);else if(k==='find')pickAudio(R.id);else if(k==='meas'){S.side='meas';openSide();renderSide()}else if(k==='play')togglePlay();else if(k==='edit')editRec();else if(k==='sync')startTap();else if(k==='line')lineClick();else if(k==='lustop')luStop();else if(k==='here')luHere();else if(k==='chk')luNext();else if(k==='chkok')luOk();else if(k==='wave'){lsSet('sa_wave',waveOn()?'0':'1');renderRec()}
+  if(k==='add')pickAudio(null);else if(k==='find')pickAudio(R.id);else if(k==='meas'){S.side='meas';openSide();renderSide()}else if(k==='play')togglePlay();else if(k==='edit')editRec();else if(k==='sync')startTap();else if(k==='line')lineClick();else if(k==='lustop')luStop();else if(k==='ntstop')ntStop();else if(k==='here')luHere();else if(k==='chk')luNext();else if(k==='chkok')luOk();else if(k==='wave'){lsSet('sa_wave',waveOn()?'0':'1');renderRec()}
   else if(k==='back')tapBack();else if(k==='done')endTap();else if(k==='follow'){R.follow=true;R.row=null;recButtons();paintRec()}
   else if(k==='tap'&&e.detail===0)tapNow(e)});
 const probing=()=>!!R.seg&&!!R.seg.probe;
@@ -3225,17 +3226,89 @@ function cmpLit(){ftLit();const old=document.querySelector('#cmpb .cc.lit');let 
 const cmpPlayable=()=>C.L.filter(g=>g.v&&(!C.sid||g.sid===C.sid)&&(!C.only||C.pick.has(g.key))&&recFor(g.sid,g.v.a,g.v.b)).map(g=>({sid:g.sid,a:g.v.a,b:g.v.b,bt:g.v.bt}));
 function cmpStop(){if(!R.id)return;R.queue=null;++playSeq;stopSound(.3);dropSeg();cmpLit()}
 
+/* ---- reading the notes by itself ----
+   notes.js (a worker, with its large files in notes/) reads one staff at a time, or a pair of piano staves. The files are fetched once, the first
+   time someone asks for it, and kept for offline use. Not on phones and tablets: there a notes file is opened, or a project that was read on a computer.
+   The staves and measures are the ones the app knows. map.part = {page: measures} while a score is not finished, map.notes when it is. */
+const NT={cache:'sa-notes-1',files:{"ort-wasm.js":24738,"ort-wasm0.bin":3799557,"ort.js":53756,"reader-a0.bin":8500000,"reader-a1.bin":8500000,"reader-a2.bin":7001318,"reader-b0.bin":8500000,"reader-b1.bin":8500000,"reader-b2.bin":8500000,"reader-b3.bin":8500000,"reader-b4.bin":4444155}},nr={run:null};
+const ntCan=()=>typeof Worker!=='undefined'&&typeof WebAssembly!=='undefined'&&typeof DecompressionStream!=='undefined'&&!/iPhone|iPad|iPod|Android/.test(navigator.userAgent)&&!(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+const ntUrl=f=>new URL('notes/'+f,document.baseURI).href;
+async function ntHave(){try{const c=await caches.open(NT.cache);for(const f in NT.files)if(!await c.match(ntUrl(f)))return false;return true}catch(e){return false}}
+async function ntGet(q){if(!window.caches)return;const c=await caches.open(NT.cache),all=Object.values(NT.files).reduce((a,b)=>a+b,0);let got=0;q.what='Downloading the note reader';
+  for(const [f,n] of Object.entries(NT.files)){if(await c.match(ntUrl(f))){got+=n;continue}const no=()=>new Error('The note reader could not be downloaded. Check the connection and press Line up again.');let r;try{r=await fetch(ntUrl(f),{cache:'no-store'})}catch(e){throw no()}if(!r.ok||!r.body)throw no();
+    const L=[],rd=r.body.getReader();let m=0;for(;;){let v;try{v=await rd.read()}catch(e){throw no()}if(q!==nr.run){rd.cancel().catch(()=>{});throw new Error('stopped')}if(v.done)break;L.push(v.value);m+=v.value.length;ntSay(q,(got+m)/all)}
+    if(m!==n)throw no();got+=n;await c.put(ntUrl(f),new Response(new Blob(L),{headers:{'content-type':/\.js$/.test(f)?'text/javascript':'application/octet-stream','content-length':String(n)}}))}}
+function ntCrew(n,q){const W=[],mk=()=>{const w=new Worker('notes.js'),wait=new Map();let id=0;w.onmessage=e=>{const m=e.data,j=wait.get(m.id);if(!j)return;if(m.at!=null)return j.at&&j.at(m.at);wait.delete(m.id);m.error?j.no(new Error(m.error)):j.ok(m.out)};
+    w.end=e=>{w.dead=true;w.terminate();for(const j of wait.values())j.no(e);wait.clear()};w.onerror=e=>{if(e.preventDefault)e.preventDefault();w.end(new Error(e.message||'the reader stopped'))};
+    w.call=(m,at,move)=>w.dead?Promise.reject(new Error('stopped')):new Promise((ok,no)=>{wait.set(++id,{ok,no,at});w.postMessage({...m,id},move||[])});W.push(w)};for(let i=0;i<n;i++)mk();q.crew=W;return W}
+const ntText=()=>{const q=nr.run;return`${q.what} ${Math.round(q.at*100)}%${q.left?', '+q.left:''}`};
+function ntSay(q,at){if(nr.run!==q)return;q.at=at;const t=(Date.now()-q.t0)/1000,f=at-q.from,s=q.t0&&t>12&&f>.02?t/f*(1-at):0;q.left=!s?'':s<50?'less than a minute left':`about ${Math.round(s/60)||1} min left`;const el=$('#rec .lu.nt span'),r=recNow();if(el&&r&&r.sid===q.sid)el.textContent=ntText()}
+function ntStop(){const q=nr.run;if(!q)return;nr.run=null;for(const w of q.crew||[])w.end(new Error('stopped'));if(S.finding&&S.finding.sid===q.sid&&q.find)S.finding.stop=true;if(recOpen())renderRec()}
+/* the page in gray, W pixels wide. "print" keeps drawing when the window is in the background */
+async function pageWide(d,i,W){const pg=await d.pdf.getPage(i),[w]=d.sizes[i-1],vp=pg.getViewport({scale:W/w}),H=Math.max(8,Math.round(vp.height)),cv=document.createElement('canvas');cv.width=W;cv.height=H;const cx=cv.getContext('2d',{willReadFrequently:true});cx.fillStyle='#fff';cx.fillRect(0,0,W,H);
+  await pg.render({canvasContext:cx,viewport:vp,intent:'print'}).promise;const q=cx.getImageData(0,0,W,H).data,g=new Uint8Array(W*H);cv.width=0;for(let k=0,j=0;k<g.length;k++,j+=4)g[k]=(q[j]*19595+q[j+1]*38470+q[j+2]*7471+32768)>>16;return{g,W,H}}
+/* which staves are read together: the two of a piano or harp, by name, or else two staves that share their barlines and nothing more */
+const KEYS2=/pian|klav|harp|arpa|celest|cemb|clav|organ|orgel|orgue|keyb/i;
+function ntStrips(sid,pg,{g,W,H}){const E=numbering(sid).by[pg]||[],N=numbering(sid).lines,all=E.flatMap(e=>e.line.rows||[]),out=[];
+  for(const e of E){const l=e.line,R=l.rows||[],row=N.indexOf(e),nm=namesFor(sid,row)||[],n=R.length;if(!e.nums.length)continue;
+    const X=[...l.bars,l.right].map(b=>(b[0]+b[2])/2*W),joined=k=>{const a=Math.round((R[k][1]+R[k][3])/2*H)+2,b=Math.round((R[k+1][0]+R[k+1][2])/2*H)-2;if(b-a<3)return true;let hit=0;for(const x of X){let best=0;for(let u=Math.max(0,Math.round(x)-7);u<=Math.min(W-1,Math.round(x)+7);u++){let s=0;for(let y=a;y<=b;y++)if(g[y*W+u]<150)s++;best=Math.max(best,s/(b-a+1))}if(best>.85)hit++}return hit>=.6*X.length};
+    const J=R.map((_,k)=>k<n-1&&joined(k)),two=k=>{if(k>=n-1)return false;const a=nm[k],b=nm[k+1];if(a||b)return KEYS2.test(a||b)&&(!a||!b||a===b);return n===2||J[k]&&!(k&&J[k-1])&&!J[k+1]};
+    for(let k=0;k<n;k++){const t=two(k),a=R[k],b=R[t?k+1:k],sp=((a[1]-a[0])+(a[3]-a[2]))/8*H,o={row,k,name:nm[k]||'',two:t,x0:l.left[0]*W,x1:l.right[0]*W,up:[a[0]*H,a[2]*H],lo:[b[1]*H,b[3]*H],sp};if(t)k++;if(!(sp>1.5)||o.x1-o.x0<20)continue;
+      const up=all.filter(r=>r[1]<=a[0]).map(r=>a[0]-r[1]),dn=all.filter(r=>r[0]>=b[1]).map(r=>r[0]-b[1]);o.a=Math.min(4*sp,...up.map(v=>v*H));o.b=Math.min(4*sp,...dn.map(v=>v*H));out.push(o)}}
+  return out}
+/* instruments that may sound in another key than they are written in: the usual shifts in semitones, the one its name gives ("in B♭") first */
+function ntKeys(name){const t=name.split(',')[0],m=/ in ([A-H])\s?(♭|♯|b\b|#|-?flat|-?sharp)?/i.exec(t),up=/clarinet|klarin|trumpet|trompet|cornet/i.test(t);if(!/clarinet|klarin|horn|corn|trumpet|trompet|sax|alto flute/i.test(t))return null;
+  const L=/english horn|cor anglais/i.test(t)?[-7]:/alto flute/i.test(t)?[-5]:/sax/i.test(t)?[/alto|bari/i.test(t)?-9:-2]:/horn|corno/i.test(t)?[-7,-9,-10,-8,-5]:[-2,-3];
+  if(m){let c={C:0,D:2,E:4,F:5,G:7,A:9,B:11,H:11}[m[1].toUpperCase()];if(m[2])c+=/♭|b|flat/i.test(m[2])?-1:1;c=(c+12)%12;return{said:c&&(up&&c<8?c:c-12),L}}return{L}}
+/* Is it written in its own key, or as it sounds? Instruments double each other, so the shift with which its notes most often agree with the others is
+   the right one. B = measures with n (the others) and w = {name: notes as written}. Looked at for each movement with enough notes. Puts w into n */
+function ntSound(B){const all={},add=(k,s,v)=>{const o=all[k]=all[k]||{};o[s]=(o[s]||0)+v},pc=v=>((v%12)+12)%12,cand=k=>{const q=ntKeys(k);return[...new Set([0,...(q.said!=null?[q.said]:[]),...q.L])]};
+  for(const b of B)for(const k in b.w||{}){const w=b.w[k];for(let i=0;i<w.length;i+=4){const on=new Set();for(let j=0;j<b.n.length;j+=4)if(b.n[j+1]<w[i+1]+w[i+2]&&b.n[j+1]+b.n[j+2]>w[i+1])on.add(pc(b.n[j]));if(!on.size)continue;for(const g of[k,k+'|'+b.g]){add(g,'n',1);for(const s of cand(k))if(on.has(pc(w[i]+s)))add(g,s,1)}}}
+  const pick=(k,g)=>{const q=ntKeys(k),o=[k+'|'+g,k].map(x=>all[x]).find(o=>o&&o.n>=(q.said!=null?60:150)),base=q.said!=null?q.said:0;if(!o)return base;let s=base,v=(o[base]||0)*1.2+o.n*.03;for(const c of cand(k))if((o[c]||0)>v){s=c;v=o[c]}return s},memo={};
+  return B.map(({w,g,...b})=>{if(!w)return b;const Q=[],seen=new Set(),out=[],put=(a,s)=>{for(let i=0;i<a.length;i+=4)Q.push([a[i]+s,a[i+1],a[i+2],a[i+3]])};put(b.n,0);for(const k in w)put(w[k],memo[k+'|'+g]??=pick(k,g));
+    for(const q of Q.sort((x,y)=>x[1]-y[1]||x[0]-y[0])){const k=q[0]+'|'+q[1];if(seen.has(k)||q[0]<21||q[0]>108)continue;seen.add(k);out.push(...q)}b.n=out;return b})}
+/* what was read, put into the measures Z of a page: [{p,x0,x1,y0,y1,len,n,...}] */
+function ntPlace(Z,T,W,H,read){const PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11},LF={'#':1,b:-1,'##':2,bb:-2},r4=v=>Math.round(v*1e4)/1e4,med=a=>{const b=[...a].sort((x,y)=>x-y),n=b.length;return n?(b[n>>1]+b[(n-1)>>1])/2:0};
+  const dur=r=>{const m=/^(?:note|rest)_(\d+)(G?)(\.*)$/.exec(r);if(!m)return null;if(m[2])return 0;return(+m[1]?4/+m[1]:8)*(2-Math.pow(.5,m[3].length))};
+  const M=Z.map(z=>({p:z.page,x0:r4(z.x0),x1:r4(z.x1),g:z.seg,y0:r4(z.top),y1:r4(z.bot),v:{},n:[]}));
+  T.forEach((o,vi)=>{const s=read[vi],on=M.filter((_,i)=>Z[i].row===o.row);if(!on.length)return;const own=ntKeys(o.name)?o.name:'',cells=[[]],oct={},clef={};
+    for(const q of s){const side=q[3].slice(0,5);if(q[0].startsWith('clef_'))clef[side]=/8vb$/.test(q[0])?-12:/8va$/.test(q[0])?12:0;else if(/^octaveShift_/.test(q[0]))oct[side]=/8va$/.test(q[0])?12:-12;else if(q[0]==='octaveShiftStop'){if(q[3]==='.')for(const k in oct)oct[k]=0;else oct[side]=0}
+      const x=q[4]/W,mark={repeatStart:['rs'],repeatEnd:['re'],repeatEndStart:['re','rs'],voltaStart:['v'],bolddoublebarline:['end']}[q[0]];if(mark&&x>=0)for(const k of mark){const z=x+(k==='re'||k==='end'?-.012:.012);(on.find(b=>z<b.x1)||on[on.length-1])[k]=1}
+      if(/barline|repeat/i.test(q[0]))cells.push([]);else cells[cells.length-1].push(PC[q[1][0]]!=null?[...q,12*(+q[1].slice(1)+1)+PC[q[1][0]]+(LF[q[2]]||0)+(oct[side]||0)+(clef[side]||0)]:q)}
+    for(const c of cells){const G=[];let join=false;for(const q of c){if(q[0]==='chord'){join=true;continue}const d=dur(q[0]);if(d===null){join=false;continue}if(join&&G.length)G[G.length-1].push([q,d]);else G.push([[q,d]]);join=false}if(!G.length)continue;
+      let t=0;const ends=new Set(),at=[];for(const g of G){at.push(t);for(const [,d] of g)if(d)ends.add(r4(t+d));if(g.some(q=>q[1])){let n=Infinity;for(const e of ends)if(e>t+1e-6&&e<n)n=e;if(n<Infinity)t=n}}
+      const len=Math.max(t,...ends)||1,xm=med(G.flat().map(q=>q[0][4]/W)),b=on.find(b=>xm<b.x1)||on[on.length-1],off=b.v[vi]||0;b.v[vi]=off+len;
+      G.forEach((g,i)=>{for(const [q,d] of g)if(q[6]!=null)b.n.push({vi,own,m:q[6],o:off+at[i],d:Math.max(d,.125),x:Math.min(.98,Math.max(0,(q[4]/W-b.x0)/(b.x1-b.x0)))})})}});
+  return M.map(({v,n,...b})=>{const e=Object.values(v);let L=0;/* each part keeps its own reading, stretched to the length most parts agree on */
+    if(e.length){const c={};for(const x of e){const h=Math.round(x*2)/2;c[h]=(c[h]||0)+1}L=+Object.keys(c).sort((x,y)=>c[y]-c[x]||y-x)[0]||Math.max(...e);for(const q of n){const E=v[q.vi];if(E>L+.01||E<L*.8&&e.length<3){const k=L/E;q.o*=k;q.d*=k}}b.len=r4(L)}
+    const seen=new Set(),out=[],w={};for(const q of n.sort((x,y)=>x.o-y.o||x.m-y.m)){const o=Math.round(q.o*48),k=q.own+'|'+q.m+'|'+o;if(seen.has(k)||q.m<21||q.m>108)continue;seen.add(k);(q.own?w[q.own]=w[q.own]||[]:out).push(q.m,o,Math.max(1,Math.round(q.d*48)),Math.round(q.x*1000))}b.n=out;if(Object.keys(w).length)b.w=w;return b})}
+const ntLeft=sid=>{const m=mapOf(sid),P=(m&&m.part)||{};return[...new Set(strips(sid).map(z=>z.page))].filter(p=>!P[p])};
+/* reads what is left, then lines the recording up */
+async function ntRead(sid,then,again){if(nr.run)return flashMsg('Still reading the notes of '+((S.proj.scores.find(s=>s.id===nr.run.sid)||{}).name||'another score'));const p=S.proj,q=nr.run={sid,what:'Preparing',at:0,from:0,t0:0,crew:[]},on=()=>nr.run===q&&S.proj===p,off=()=>{if(!on())throw new Error('stopped')},show=()=>{if(recOpen())renderRec()};show();const tk=setInterval(()=>{if(S.proj!==p)on2()},1000),on2=()=>{if(nr.run===q)ntStop()};
+  try{if(!S.docs[sid])throw new Error('Open the PDF first');if(!mapOf(sid)){q.what='Finding measures';q.find=true;show();const t=setInterval(()=>{const F=S.finding;if(F&&F.n)ntSay(q,F.done/F.n);if(S.proj!==p&&F)F.stop=true},400);try{await findMeasures(sid)}finally{clearInterval(t)}q.find=false;off();if(!mapOf(sid)||!strips(sid).length)throw new Error('No measures were found on these pages')}
+    if(again)delete mapOf(sid).part;await ntGet(q);off();q.what='Starting the note reader';ntSay(q,0);if(mapOf(sid).map.some(g=>g.lines.some(l=>!l.rows))){await ensureRows(sid,mapOf(sid).map.map(g=>g.page));off()}
+    const Q=ntLeft(sid),d=S.docs[sid],all=new Set(strips(sid).map(z=>z.page)).size,hw=navigator.hardwareConcurrency||4,n=Math.max(1,Math.min(6,hw>=8?hw>>1:hw-1,(navigator.deviceMemory||8)<8?2:6,Q.length));let done=all-Q.length,bad=null,miss=0;const part={},say=()=>ntSay(q,(done+Object.values(part).reduce((a,b)=>a+b,0))/all);
+    if(Q.length){const C=ntCrew(n,q),fs=Object.keys(NT.files).filter(f=>/\.bin$/.test(f));/* one first: the others start while it reads */
+      await Promise.all(C.map(async(w,i)=>{try{if(i)await sleep(300*i);await w.call({op:'open',files:fs})}catch(e){bad=e;w.end(e);return}if(!on())return;if(!q.t0){q.what='Reading the notes';q.from=done/all;q.t0=Date.now()}say();
+        while(Q.length&&on()&&!w.dead){const k=Q.shift();part[k]=0;try{const im=await pageWide(d,k,1920);if(!on())return;const T=ntStrips(sid,k,im),Z=strips(sid).filter(z=>z.page===k),r=T.length?await w.call({op:'page',g:im.g.buffer,W:im.W,H:im.H,strips:T},a=>{part[k]=a/T.length;say()},[im.g.buffer]):[];if(!on()||!mapOf(sid))return;
+            const m=mapOf(sid);(m.part=m.part||{})[k]=ntPlace(Z,T,im.W,im.H,r);saveMap(sid,true);done++}
+          catch(e){if(!on())return;if(w.dead&&C.some(x=>!x.dead))Q.push(k);else{miss++;bad=e;if(!w.dead){mapOf(sid).part=mapOf(sid).part||{};mapOf(sid).part[k]=[];done++}}}delete part[k];say()}}));off();if(C.every(w=>w.dead))throw bad||new Error('the note reader stopped')}
+    const m=mapOf(sid),L=ntSound(Object.keys(m.part||{}).map(Number).sort((a,b)=>a-b).flatMap(k=>m.part[k]));delete m.part;if(!L.some(b=>b.n.length)){saveMap(sid);throw new Error('No notes could be read on these pages')}m.notes=JSON.stringify(L);saveMap(sid);
+    nr.run=null;const c=luBars(sid).filter(b=>b.n.length).length;flashMsg(`Notes read in ${c} of ${strips(sid).length} measures${miss?`. ${miss} ${miss===1?'page':'pages'} could not be read`:''}`);const r=then&&recBy(then);if(r&&!lu.run)luAll(r,luMine(r).length>0)}
+  catch(e){const s=String(e&&e.message||e);if(nr.run===q&&s!=='stopped')dialog({title:'Could not read the notes',html:`<p>${esc(s)}</p>`,ok:'OK',cancel:null})}
+  finally{clearInterval(tk);for(const w of q.crew)w.end(new Error('stopped'));if(nr.run===q)nr.run=null;if(S.proj===p&&recOpen())renderRec()}}
+
 /* ---- lining up by itself ----
-   follow.js listens to the recording and matches it to the notes of the score. The notes come from a file made outside the app (reading them takes
-   a program too big to carry): map.notes = its measures as text, [{p,x0,x1,y0,y1,len,n:[pitch, onset, length, place]*,rs,re,v,end,dc,fine}], onset and
+   follow.js listens to the recording and matches it to the notes of the score. The notes are read by the app
+   (above), or come from a file made outside it: map.notes = its measures as text, [{p,x0,x1,y0,y1,len,n:[pitch, onset, length, place]*,rs,re,v,end,dc,fine}], onset and
    length in 48ths of a quarter note, place in thousandths of the measure. They are matched to the barlines here by where they stand, so a map
    can still be edited. Every measure gets a tap with a:1. r.al = {rg,use,more}: what was chosen in the dialog. */
 const lu={w:null,ref:null,n:0,wait:new Map(),run:null,nc:{}};
 const notesOf=sid=>{const s=(mapOf(sid)||{}).notes;if(!s)return null;const c=lu.nc[sid];if(c&&c.s===s)return c.v;let v=null;try{v=JSON.parse(s)}catch(e){}lu.nc[sid]={s,v};return v};
-function openNotes(sid,j){const m=mapOf(sid),d=S.docs[sid];if(!m)return flashMsg('Find measures first');const F=['p','x0','x1','y0','y1'],L=(Array.isArray(j.measures)?j.measures:[]).filter(o=>o&&F.every(k=>Number.isFinite(o[k]))&&Array.isArray(o.n)&&o.n.length%4===0&&o.n.every(Number.isFinite));
+function openNotes(sid,j){const mf=$('#mapfile'),r=recBy(mf.dataset.then);delete mf.dataset.then;const m=mapOf(sid),d=S.docs[sid];if(!m)return flashMsg('Find measures first');const F=['p','x0','x1','y0','y1'],L=(Array.isArray(j.measures)?j.measures:[]).filter(o=>o&&F.every(k=>Number.isFinite(o[k]))&&Array.isArray(o.n)&&o.n.length%4===0&&o.n.every(Number.isFinite));
   if(!L.length)throw new Error('the file is damaged');const out=L.map(o=>{const q={};for(const k of F)q[k]=o[k];if(o.len>0)q.len=o.len;for(const k of['rs','re','v','end','dc','fine'])if(o[k])q[k]=1;q.n=o.n;return q}),was=m.notes;
   m.notes=JSON.stringify(out);const Z=strips(sid),got=luBars(sid).filter(b=>b.n.length).length;if(d&&out.some(o=>o.p>d.sizes.length)||got<Z.length*.3){if(was)m.notes=was;else delete m.notes;throw new Error('these notes are for another PDF')}
-  saveMap(sid);renderRec();flashMsg(`Notes in ${got} of ${Z.length} measures`);const f=$('#mapfile'),r=recBy(f.dataset.then);delete f.dataset.then;if(r&&recNow()===r&&!r.taps.length)luAll(r,false)}
+  saveMap(sid);renderRec();flashMsg(`Notes in ${got} of ${Z.length} measures`);if(r&&recNow()===r)luAll(r,luMine(r).length>0)}
 /* the notes in each measure counted through the PDF */
 function luBars(sid){const by={};for(const m of notesOf(sid)||[])(by[m.p]=by[m.p]||[]).push(m);const Z=strips(sid);
   return Z.map((z,k)=>{const on=(by[z.page]||[]).filter(m=>Math.min(m.y1,z.bot)-Math.max(m.y0,z.top)>.5*Math.min(z.bot-z.top,m.y1-m.y0)&&m.x1>z.x0+.006&&m.x0<z.x1-.006),stop=Z[k+1]&&Z[k+1].seg!==z.seg&&Z[k+1].num<=1?{end:1}:{};
@@ -3276,17 +3349,21 @@ function luAll(r,keep){return luRun(r,'Lining up',()=>{const sid=r.sid,al=r.al||
     r.al={...al,got:again.filter((g,q)=>o.played[q]).map(g=>luKey(sid,g))};if(!r.taps.length)R.at=taps[0].t;putTaps(r,taps);R.ck=null;V.set=false;const c=luSpots(r).length;flashMsg(`${new Set(o.order).size} measures lined up${c?`, ${c} ${c===1?'place':'places'} to check`:''}`)}}})}
 /* the button: the first time it just does it; after that it asks what to do differently */
 async function lineClick(){const r=recNow();if(!r||R.missing)return;const sid=r.sid;if(lu.run)return flashMsg('Still lining up '+(recBy(lu.run.r)||{}).name);
-  if(!mapOf(sid)){S.side='meas';openSide();renderSide();return flashMsg('Find measures first')}
-  if(!notesOf(sid)){const v=await dialog({title:'Line up needs the notes',html:'<p>To follow a recording, the app needs a file with the notes of this score. Claude can read them from the PDF and give you the file. You open it once for each score.</p>',ok:'Open notes file'});if(!v)return;const f=$('#mapfile');f.value='';f.dataset.then=r.id;return f.click()}
+  if(nr.run)return flashMsg('Still reading notes');const file=()=>{const f=$('#mapfile');f.value='';f.dataset.then=r.id;f.click()};
+  if(!mapOf(sid)&&(!ntCan()||S.finding)){S.side='meas';openSide();renderSide();return flashMsg(S.finding?'Wait until the measures are found':'Find measures first')}
+  if(!notesOf(sid)){if(!ntCan()){const v=await dialog({title:'Line up needs the notes',html:'<p>To follow a recording, the app needs the notes of this score. Line it up on a computer and open the project here, or open a notes file.</p>',ok:'Open notes file'});return v&&file()}
+    const have=await ntHave(),m=mapOf(sid),k=m?ntLeft(sid).length:0,all=m?new Set(strips(sid).map(z=>z.page)).size:0;if(recNow()!==r)return;
+    const v=await dialog({title:'Read the notes',html:`<div><p style="margin-top:0">To follow a recording, the app reads the notes on the page${m?'':', after it has found the measures'}. It does this once for each score, and you can keep working in this project in the meantime.</p>${m&&k<all?`<p>${all-k} of ${all} pages are done.</p>`:''}${have?'':`<p>The first time, it downloads the note reader (${Math.round(Object.values(NT.files).reduce((a,b)=>a+b,0)/1e6)} MB). After that it works offline.</p>`}</div>`,ok:m&&k<all?'Carry on':'Read the notes',extra:m?'Open notes file':null});if(!v||recNow()!==r)return;return v._extra?file():ntRead(sid,r.id)}
   await loadOnce('follow.js');if(recNow()!==r)return;if(!r.taps.length)return luAll(r,false);
   const al=r.al||{},{again}=luScore(r),Z=strips(sid),P=recParts(sid),mm=(a,b)=>`mm. ${Z[a].num} to ${Z[b].num}`,pt=k=>tapPoint(Z[k]),mine=luMine(r).length,at=q=>q&&stripAt(sid,q.p,q.x,q.y,.05),v=S.bsel&&S.score.id===sid?S.bsel:null;
   const rg=[{v:'',t:'Find out by listening'},{v:'all',t:'The whole score'},...(P.length>1?P.map(q=>({v:q.a+'-'+q.b,t:`${q.n?'Movement '+q.n+', ':''}${mm(q.a,q.b)}, p. ${Z[q.a].page}`})):[]),...(v?[{v:v.a+'-'+v.b,t:'Selected: '+mm(v.a,v.b)}]:[])],now=!al.rg||al.rg==='all'?al.rg||'':at(al.rg.a)+'-'+at(al.rg.b);if(now&&!rg.some(o=>o.v===now)){const [a,b]=now.split('-').map(Number);if(a>=0&&b>=a)rg.push({v:now,t:mm(a,b)})}
   const w=await dialog({title:'Line up again',fields:[...(mine?[{id:'keep',label:mine===1?'1 measure you set or checked':mine+' measures you set or checked',type:'select',value:'y',options:[{v:'y',t:'Keep, and fit the rest around them'},{v:'n',t:'Start over'}]}]:[]),{id:'rg',label:'In this recording',type:'select',value:now,options:rg},
     ...again.map((g,q)=>({id:'g'+q,label:(g.after===g.b||g.v!=null?mm(g.a,g.v!=null?g.after:g.b)+' twice':mm(g.a,g.b)+' again after m. '+Z[g.after].num)+(P.length>1?', p. '+Z[g.a].page:''),type:'select',value:(al.use||{})[luKey(sid,g)]||'',options:[{v:'',t:al.got?`Listen (${al.got.includes(luKey(sid,g))?'heard':'not heard'})`:'Listen'},{v:'y',t:'Played'},{v:'n',t:'Not played'},...(g.own?[{v:'x',t:'Remove this repeat'}]:[])]})),
-    {id:'more',label:'Add a repeat',value:'',ph:'1-48, or 1-40 after 75',hint:'Measures that come again and have no repeat sign the app knows of.'}],ok:'Line up'});if(!w||recNow()!==r)return;
+    {id:'more',label:'Add a repeat',value:'',ph:'1-48, or 1-40 after 75',hint:'Measures that come again and have no repeat sign the app knows of.'},{id:'nt',label:'Notes of the score',type:'select',value:'',options:[{v:'',t:'Keep'},...(ntCan()?[{v:'read',t:'Read them again'}]:[]),{v:'file',t:'Open a notes file'}]}],ok:'Line up'});if(!w||recNow()!==r)return;
   const use={};let more=al.more||[];again.forEach((g,q)=>{const x=w['g'+q];if(x==='x')more=more.filter(m=>!(at(m.a)===g.a&&at(m.c)===g.after));else if(x)use[luKey(sid,g)]=x});
   if(w.more.trim()){const q=/^\s*(\d+)\s*[-–]\s*(\d+)(?:\s*after\s*(\d+))?\s*$/i.exec(w.more),seg=(hereMeasure()||{}).seg||0,a=q?findNum(sid,+q[1],seg):-1,b=a>=0?findNum(sid,+q[2],Z[a].seg,a):-1,c=b>=0&&q[3]?findNum(sid,+q[3],Z[a].seg,b):b;if(a<0||b<a||c<b)return flashMsg('Type a repeat like 1-48, or 1-40 after 75');more=[...more,{a:pt(a),b:pt(b),c:pt(c)}]}
-  const [a,b]=w.rg.split('-').map(Number);r.al={...al,use,more,rg:w.rg==='all'||!w.rg?w.rg:{a:pt(a),b:pt(b)}};saveProject();luAll(r,w.keep==='y')}
+  const [a,b]=w.rg.split('-').map(Number);r.al={...al,use,more,rg:w.rg==='all'||!w.rg?w.rg:{a:pt(a),b:pt(b)}};saveProject();if(w.nt==='file')return file();if(w.nt==='read')return ntRead(sid,r.id,true);luAll(r,w.keep==='y')}
+$('#credits').onclick=()=>dialog({title:'Credits',ok:'OK',cancel:null,html:`<ul style="margin:0;padding-left:18px">${[['Reading notes','Uses homr (<a href="https://github.com/liebharc/homr" target="_blank" rel="noopener">https://github.com/liebharc/homr</a>), licensed under AGPL-3.0. Its code here is in <a href="notes.js" target="_blank" rel="noopener">notes.js</a>. homr model weights by the homr contributors, <a href="https://github.com/liebharc/homr" target="_blank" rel="noopener">https://github.com/liebharc/homr</a>, licensed under CC BY-SA 4.0. ONNX Runtime, Microsoft, MIT.'],['Reading names','Tesseract and Tesseract.js, Apache 2.0.'],['Piano','FluidR3 GM soundfont by Frank Wen, CC BY 3.0, from gleitz/midi-js-soundfonts.'],['PDF and notation','pdf.js, Apache 2.0. pdf-lib, MIT. VexFlow, MIT.']].map(q=>`<li><b>${q[0]}.</b> ${q[1]}</li>`).join('')}</ul>`});
 $('#mapfile').addEventListener('cancel',e=>{delete e.target.dataset.then});
 
 /* fixing. A measure the app placed can be put anywhere up to the nearest ones that are yours; those in between line up again.
@@ -3303,7 +3380,8 @@ function luHere(){const r=recNow(),v=S.bsel;if(!r||!v)return;const t=R.state==='
 /* the places worth a look, a few measures at a time */
 function luSpots(r){const out=[];tapLine(r).forEach((e,i)=>{if(e.m||!(r.taps[e.i]||{}).q)return;const q=out[out.length-1];if(q&&i-q[1]<=3)q[1]=i;else out.push([i,i])});return out}
 const luHas=r=>(r.taps||[]).some(x=>x.a);
-function luBar(r,n){if(lu.run&&lu.run.r===r.id)return`<span class="lu"><span>${luText()}</span><button data-ra="lustop">Stop</button></span>`;
+function luBar(r,n){if(nr.run&&nr.run.sid===r.sid)return`<span class="lu nt"><span>${ntText()}</span><button data-ra="ntstop" data-tip="Stop. The pages read so far are kept">Stop</button></span>`;
+  if(lu.run&&lu.run.r===r.id)return`<span class="lu"><span>${luText()}</span><button data-ra="lustop">Stop</button></span>`;
   return`<button data-ra="line"${n?'':' class="pri"'} data-tip="${n?'Line up again: say what is in the recording, which repeats are played, or keep the measures you set':'Line up: the app listens and finds every measure'}">Line up</button><button data-ra="here" hidden data-tip="Starts here: the selected measure begins at this moment in the recording. The measures around it follow">Starts here</button><span class="ck" hidden><button data-ra="chk" data-tip="Play the next place that may be off"></button><button data-ra="chkok" hidden data-tip="Nothing to fix here">Looks right</button></span>`}
 function luBtns(r){const el=$('#rec'),h=el.querySelector('[data-ra=here]');if(!h)return;h.hidden=!(S.bsel&&luHas(r)&&!R.tap);const c=el.querySelector('.ck'),Q=luHas(r)?luSpots(r):[];c.hidden=!Q.length;c.firstChild.textContent=Q.length+' to check';c.lastChild.hidden=V.sel!==R.ck||!Q.some(q=>q[0]===R.ck)}
 function luNext(){const r=recNow(),Q=luSpots(r);if(!Q.length)return;const L=timeline(r),q=Q.find(q=>R.ck==null?L[q[0]].t>=R.at-.01:q[0]>R.ck)||Q[0],[a,b]=q,x=Math.max(0,a-1),y=Math.min(L.length-1,b+1),Z=strips(r.sid);dropSeg();R.ck=a;V.sel=a;V.bt=null;
