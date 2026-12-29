@@ -134,10 +134,52 @@ function staves(a,W,H){
   keep.sort((p,q)=>p.y-q.y);return{st:keep,e};
 }
 
+/* A second look without a black and white cut, so thin, pale or tightly set staff lines count too: each of five evenly spaced lines
+   must be darker than the paper right above and below it, along most of the page. Also finds percussion staves with one line. */
+function faint(g,W,H,known){
+  const e0=T(W*.04),e1=T(W*.985),D=[],B=[];
+  for(let i=0;i<NS;i++){const a=T(e0+(e1-e0)*i/NS),b=T(e0+(e1-e0)*(i+1)/NS),p=new Float64Array(H+2);B.push([a,b]);for(let y=0;y<H;y++){let n=0;for(let x=a,o=y*W;x<b;x++)n+=255-g[o+x];p[y]=n/(b-a)}D.push(p)}
+  const at=(p,y)=>{if(y<0||y>=H-1)return 0;const f=T(y),t=y-f;return p[f]*(1-t)+p[f+1]*t};
+  const resp=(p,y,sp)=>{let l1=1e9,l2=1e9;for(let k=0;k<5;k++){const c=at(p,y+k*sp),u=k?at(p,y+(k-.5)*sp):at(p,y-.5*sp),d=at(p,y+(k+.5)*sp),v=c-(k===0?u:k===4?d:Math.max(u,d));if(v<l1){l2=l1;l1=v}else if(v<l2)l2=v}return l2};
+  const NQ=T(NS*.6),row=sp=>{const S=new Float64Array(H),q=new Float64Array(NS);for(let y=2;y<H-4*sp-2;y++){for(let i=0;i<NS;i++)q[i]=resp(D[i],y,sp);q.sort();S[y]=q[NS-1-NQ]}return S};
+  const peaks=(S,sp,lo)=>{const o=[],P=[];for(let y=2;y<H-2;y++)if(S[y]>lo&&S[y]>=S[y-1]&&S[y]>S[y+1])o.push(y);o.sort((a,b)=>S[b]-S[a]);for(const y of o)if(P.every(z=>Math.abs(z-y)>5*sp))P.push(y);return P};
+  const score=sp=>{const S=row(sp);return sum(peaks(S,sp,8).map(y=>S[y]))};
+  // the distance between lines: around what the first look found, or the most common one on the page
+  const sp0=median(known.map(s=>s.sp));let sp=sp0,bs=-1;for(let k=-8;k<=8;k++){const v=score(sp0*(1+k*.02));if(v>bs){bs=v;sp=sp0*(1+k*.02)}}
+  const S=row(sp),P=peaks(S,sp,8);if(!P.length)return{sp,st:[],one:[]};
+  // how unbroken a line is: words and beams are not, staff lines are
+  const solid=(i,y,h)=>{const [a,b]=B[i],lim=.4*h;let n=0;for(let x=a;x<b;x++){let v=255;for(let d=-1;d<2;d++){const yy=rint(y)+d;if(yy>=0&&yy<H&&g[yy*W+x]<v)v=g[yy*W+x]}if(255-v>lim)n++}return n/(b-a)};
+  const md=median(P.map(y=>S[y]).sort((a,b)=>b-a).slice(0,Math.max(3,P.length>>1))),st=[];
+  for(const y of P){
+    if(S[y]<Math.max(8,.22*md))continue;
+    const ix=[],Y=[];for(let i=0;i<NS;i++){let b=y,bv=-1e9;for(let d=-.35*sp;d<=.35*sp;d+=.5){const v=resp(D[i],y+d,sp);if(v>bv){bv=v;b=y+d}}if(bv>=.5*S[y]){ix.push(i);Y.push(b)}}
+    if(ix.length<NS*.42)continue;
+    const so=ix.map((i,j)=>{const q=[0,1,2,3,4].map(k=>solid(i,Y[j]+k*sp,S[y])).sort((a,b)=>a-b);return q[1]});if(median(so)<.8)continue;
+    let L=[];for(let i=0;i<NS;i++)L.push(interp(i,ix,Y));L=L.map((_,i)=>median(L.slice(Math.max(0,i-1),i+2)));
+    st.push({y:median(Y),sp,Y:L,n:S[y],faint:true})}
+  // where the five lines really are: every line dark and every gap light, tried a line or two up and down. Beams and ledger lines can look like the next line
+  const fit=(Y,sp)=>{let t=0;for(let i=0;i<NS;i++){const p=D[i];let b=0;for(let d=-1;d<=1;d+=.5){let m=1e9;for(let k=0;k<5;k++){const y=Y[i]+d+k*sp,v=at(p,y)-Math.max(k?at(p,y-.5*sp):0,k<4?at(p,y+.5*sp):0);if(v<m)m=v}if(m>b)b=m}t+=b}return t/NS};
+  const settle=s=>{let b=null;for(let d=-24;d<=24;d++){const m=d/8*s.sp;const Y=s.Y.map(v=>v+m),v=fit(Y,s.sp);if(!d)s.q0=v;if(!b||v>b.q)b={q:v,Y,m}}s.q=b.q;s.to=b;return s};
+  const all=[...known.map(s=>({...s})),...st].map(settle),out=[];
+  // the first look stays as it is unless another place fits far better
+  for(const s of all){if(s.q>12&&s.q>2*s.q0+4&&Math.abs(s.to.m)>.3*s.sp||s.faint&&s.q>s.q0){s.y+=s.to.m;s.Y=s.to.Y;s.q0=s.q}}
+  const hit=(s,t)=>Math.abs(s.y-t.y)<4.6*Math.max(s.sp,t.sp);
+  for(const s of all.filter(s=>!s.faint).sort((a,b)=>b.q0-a.q0)){const o=out.find(t=>hit(s,t));if(o&&(s.q0<.4*o.q0||Math.abs(s.y-o.y)<2*s.sp))continue;out.push(s)}
+  for(const s of all.filter(s=>s.faint))if(!out.some(t=>hit(s,t))&&s.q0>=.15*md&&s.q0>5){s.add=true;out.push(s)}
+  st.length=0;st.push(...out.sort((a,b)=>a.y-b.y));
+  // one line alone, in a gap between staves
+  const one=[],V=new Float64Array(H),q=new Float64Array(NS);
+  for(let y=T(2*sp);y<H-2*sp;y++){for(let i=0;i<NS;i++){const p=D[i];q[i]=at(p,y)-Math.max(at(p,y-.5*sp),at(p,y+.5*sp),.8*at(p,y-sp),.8*at(p,y+sp))}q.sort();V[y]=q[T(NS*.12)]}
+  for(let j=0;j<st.length-1;j++){const t=st[j].y+4*sp+1.6*sp,b=st[j+1].y-1.6*sp;const c=[];for(let y=rint(t);y<b;y++)if(V[y]>.22*md&&V[y]>=V[y-1]&&V[y]>V[y+1])c.push(y);
+    c.sort((a,b)=>V[b]-V[a]);const k=[];for(const y of c){let s=0;for(let i=0;i<NS;i++)if(solid(i,y,V[y])>.9)s++;if(s>=NS*.85&&k.every(z=>Math.abs(z-y)>2.5*sp))k.push(y)}one.push(...k)}
+  return{sp,st,one:one.sort((a,b)=>a-b)}
+}
+
 /* ---------- one page ---------- */
 function analyse(g,W,H){
   const {img,ang}=deskew(g,W,H),a=binar(img,W,H),S0=staves(a,W,H);let st=S0.st;const e=S0.e;
   if(!st.length)return{ang,res:[],allb:[],feats:[],rows:[]};
+  const more=faint(img,W,H,st),one=more.one;st=more.st;
   const d1=dil(a,W,H,1),d3=dil(a,W,H,3),cx=[];for(let i=0;i<NS;i++)cx.push((e[i]+e[i+1])/2);
   const cs=new Int32Array((H+1)*W);for(let y=0;y<H;y++)for(let x=0,o=y*W;x<W;x++)cs[o+W+x]=cs[o+x]+d1[o+x];
   const lineOf=s=>{const t=new Float64Array(W);for(let x=0;x<W;x++)t[x]=interp(x,cx,s.Y);return t};
@@ -179,10 +221,12 @@ function analyse(g,W,H){
   // thick beams stacked under the bass can look like another staff: right up against a real one and starting later
   if(st.length<=14){const ok=st.map((s,k)=>![k-1,k+1].some(j=>j>=0&&j<st.length&&Math.abs(s.y-st[j].y)<8.5*st[j].sp&&LR[k][0]>LR[j][0]+4*st[j].sp)),f=q=>q.filter((_,k)=>ok[k]);if(!ok.every(Boolean)){st=f(st);top=f(top);bot=f(bot);LR=f(LR)}}
   const F=st.map((_,k)=>band(top[k],bot[k],0,0)),G=st.slice(1).map((_,k)=>band(bot[k],top[k+1],2,-2));
+  // a thin pale line at the left edge, seen against the paper beside it
+  const thinLine=(t,b,xa,xb)=>{for(let x=Math.max(5,xa);x<Math.min(W-5,xb);x++){let n=0;for(let y=t;y<b;y++){const o=y*W+x,v=255-Math.min(img[o],img[o-1],img[o+1]);if(v-(255-Math.max(img[o-4],img[o+4]))>14)n++}if(n>=.93*(b-t))return true}return false};
   // staves joined at the left edge make one line of music
-  const sy=[[0]];
+  const sy=[[0]],xm=T(median(LR.map(v=>v[0])));
   for(let k=1;k<st.length;k++){const x0=Math.min(LR[k-1][0],LR[k][0]),x=clip(x0,0,W-1),sp=st[k].sp,t=T(bot[k-1][x])+2,b=T(top[k][x])-1;
-    if(b-t<45*sp&&(trace(t,b,sp,LR[k][0])||trace(t,b,sp,LR[k-1][0])||colMax(d3,t,b,x0-T(5*sp),x0+T(3*sp))>.9))sy[sy.length-1].push(k);else sy.push([k])}
+    if(b-t<45*sp&&(trace(t,b,sp,LR[k][0])||trace(t,b,sp,LR[k-1][0])||colMax(d3,t,b,x0-T(5*sp),x0+T(3*sp))>.9||more.st.some(s=>s.add)&&(thinLine(t,b,x0-T(3*sp),x0+T(3*sp))||thinLine(t,b,xm-T(3*sp),xm+T(3*sp)))))sy[sy.length-1].push(k);else sy.push([k])}
   if(sy.length>1){
     const inn=[];for(const s of sy)for(let i=0;i<s.length-1;i++)inn.push(st[s[i+1]].y-st[s[i]].y);
     const big=Math.max(...sy.map(s=>s.length));
@@ -320,13 +364,20 @@ function analyse(g,W,H){
     o.weak=X.filter(x=>x<x1-1.6*sp).map(info);
     return o});
   /* ---------- where each staff is, top to bottom: [y0,y1 at the left edge, y0,y1 at the right edge] ---------- */
-  const rows=allb.map(([x0,,x1,t0,b0])=>{const {st,top,bot}=geo,xa=clip(T(x0),0,W-1),xb=clip(T(x1),0,W-1),L=st.map((_,k)=>k).filter(k=>t0-3<=st[k].y&&st[k].y<=b0+3),o=[];
+  // a percussion line runs from the very left edge; a pedal line starts later
+  const thin=(q,n=1)=>{q.thin=n;return q};
+  const begins=(at,xa,sp)=>{let n=0,m=0,c=0;const h=Math.max(2,rint(sp*.5)),px=(x,y)=>255-img[clip(y,0,H-1)*W+x];for(let x=T(xa+2*sp);x<Math.min(W,xa+5.5*sp);x++){const y=rint(at(x));let v=0;for(let d=-2;d<3;d++)v=Math.max(v,px(x,y+d));m++;if(v-Math.min(px(x,y-h-1),px(x,y+h+1))>14)n++;for(let d=-2;d<3;d++)if(a[clip(y+d,0,H-1)*W+x]){c++;break}}return Math.max(n,c)>=.7*m};
+  const rows=allb.map(([x0,,x1,t0,b0])=>{const {st,top,bot}=geo,xa=clip(T(x0),0,W-1),xb=clip(T(x1),0,W-1),L=st.map((_,k)=>k).filter(k=>t0-3<=st[k].y&&st[k].y<=b0+3),o=[],sp0=L.length?median(L.map(k=>st[k].sp)):1;
     L.forEach((k,j)=>{o.push([top[k][xa],bot[k][xa],top[k][xb],bot[k][xb]]);const q=L[j+1];if(q===undefined)return;
       // percussion on a single line, in a wide gap between two staves
       const sp=st[k].sp,gap=st[q].y-st[k].y-4*sp;if(L.length<4||gap<5*sp)return;
       const n=T(gap),v=new Float64Array(n),w=xb-xa;if(w<200)return;
       for(let y=0;y<n;y++){let c=0,m=0;for(let x=xa+T(8*sp);x<xb;x+=3){const yy=T(bot[k][x]+(top[q][x]-bot[k][x])*y/n);m++;if(yy>0&&yy<H-1&&(a[yy*W+x]||a[(yy-1)*W+x]||a[(yy+1)*W+x]))c++}v[y]=c/m}
-      for(let y=T(2.2*sp);y<n-T(2.2*sp);y++){if(v[y]<.9)continue;let e=y;while(e<n&&v[e]>=.9)e++;const u=(y+e-1)/2;if(e-y<=5&&v[Math.max(0,T(u-sp))]<.6&&v[Math.min(n-1,T(u+sp))]<.6){const at=x=>bot[k][x]+(top[q][x]-bot[k][x])*u/n;o.push([at(xa)-1.5*sp,at(xa)+1.5*sp,at(xb)-1.5*sp,at(xb)+1.5*sp]);y=e+T(4*sp)}else y=e}});
+      for(let y=T(2.2*sp);y<n-T(2.2*sp);y++){if(v[y]<.9)continue;let e=y;while(e<n&&v[e]>=.9)e++;const u=(y+e-1)/2;if(e-y<=5&&v[Math.max(0,T(u-sp))]<.6&&v[Math.min(n-1,T(u+sp))]<.6){const at=x=>bot[k][x]+(top[q][x]-bot[k][x])*u/n;if(!begins(at,xa,sp)){y=e;continue}o.push(thin([at(xa)-1.5*sp,at(xa)+1.5*sp,at(xb)-1.5*sp,at(xb)+1.5*sp]));y=e+T(4*sp)}else y=e}});
+    if(L.length>4)for(const y of one)if(y>t0&&y<b0&&begins(()=>y,xa,sp0)&&o.every(q=>y<Math.min(q[0],q[2])-(q.thin?0:sp0)||y>Math.max(q[1],q[3])+(q.thin?0:sp0)))o.push(thin([y-1.5*sp0,y+1.5*sp0,y-1.5*sp0,y+1.5*sp0]));
+    o.sort((p,q)=>p[0]-q[0]);
+    // percussion on two or three lines set close together is one staff
+    for(let i=0;i<o.length-1;){const p=o[i],q=o[i+1];if(p.thin&&q.thin&&q[0]-p[0]<4.6*sp0){o[i]=thin([p[0]+(p.thin>1?0:1.5*sp0),q[1]-1.5*sp0,p[2]+(p.thin>1?0:1.5*sp0),q[3]-1.5*sp0],2);o.splice(i+1,1);const r=o[i+1];if(!(r&&r.thin&&r[0]+1.5*sp0-o[i][1]<2.4*sp0))i++}else i++}
     return o});
   return{ang,res,allb,feats,rows};
 }
@@ -347,7 +398,13 @@ function findPage(g,W,H){
   const pt=(x,t,b)=>[[x,t],[x,b]].flatMap(([p,q])=>{const dx=p-W/2,dy=q-H/2;return[R((W/2+c*dx+s*dy)/W),R((H/2-s*dx+c*dy)/H)]});
   return r.res.map(([n,N],i)=>{const [x0,X,x1,t,b]=r.allb[i];const F=r.feats[i];return{staves:n,count:N,left:pt(x0,t,b),right:pt(x1,t,b),bars:X.map(x=>pt(x,t,b)),rows:r.rows[i].map(q=>[pt(x0,q[0],q[1]),pt(x1,q[2],q[3])].flatMap(v=>[v[1],v[3]]).map(v=>Math.round(v*1e4)/1e4)),maybe:F.miss.filter(q=>skipped(q,n)).map(q=>pt(q.x,t,b)),flags:reasons(F)}});
 }
-const api={analyse,findPage,reasons};
+/* five printed lines near a box [y0,y1 left, y0,y1 right] (shares of the height), or null: used when a staff is added by hand */
+function snap(g,W,H,q){
+  const e0=T(W*.12),e1=T(W*.95),n=16,h=(q[1]-q[0])*H,at=(x,y)=>{const f=T(y);if(f<0||f>=H-1)return 0;const t=y-f;return 255-(g[f*W+x]*(1-t)+g[(f+1)*W+x]*t)};let best=null;
+  const line=(i,d,sp)=>{const a=T(e0+(e1-e0)*i/n),b=T(e0+(e1-e0)*(i+1)/n),c=[];for(let j=-1;j<10;j++){let v=0,m=0;for(let x=a;x<b;x+=3){const f=x/W,y=((q[0]+q[1])/2*(1-f)+(q[2]+q[3])/2*f)*H-2*sp+d+j*sp/2;v+=at(x,y);m++}c.push(v/m)}let lo=1e9;for(let k=0;k<5;k++)lo=Math.min(lo,c[2*k+1]-Math.max(k?c[2*k]:0,k<4?c[2*k+2]:0));return Math.max(0,lo)};
+  for(const r of[.94,.97,1,1.03,1.06]){const sp=h/4*r;for(let d=-2.6*sp;d<=2.6*sp;d+=.5){let t=0;for(let i=0;i<n;i++)t+=line(i,d,sp);t/=n;if(t>8&&(!best||t>best.t))best={t,d,sp}}}
+  if(!best)return null;const c0=(q[0]+q[1])/2+best.d/H,c1=(q[2]+q[3])/2+best.d/H,k=2*best.sp/H;return[c0-k,c0+k,c1-k,c1+k]}
+const api={analyse,findPage,reasons,snap};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 else if(typeof document==='undefined'&&typeof root.postMessage==='function')root.onmessage=e=>{const d=e.data;try{root.postMessage({id:d.id,lines:findPage(new Uint8Array(d.gray),d.W,d.H)})}catch(x){root.postMessage({id:d.id,error:String(x&&x.message||x)})}};
 else root.MeasureFinder=api;
