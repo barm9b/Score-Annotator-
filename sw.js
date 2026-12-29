@@ -1,4 +1,4 @@
-const V='sa-v51';
+const V='sa-v52';
 const SHELL=['./','index.html','pdf.min.js','pdf.worker.min.js','vexflow.js','notation.js','finder.js','reader.js','follow.js','notes.js','piano.js','pdf-lib.min.js','manifest.webmanifest','icon-192.png','icon-512.png'];
 // the reader of printed names is large and seldom changes: it has its own cache, and the app installs without it if it has to
 const OCR='sa-ocr-1',OCRF=['ocr/tesseract.min.js','ocr/worker.min.js','ocr/tesseract-core-simd-lstm.wasm.js','ocr/eng.traineddata.gz'];
